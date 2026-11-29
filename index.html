@@ -2,41 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>CBSE Mega Quiz Arena (Class 6-10)</title>
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#f5f7ff',
-              100: '#ebf0fe',
-              500: '#4f46e5',
-              600: '#4338ca',
-              700: '#3730a3',
-              900: '#1e1b4b',
-            }
-          },
-          animation: {
-            'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-          }
-        }
-      }
-    }
-  </script>
   <style>
-    /* Smooth transitions and scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #090d16; }
     ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #334155; }
-    .fade-out { transition: all 0.4s ease-out; opacity: 0; transform: scale(0.95); }
+    .fade-out { transition: all 0.35s ease-out; opacity: 0; transform: scale(0.95); }
     .glass-card {
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.78);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -50,7 +26,7 @@
       
       <!-- Trophy Icon with 3-Tap Admin Trigger -->
       <div class="flex items-center gap-3">
-        <div id="trophy-btn" class="cursor-pointer select-none p-2 rounded-xl bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 active:scale-95 transition-all text-amber-400 flex items-center justify-center shadow-inner" title="Click 3 times for Admin Gateway">
+        <div id="trophy-btn" class="cursor-pointer select-none p-2 rounded-xl bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 active:scale-95 transition-all text-amber-400 flex items-center justify-center shadow-inner" title="Tap 3 times for Admin Gateway">
           <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
             <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0011 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 003.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
           </svg>
@@ -68,11 +44,10 @@
         <span id="active-round-badge" class="px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-indigo-500/20 border border-indigo-500/40 text-indigo-300">
           ROUND 1
         </span>
-        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          <span class="hidden sm:inline">LIVE CLOUD</span>
+        <div id="cloud-status-badge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+          <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span id="cloud-status-text" class="hidden sm:inline">LIVE CLOUD</span>
         </div>
-        <!-- Live Quiz Active 10:00 Timer Header Badge (Hidden unless quiz screen is active) -->
         <div id="quiz-header-timer" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-rose-500/20 border border-rose-500/50 text-rose-300 animate-pulse">
           ⏱️ <span id="quiz-header-clock">10:00</span>
         </div>
@@ -80,8 +55,8 @@
 
       <!-- Right Action / Admin Access Button -->
       <div class="flex items-center gap-2">
-        <button id="admin-panel-btn" class="hidden px-3 py-1.5 text-xs font-bold bg-amber-500 text-slate-950 rounded-lg hover:bg-amber-400 transition-all shadow-md active:scale-95">
-          Admin Dashboard ⚙️
+        <button id="admin-panel-btn" class="hidden px-3 py-1.5 text-xs font-black bg-amber-500 text-slate-950 rounded-lg hover:bg-amber-400 transition-all shadow-md active:scale-95">
+          Admin 👑
         </button>
       </div>
 
@@ -100,7 +75,6 @@
     <section id="screen-registration" class="screen-view">
       <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-800">
         
-        <!-- Rules Banner -->
         <div class="bg-gradient-to-br from-indigo-950/80 to-slate-900 border border-indigo-500/30 rounded-xl p-5 mb-6 shadow-inner">
           <div class="flex items-center justify-between mb-3 border-b border-indigo-500/20 pb-2">
             <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Official Contest Rules</span>
@@ -109,27 +83,25 @@
           <ul class="text-xs sm:text-sm text-slate-300 space-y-2">
             <li class="flex items-start gap-2">
               <span class="text-emerald-400 font-bold">✓</span>
-              <span><strong>Quorum Requirement:</strong> Minimum <strong>20 approved students</strong> required to trigger test. If 20 is not reached within 20 mins, round automatically cancels with <strong>100% instant refund (₹50)</strong> to your PhonePe.</span>
+              <span><strong>Quorum Requirement:</strong> Minimum <strong>20 approved students</strong> required to start. If 20 is not reached within 20 mins, round cancels with <strong>100% refund (₹50)</strong> to your PhonePe.</span>
             </li>
             <li class="flex items-start gap-2">
               <span class="text-amber-400 font-bold">🏆</span>
-              <span><strong>₹1,000 Prize Pool:</strong> Rank 1: ₹300 🥇 | Rank 2: ₹200 🥈 | Rank 3: ₹150 🥉 | Rank 4: ₹100 🎖️ | Rank 5: ₹50 🎖️</span>
+              <span><strong>Top 3 Cash Prizes (Fastest + Most Correct):</strong> 🥇 <strong>Rank 1: ₹300</strong> | 🥈 <strong>Rank 2: ₹200</strong> | 🥉 <strong>Rank 3: ₹100</strong> sent directly via PhonePe.</span>
             </li>
             <li class="flex items-start gap-2">
               <span class="text-rose-400 font-bold">🛡️</span>
-              <span><strong>Anti-Cheat Engine:</strong> 10 MCQs in 10 Minutes. Tab switching, split screen or app minimizing gives 1 warning; 2nd offense causes auto-disqualification with zero score!</span>
+              <span><strong>Anti-Cheat Engine:</strong> 10 MCQs in 10 Minutes. Tab switching, split screen, or app minimizing gives 1 warning; 2nd offense causes immediate disqualification with 0 score!</span>
             </li>
           </ul>
         </div>
 
-        <!-- Reverse Lobby Timer -->
         <div class="text-center mb-6 bg-slate-900/90 py-3 px-4 rounded-xl border border-slate-800">
           <p class="text-xs text-slate-400 uppercase tracking-widest font-semibold">Lobby Countdown Timer</p>
           <div id="lobby-countdown-reg" class="text-3xl sm:text-4xl font-mono font-black text-amber-400 mt-1">20:00</div>
           <p class="text-[11px] text-slate-500 mt-0.5">Round automatically starts or refunds when timer runs out</p>
         </div>
 
-        <!-- Registration Form -->
         <form id="reg-form" class="space-y-4 max-w-md mx-auto">
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5" for="reg-name">Student Full Name</label>
@@ -139,11 +111,11 @@
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5" for="reg-phone">10-Digit PhonePe Number</label>
             <div class="relative">
               <span class="absolute left-3.5 top-3.5 text-sm font-semibold text-slate-500">+91</span>
-              <input type="tel" id="reg-phone" pattern="[0-9]{10}" maxlength="10" required placeholder="9876543210" class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-12 pr-4 py-3 text-sm focus:outline-none focus:border-indigo-500 transition-colors font-mono">
+              <input type="tel" id="reg-phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="9876543210" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-12 pr-4 py-3 text-sm focus:outline-none focus:border-indigo-500 transition-colors font-mono">
             </div>
             <p class="text-[11px] text-slate-500 mt-1">Cash prizes and guaranteed refunds are credited directly to this number.</p>
           </div>
-          <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-indigo-600/30 transition-all active:scale-98 flex items-center justify-center gap-2">
+          <button type="submit" id="btn-reg-submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-indigo-600/30 transition-all active:scale-98 flex items-center justify-center gap-2 disabled:opacity-60">
             <span>Continue to Payment (₹50)</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </button>
@@ -159,49 +131,49 @@
       <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-800 max-w-lg mx-auto">
         <div class="text-center mb-5">
           <span class="px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30">Step 2: Pay ₹50 Entry Fee</span>
-          <h2 class="text-xl sm:text-2xl font-bold mt-2">Scan & Pay via UPI / PhonePe</h2>
+          <h2 class="text-xl sm:text-2xl font-bold mt-2">Scan &amp; Pay via UPI / PhonePe</h2>
           <p class="text-xs text-slate-400 mt-1">Pay ₹50 directly, then enter the 12-digit UTR below</p>
         </div>
 
-        <!-- Direct UPI Intent Button -->
-        <a id="upi-intent-link" href="upi://pay?pa=7756804720@ybl&pn=CBSE%20Quiz%20Master&am=50" class="mb-5 flex items-center justify-center gap-2 w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition-all active:scale-95 text-sm">
+        <div id="utr-rejected-banner" class="hidden mb-4 p-3 rounded-xl bg-rose-950/70 border border-rose-500 text-rose-200 text-xs font-bold text-center">
+          ❌ Previous UTR could not be verified. Please check your payment receipt and enter the correct 12-digit UTR below.
+        </div>
+
+        <a id="upi-intent-link" href="upi://pay?pa=7756804720@ybl&pn=CBSE%20Quiz%20Master&am=50&cu=INR" class="mb-5 flex items-center justify-center gap-2 w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition-all active:scale-95 text-sm">
           <span>⚡ Open PhonePe / UPI App to Pay ₹50</span>
         </a>
 
-        <!-- Dynamic QR Box -->
         <div class="flex flex-col items-center justify-center p-4 bg-white rounded-2xl shadow-inner max-w-[200px] mx-auto mb-5 border-4 border-indigo-600/40">
-          <img id="upi-qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=upi://pay?pa=7756804720@ybl%26pn=CBSE%20Quiz%20Master%26am=50" alt="UPI QR Code" class="w-40 h-40 object-contain rounded-lg">
+          <img id="upi-qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=upi://pay?pa=7756804720@ybl%26pn=CBSE%20Quiz%20Master%26am=50%26cu=INR" alt="UPI QR Code" class="w-40 h-40 object-contain rounded-lg">
           <span class="text-[10px] text-slate-800 font-bold mt-1">Scan with any UPI App</span>
         </div>
 
-        <!-- UPI ID & Phone with Copy Buttons -->
         <div class="space-y-2 mb-6">
           <div class="flex items-center justify-between bg-slate-900/90 border border-slate-800 p-2.5 rounded-xl">
             <div>
               <p class="text-[10px] uppercase font-bold text-slate-500">UPI ID</p>
               <p class="text-xs font-mono font-semibold text-slate-200">7756804720@ybl</p>
             </div>
-            <button onclick="copyText('7756804720@ybl', 'UPI ID Copied!')" class="px-2.5 py-1 text-xs bg-slate-800 hover:bg-slate-700 text-indigo-300 rounded-lg transition-all border border-slate-700">Copy</button>
+            <button type="button" onclick="copyText('7756804720@ybl', 'UPI ID Copied!')" class="px-2.5 py-1 text-xs bg-slate-800 hover:bg-slate-700 text-indigo-300 rounded-lg transition-all border border-slate-700">Copy</button>
           </div>
           <div class="flex items-center justify-between bg-slate-900/90 border border-slate-800 p-2.5 rounded-xl">
             <div>
               <p class="text-[10px] uppercase font-bold text-slate-500">PhonePe Number</p>
               <p class="text-xs font-mono font-semibold text-slate-200">7756804720</p>
             </div>
-            <button onclick="copyText('7756804720', 'PhonePe Number Copied!')" class="px-2.5 py-1 text-xs bg-slate-800 hover:bg-slate-700 text-indigo-300 rounded-lg transition-all border border-slate-700">Copy</button>
+            <button type="button" onclick="copyText('7756804720', 'PhonePe Number Copied!')" class="px-2.5 py-1 text-xs bg-slate-800 hover:bg-slate-700 text-indigo-300 rounded-lg transition-all border border-slate-700">Copy</button>
           </div>
         </div>
 
-        <!-- UTR Entry Form -->
         <form id="utr-form" class="space-y-4">
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1" for="input-utr">12-Digit UPI Transaction / UTR Number</label>
-            <input type="text" id="input-utr" pattern="[0-9]{12}" maxlength="12" required placeholder="e.g. 408512345678" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400 font-mono tracking-widest transition-colors">
+            <input type="tel" id="input-utr" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" required placeholder="e.g. 408512345678" oninput="this.value=this.value.replace(/\D/g,'').slice(0,12)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400 font-mono tracking-widest transition-colors">
             <p class="text-[11px] text-slate-500 mt-1">Found in PhonePe transaction history / receipt.</p>
           </div>
           <div class="flex gap-2">
             <button type="button" onclick="showScreen('screen-registration')" class="w-1/3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold py-3 rounded-xl text-xs transition-colors">Back</button>
-            <button type="submit" class="w-2/3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl shadow-lg shadow-emerald-600/30 transition-all active:scale-98 text-sm">Submit UTR for Verification ✅</button>
+            <button type="submit" id="btn-utr-submit" class="w-2/3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl shadow-lg shadow-emerald-600/30 transition-all active:scale-98 text-sm disabled:opacity-60">Submit UTR for Verification ✅</button>
           </div>
         </form>
       </div>
@@ -218,19 +190,18 @@
         <h2 class="text-2xl font-black text-slate-100">Verifying Payment...</h2>
         <p class="text-xs text-slate-400 mt-1">Your payment proof has been submitted to the admin team.</p>
 
-        <!-- Submitted Summary Card -->
         <div class="my-6 bg-slate-900/90 border border-slate-800 p-4 rounded-xl text-left space-y-2 text-xs">
           <div class="flex justify-between border-b border-slate-800 pb-1.5">
             <span class="text-slate-500">Student Name:</span>
-            <span id="gateway-name" class="font-bold text-slate-200">Aarav Sharma</span>
+            <span id="gateway-name" class="font-bold text-slate-200">-</span>
           </div>
           <div class="flex justify-between border-b border-slate-800 pb-1.5">
             <span class="text-slate-500">PhonePe Number:</span>
-            <span id="gateway-phone" class="font-mono text-slate-200">9876543210</span>
+            <span id="gateway-phone" class="font-mono text-slate-200">-</span>
           </div>
           <div class="flex justify-between border-b border-slate-800 pb-1.5">
             <span class="text-slate-500">Submitted UTR:</span>
-            <span id="gateway-utr" class="font-mono font-bold text-amber-400 tracking-wider">408512345678</span>
+            <span id="gateway-utr" class="font-mono font-bold text-amber-400 tracking-wider">-</span>
           </div>
           <div class="flex justify-between items-center pt-1">
             <span class="text-slate-500">Status:</span>
@@ -259,32 +230,28 @@
           The mega quiz starts automatically when 20 approved students enter or countdown concludes!
         </p>
 
-        <!-- Synchronized Lobby Timer -->
         <div class="my-6 bg-slate-900 border border-slate-800 p-4 rounded-xl inline-block w-full max-w-sm">
           <p class="text-xs text-slate-500 uppercase tracking-widest font-bold">Synchronized Lobby Timer</p>
           <div id="lobby-countdown-waiting" class="text-4xl sm:text-5xl font-mono font-black text-amber-400 mt-1">20:00</div>
           <p class="text-[11px] text-slate-500 mt-1">Auto-starts if 20 joined • Auto-refunds if under 20</p>
         </div>
 
-        <!-- Participants Counter and Gradient Progress Bar -->
         <div class="mb-6 max-w-md mx-auto">
           <div class="flex justify-between items-center text-xs font-bold mb-2">
             <span class="text-slate-400">Approved Participants:</span>
-            <span id="waiting-counter" class="text-amber-400 text-sm font-mono font-black">1 / 20 Required</span>
+            <span id="waiting-counter" class="text-amber-400 text-sm font-mono font-black">0 / 20 Required</span>
           </div>
           <div class="w-full bg-slate-900 h-4 rounded-full overflow-hidden border border-slate-800 p-0.5">
             <div id="waiting-progress-bar" class="h-full bg-gradient-to-r from-amber-500 via-indigo-500 to-emerald-400 rounded-full transition-all duration-500" style="width: 5%;"></div>
           </div>
         </div>
 
-        <!-- WhatsApp Invite Button -->
-        <a id="whatsapp-invite-btn" href="#" target="_blank" class="inline-flex items-center justify-center gap-2 w-full max-w-md bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-emerald-600/30 transition-all active:scale-95 text-sm mb-4">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-          <span>Invite Friends on WhatsApp (+1 Player)</span>
+        <a id="whatsapp-invite-btn" href="https://wa.me/?text=%F0%9F%8F%86%20Join%20CBSE%20Mega%20Quiz%20Arena%20(Class%206-10)!%20Top%203%20Win%20%E2%82%B9300%2C%20%E2%82%B9200%20%26%20%E2%82%B9100%20on%20PhonePe.%20Entry%20%E2%82%B950%20(100%25%20refund%20if%20%3C20%20join)%3A%20https%3A%2F%2Flutere571.github.io%2FQuiz-arena-1%2Findex.html" target="_blank" class="inline-flex items-center justify-center gap-2 w-full max-w-md bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-emerald-600/30 transition-all active:scale-95 text-sm mb-4">
+          <span>📲 Invite Friends on WhatsApp (+1 Player)</span>
         </a>
 
         <div class="text-[11px] text-slate-500">
-          Tip: Quorum needed is 20 students. Share to start faster!
+          Top 3 fastest highest scorers win ₹300, ₹200 &amp; ₹100!
         </div>
       </div>
     </section>
@@ -295,7 +262,6 @@
     <section id="screen-quiz" class="screen-view hidden">
       <div class="glass-card rounded-2xl p-5 sm:p-7 shadow-2xl border border-slate-800">
         
-        <!-- Quiz Header Info -->
         <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
           <div class="flex items-center gap-2">
             <span id="quiz-question-counter" class="text-xs font-mono font-bold bg-slate-800 text-slate-300 px-3 py-1 rounded-lg border border-slate-700">Question 1 of 10</span>
@@ -309,19 +275,14 @@
           </div>
         </div>
 
-        <!-- Question Prompt -->
         <div class="min-h-[90px] flex items-center mb-6">
           <h3 id="quiz-question-text" class="text-base sm:text-lg font-semibold text-slate-100 leading-relaxed">
             Loading question...
           </h3>
         </div>
 
-        <!-- 4 MCQ Options Buttons -->
-        <div id="quiz-options-container" class="grid grid-cols-1 gap-3 mb-6">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="quiz-options-container" class="grid grid-cols-1 gap-3 mb-6"></div>
 
-        <!-- Navigation Buttons -->
         <div class="flex justify-between items-center pt-3 border-t border-slate-800">
           <button id="btn-quiz-prev" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
             ← Previous
@@ -329,7 +290,7 @@
           <div class="text-[11px] text-slate-500 font-medium hidden sm:block">
             Anti-Cheat Protected Arena 🛡️
           </div>
-          <button id="btn-quiz-next" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-md shadow-indigo-600/30">
+          <button id="btn-quiz-next" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-md shadow-indigo-600/30 disabled:opacity-60">
             Next →
           </button>
         </div>
@@ -343,13 +304,12 @@
     <section id="screen-results" class="screen-view hidden">
       <div class="space-y-6">
         
-        <!-- Score Card -->
         <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-800 text-center">
           <div class="inline-block p-3 rounded-full bg-indigo-500/10 border border-indigo-500/30 mb-3">
-            <span class="text-4xl">🎉</span>
+            <span id="result-emoji" class="text-4xl">🎉</span>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-black">Quiz Completed!</h2>
-          <p class="text-xs text-slate-400 mt-1">Your score has been verified and registered on the live leaderboard.</p>
+          <h2 id="result-heading" class="text-2xl sm:text-3xl font-black">Quiz Completed!</h2>
+          <p class="text-xs text-slate-400 mt-1">Ranked by highest score and fastest completion time.</p>
 
           <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto my-6">
             <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
@@ -363,34 +323,29 @@
           </div>
 
           <div id="result-prize-alert" class="hidden max-w-sm mx-auto p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold animate-pulse">
-            🌟 CONGRATULATIONS! You placed in the Top 5 Cash Prize Zone! Payout will be sent via PhonePe.
+            🌟 CONGRATULATIONS! You placed in the Top 3 Cash Prize Zone (₹300 / ₹200 / ₹100)! Payout will be sent via PhonePe.
           </div>
         </div>
 
-        <!-- Detailed Answer Key Accordion/Card -->
         <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-xl border border-slate-800">
           <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
             <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300">Detailed Answer Key (10 Questions)</h3>
             <span class="text-xs text-slate-500">Official CBSE Solutions</span>
           </div>
-          <div id="result-answer-key" class="space-y-3">
-            <!-- Dynamic Answer Key Items -->
-          </div>
+          <div id="result-answer-key" class="space-y-3"></div>
         </div>
 
-        <!-- Live Standings Leaderboard -->
         <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-xl border border-slate-800">
           <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
             <div>
               <h3 class="text-sm font-bold uppercase tracking-wider text-amber-400">Live Round Standings</h3>
-              <p class="text-[11px] text-slate-500">Top 5 win guaranteed cash directly to PhonePe</p>
+              <p class="text-[11px] text-slate-500">Top 3 win guaranteed cash: 1st ₹300 | 2nd ₹200 | 3rd ₹100</p>
             </div>
             <button id="btn-refresh-standings" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 flex items-center gap-1.5 transition-all">
               <span>Refresh</span> 🔄
             </button>
           </div>
 
-          <!-- Standings Table Container -->
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
               <thead class="text-[10px] text-slate-500 uppercase bg-slate-900/60 border-b border-slate-800">
@@ -402,9 +357,7 @@
                   <th class="py-2.5 px-3 text-right">Prize</th>
                 </tr>
               </thead>
-              <tbody id="standings-table-body" class="divide-y divide-slate-800/60 font-medium">
-                <!-- Dynamically populated without flicker -->
-              </tbody>
+              <tbody id="standings-table-body" class="divide-y divide-slate-800/60 font-medium"></tbody>
             </table>
           </div>
         </div>
@@ -413,35 +366,34 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- SCREEN 7: ROUND CANCELLED & REFUND SCREEN  -->
+    <!-- SCREEN 7: ROUND CANCELLED & RELOAD SCREEN  -->
     <!-- ========================================== -->
     <section id="screen-cancelled" class="screen-view hidden">
       <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl border border-rose-900/40 max-w-lg mx-auto text-center">
         <div class="w-16 h-16 mx-auto mb-4 bg-rose-500/10 border border-rose-500/30 rounded-full flex items-center justify-center text-3xl">
           🛑
         </div>
-        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/40">Round Cancelled</span>
-        <h2 class="text-2xl font-black text-slate-100 mt-3">Minimum Quorum Not Reached</h2>
+        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/40">Round Cancelled &amp; Reloaded</span>
+        <h2 class="text-2xl font-black text-slate-100 mt-3">Same Round Reset Fresh</h2>
         <p class="text-xs sm:text-sm text-slate-400 mt-2">
-          As per official policy, fewer than 20 approved students joined this round within 20 minutes. The round has closed safely.
+          This round was cancelled and immediately reloaded fresh so students can join right away.
         </p>
 
-        <!-- 100% Refund Assurance Card -->
         <div class="my-6 bg-slate-900/90 border border-emerald-500/30 p-4 rounded-xl text-left">
           <div class="flex items-center gap-2 mb-2 text-emerald-400 font-bold text-sm">
             <span>✅ 100% Refund Assured (₹50)</span>
           </div>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Your full entry fee of <strong>₹50</strong> has been queued for immediate refund to your PhonePe mobile number:
+            Your full entry fee of <strong>₹50</strong> has been logged for refund to your PhonePe mobile number:
           </p>
           <div class="mt-3 p-2.5 bg-slate-950 border border-slate-800 rounded-lg flex items-center justify-between">
             <span class="text-xs text-slate-500">Refund PhonePe:</span>
-            <span id="refund-display-phone" class="text-sm font-mono font-bold text-amber-400">9876543210</span>
+            <span id="refund-display-phone" class="text-sm font-mono font-bold text-amber-400">-</span>
           </div>
         </div>
 
-        <button onclick="window.location.reload()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 rounded-xl text-xs transition-colors">
-          Return to Arena Lobby
+        <button onclick="returnToFreshSameRound()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3.5 rounded-xl text-xs shadow-lg transition-colors">
+          Join Fresh Reloaded Round Now ➔
         </button>
       </div>
     </section>
@@ -458,10 +410,10 @@
       <p class="text-xs text-slate-400 mb-4">Enter Master Admin PIN to open dashboard</p>
       
       <form id="admin-pin-form" class="space-y-3">
-        <input type="password" id="admin-pin-input" maxlength="6" placeholder="Enter PIN" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-center text-lg font-mono tracking-widest focus:outline-none focus:border-amber-400">
+        <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="6" placeholder="Enter PIN" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-center text-lg font-mono tracking-widest focus:outline-none focus:border-amber-400">
         <div class="flex gap-2">
           <button type="button" onclick="closeAdminPinModal()" class="w-1/2 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 rounded-xl text-slate-400">Cancel</button>
-          <button type="submit" class="w-1/2 py-2 text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl">Unlock</button>
+          <button type="submit" id="btn-unlock-admin" class="w-1/2 py-2 text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl">Unlock</button>
         </div>
       </form>
     </div>
@@ -470,23 +422,24 @@
   <!-- ========================================== -->
   <!-- SCREEN 8: SECRET ADMIN LIVE DASHBOARD      -->
   <!-- ========================================== -->
-  <div id="admin-modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex flex-col p-3 sm:p-6 overflow-y-auto hidden">
+  <div id="admin-modal" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col p-3 sm:p-6 overflow-y-auto hidden">
     <div class="max-w-6xl w-full mx-auto glass-card rounded-2xl border border-slate-800 p-5 sm:p-7 shadow-2xl flex-1 flex flex-col">
       
-      <!-- Admin Header -->
       <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4 mb-6">
         <div>
           <div class="flex items-center gap-2">
             <h2 class="text-xl sm:text-2xl font-black text-amber-400">Admin Live Control Dashboard</h2>
             <span id="admin-round-indicator" class="text-xs bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 px-2 py-0.5 rounded font-mono font-bold">ROUND 1</span>
           </div>
-          <p class="text-xs text-slate-400 mt-0.5">Live Round Manager, Instant UTR Approver &amp; Cash Payout Registry</p>
+          <p class="text-xs text-slate-400 mt-0.5">Live Cloud UTR Approver, Top 3 Payouts (₹300 / ₹200 / ₹100) &amp; Refund Ledger</p>
         </div>
         
         <div class="flex items-center gap-2">
-          <!-- 1-Click Master Audited CSV Export -->
           <button id="btn-export-csv" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/30 flex items-center gap-1.5 transition-all">
             <span>📥 Export Master Audited CSV</span>
+          </button>
+          <button onclick="adminLogout()" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-950 hover:bg-rose-900 text-rose-300 border border-rose-800">
+            Logout
           </button>
           <button onclick="closeAdminDashboard()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">
             Close ✕
@@ -496,22 +449,22 @@
 
       <!-- Quick Action Controls -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-        <button id="btn-force-start" class="bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/40 p-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all">
+        <button id="btn-force-start" class="bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/40 p-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all disabled:opacity-60">
           <span class="text-base">🚀</span>
           <span>Force Start Now</span>
         </button>
 
-        <button id="btn-cancel-refund" class="bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 border border-rose-500/40 p-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all">
+        <button id="btn-cancel-refund" class="bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 border border-rose-500/40 p-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all disabled:opacity-60">
           <span class="text-base">🛑</span>
-          <span>Cancel Round &amp; Refund</span>
+          <span>Cancel &amp; Reload Round</span>
         </button>
 
-        <button id="btn-restart-round" class="bg-amber-600/20 hover:bg-amber-600/40 text-amber-300 border border-amber-500/40 p-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all">
+        <button id="btn-restart-round" class="bg-amber-600/20 hover:bg-amber-600/40 text-amber-300 border border-amber-500/40 p-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all disabled:opacity-60">
           <span class="text-base">🔄</span>
           <span>Restart Same Round</span>
         </button>
 
-        <button id="btn-next-round" class="bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 p-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all">
+        <button id="btn-next-round" class="bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 p-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all disabled:opacity-60">
           <span class="text-base">⏭️</span>
           <span>Next Round (R+1)</span>
         </button>
@@ -532,26 +485,22 @@
             </button>
           </div>
 
-          <div id="pending-utrs-list" class="space-y-2 flex-1 overflow-y-auto max-h-96 pr-1">
-            <!-- Non-flickering keyed cards populated dynamically -->
-          </div>
+          <div id="pending-utrs-list" class="space-y-2 flex-1 overflow-y-auto max-h-96 pr-1"></div>
         </div>
 
-        <!-- TOP 5 WINNERS PAYOUT CARD -->
+        <!-- TOP 3 WINNERS PAYOUT CARD -->
         <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 flex flex-col">
           <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2">
             <div>
-              <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">Top 5 Winners Payouts (₹800 Pool)</h3>
-              <p class="text-[10px] text-slate-500">Rank 1: ₹300 | 2: ₹200 | 3: ₹150 | 4: ₹100 | 5: ₹50</p>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">Top 3 Winners Payouts (₹600 Pool)</h3>
+              <p class="text-[10px] text-slate-500">Rank 1: ₹300 🥇 | Rank 2: ₹200 🥈 | Rank 3: ₹100 🥉</p>
             </div>
             <button id="btn-refresh-winners" class="text-[11px] bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded text-slate-300 border border-slate-700 flex items-center gap-1">
               <span>Refresh</span> 🔄
             </button>
           </div>
 
-          <div id="winners-payout-list" class="space-y-2 flex-1 overflow-y-auto max-h-96 pr-1">
-            <!-- Non-flickering keyed cards populated dynamically -->
-          </div>
+          <div id="winners-payout-list" class="space-y-2 flex-1 overflow-y-auto max-h-96 pr-1"></div>
         </div>
 
       </div>
@@ -559,12 +508,15 @@
       <!-- BOTTOM PENDING REFUNDS SECTION -->
       <div class="mt-6 bg-slate-900/80 border border-slate-800 rounded-xl p-4">
         <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-rose-400">Pending 100% Refunds Ledger (Cancelled Rounds &amp; Rejections)</h3>
-          <span id="refunds-count-badge" class="px-2 py-0.5 text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300 rounded-full">0</span>
+          <div class="flex items-center gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-rose-400">Pending 100% Refunds (Current Round)</h3>
+            <span id="refunds-count-badge" class="px-2 py-0.5 text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300 rounded-full">0</span>
+          </div>
+          <button id="btn-refresh-refunds" class="text-[11px] bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded text-slate-300 border border-slate-700 flex items-center gap-1">
+            <span>Refresh</span> 🔄
+          </button>
         </div>
-        <div id="pending-refunds-list" class="space-y-2 max-h-48 overflow-y-auto pr-1">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="pending-refunds-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
       </div>
 
     </div>
@@ -576,7 +528,7 @@
       <div class="text-4xl mb-2">⚠️</div>
       <h3 class="text-lg font-black text-rose-400">ANTI-CHEAT WARNING! (Offense 1/2)</h3>
       <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-        Tab switch, split-screen or screen blur detected! 
+        Tab switch, split-screen or screen blur detected!
         <br><br>
         <span class="text-amber-300 font-bold">A second offense will lead to IMMEDIATE DISQUALIFICATION and auto-submission with a score of 0.</span>
       </p>
@@ -587,268 +539,77 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- COMPLETE APPLICATION JAVASCRIPT CODE       -->
+  <!-- LIVE CLOUD SYNCHRONIZED JAVASCRIPT ENGINE  -->
   <!-- ========================================== -->
   <script>
-    /**
-     * CBSE MEGA QUIZ ARENA - FULL STANDALONE APPLICATION
-     * Zero external runtime frameworks. Pure Vanilla JS & Tailwind CSS.
-     */
-
-    // --- 1. QUESTION BANK DATABASE (150 CBSE MCQS: 15 ROUNDS X 10 QUESTIONS) ---
-    const QUESTION_BANK = {
-      1: [
-        { q: "An object is placed at 20 cm in front of a concave mirror of focal length 15 cm. The nature and position of the image is:", options: ["Real, inverted, at 60 cm", "Virtual, erect, at 60 cm", "Real, inverted, at 30 cm", "Virtual, erect, at 30 cm"], ans: 0, subject: "Physics (Class 10)" },
-        { q: "Which chemical compound is the active ingredient in bleaching powder?", options: ["Ca(OH)2", "CaOCl2", "CaCO3", "CaCl2"], ans: 1, subject: "Chemistry (Class 10)" },
-        { q: "If the roots of the quadratic equation 2x² - kx + 3 = 0 are equal, find the value of k.", options: ["±2√6", "±√6", "±4√3", "±6"], ans: 0, subject: "Maths (Class 10)" },
-        { q: "In human kidneys, the structural and functional filtration unit is known as:", options: ["Neuron", "Alveolus", "Nephron", "Glomerulus only"], ans: 2, subject: "Biology (Class 10)" },
-        { q: "A cylindrical conductor of length l and uniform cross-section area A has resistance R. Another conductor of length 2l and area A/2 of the same material has resistance:", options: ["R", "2R", "4R", "8R"], ans: 2, subject: "Physics (Class 10)" },
-        { q: "Which of the following metals does not react with cold or hot water but reacts with steam to form hydrogen?", options: ["Sodium", "Iron", "Calcium", "Potassium"], ans: 1, subject: "Chemistry (Class 10)" },
-        { q: "The 10th term of the Arithmetic Progression (AP): 2, 7, 12, ... is:", options: ["45", "47", "50", "52"], ans: 1, subject: "Maths (Class 10)" },
-        { q: "Which plant hormone is predominantly responsible for the promotion of cell division?", options: ["Auxin", "Gibberellin", "Cytokinin", "Abscisic acid"], ans: 2, subject: "Biology (Class 10)" },
-        { q: "A ray of light traveling from a rarer medium to a denser medium will:", options: ["Bend away from the normal", "Bend towards the normal", "Pass undeviated", "Reflect completely"], ans: 1, subject: "Physics (Class 10)" },
-        { q: "What is the pH of pure neutral water at standard room temperature (25°C)?", options: ["0", "5", "7", "14"], ans: 2, subject: "Chemistry (Class 10)" }
-      ],
-      2: [
-        { q: "A particle is moving in a circular path of radius r. What is the displacement after completing half a circle?", options: ["0", "πr", "2r", "2πr"], ans: 2, subject: "Physics (Class 9)" },
-        { q: "The atomic number of an element is 11 and its mass number is 23. The number of neutrons in its nucleus is:", options: ["11", "12", "23", "34"], ans: 1, subject: "Chemistry (Class 9)" },
-        { q: "If p(x) = x³ - 3x² + 4x - 12, what is the value of p(3)?", options: ["0", "3", "-6", "12"], ans: 0, subject: "Maths (Class 9)" },
-        { q: "Which cell organelle contains hydrolytic enzymes and is popularly dubbed the 'suicide bag' of the cell?", options: ["Mitochondria", "Lysosome", "Plastid", "Golgi apparatus"], ans: 1, subject: "Biology (Class 9)" },
-        { q: "What is the value of acceleration due to gravity (g) at the center of the Earth?", options: ["9.8 m/s²", "Infinite", "Zero", "4.9 m/s²"], ans: 2, subject: "Physics (Class 9)" },
-        { q: "Tincture of iodine, an antiseptic solution, contains iodine dissolved in which solvent?", options: ["Water", "Alcohol (Ethanol)", "Acetone", "Ether"], ans: 1, subject: "Chemistry (Class 9)" },
-        { q: "The angles of a quadrilateral are in the ratio 3:5:9:13. The smallest angle measures:", options: ["36°", "45°", "24°", "30°"], ans: 0, subject: "Maths (Class 9)" },
-        { q: "Which plant tissue has dead cells with heavily lignified cell walls providing mechanical rigidity?", options: ["Parenchyma", "Collenchyma", "Sclerenchyma", "Aerenchyma"], ans: 2, subject: "Biology (Class 9)" },
-        { q: "The rate of change of momentum of an object is directly proportional to:", options: ["Applied unbalanced force", "Inertia", "Velocity", "Mass"], ans: 0, subject: "Physics (Class 9)" },
-        { q: "Dry ice is the solid state form of:", options: ["Carbon monoxide", "Carbon dioxide", "Nitrogen oxide", "Sulfur dioxide"], ans: 1, subject: "Chemistry (Class 9)" }
-      ],
-      3: [
-        { q: "Which friction force is highest in magnitude for two given surfaces in contact?", options: ["Rolling friction", "Sliding friction", "Static friction", "Fluid friction"], ans: 2, subject: "Physics (Class 8)" },
-        { q: "The pure element of carbon formed by destructive distillation of coal used in steel manufacture is:", options: ["Coal tar", "Coal gas", "Coke", "Bitumen"], ans: 2, subject: "Chemistry (Class 8)" },
-        { q: "Solve the linear equation: 5x - 7 = 2x + 8. The value of x is:", options: ["3", "5", "7", "1"], ans: 1, subject: "Maths (Class 8)" },
-        { q: "Which microorganism is responsible for the conversion of milk into curd?", options: ["Lactobacillus", "Rhizobium", "Penicillium", "Aspergillus"], ans: 0, subject: "Biology (Class 8)" },
-        { q: "Sound cannot propagate through which of the following media?", options: ["Solids", "Liquids", "Gases", "Vacuum"], ans: 3, subject: "Physics (Class 8)" },
-        { q: "Which non-metal is stored under liquid water to prevent combustion with atmospheric oxygen?", options: ["Sodium", "Phosphorus", "Sulfur", "Carbon"], ans: 1, subject: "Chemistry (Class 8)" },
-        { q: "What is the sum of all interior angles of a regular hexagon?", options: ["360°", "540°", "720°", "1080°"], ans: 2, subject: "Maths (Class 8)" },
-        { q: "Which gland in the human endocrine system produces insulin to regulate blood glucose?", options: ["Thyroid", "Adrenal", "Pancreas", "Pituitary"], ans: 2, subject: "Biology (Class 8)" },
-        { q: "The unit of frequency of a vibrating object is:", options: ["Hertz (Hz)", "Decibel (dB)", "Meter/second", "Pascal"], ans: 0, subject: "Physics (Class 8)" },
-        { q: "Which gas burns with a characteristic 'pop' sound when a burning splint is introduced?", options: ["Oxygen", "Carbon dioxide", "Hydrogen", "Nitrogen"], ans: 2, subject: "Chemistry (Class 8)" }
-      ],
-      4: [
-        { q: "In green autotrophs, which cellular structure traps solar energy for photosynthesis?", options: ["Chlorophyll", "Stomata", "Mitochondria", "Ribosome"], ans: 0, subject: "Biology (Class 7)" },
-        { q: "Normal human body temperature on the Celsius scale is approximately:", options: ["35°C", "37°C", "39°C", "98.6°C"], ans: 1, subject: "Science (Class 7)" },
-        { q: "What is the product of (-15) and (-8)?", options: ["-120", "120", "-130", "130"], ans: 1, subject: "Maths (Class 7)" },
-        { q: "Which acid is naturally present in curd and sour milk?", options: ["Oxalic acid", "Acetic acid", "Lactic acid", "Citric acid"], ans: 2, subject: "Chemistry (Class 7)" },
-        { q: "Heat transfer in liquids and gases primarily takes place through the process of:", options: ["Conduction", "Convection", "Radiation", "Insulation"], ans: 1, subject: "Physics (Class 7)" },
-        { q: "If the angle of a triangle is 50° and the other two angles are equal, each equal angle is:", options: ["65°", "70°", "60°", "55°"], ans: 0, subject: "Maths (Class 7)" },
-        { q: "The rhythmic contraction and expansion of heart ventricles generates:", options: ["Blood pressure and pulse", "Digestion", "Peristalsis", "Sweating"], ans: 0, subject: "Biology (Class 7)" },
-        { q: "Rusting of iron requires the presence of both:", options: ["Nitrogen and heat", "Oxygen and water moisture", "Carbon dioxide and oil", "Hydrogen and sunlight"], ans: 1, subject: "Chemistry (Class 7)" },
-        { q: "A simple pendulum takes 32 seconds to complete 20 oscillations. What is its time period?", options: ["1.6 s", "0.625 s", "2.0 s", "1.2 s"], ans: 0, subject: "Physics (Class 7)" },
-        { q: "What kind of mirror is used as a rear-view mirror in automobiles?", options: ["Concave mirror", "Convex mirror", "Plane mirror", "Parabolic concave mirror"], ans: 1, subject: "Physics (Class 7)" }
-      ],
-      5: [
-        { q: "Which vitamin deficiency is primarily responsible for night blindness?", options: ["Vitamin A", "Vitamin B1", "Vitamin C", "Vitamin D"], ans: 0, subject: "Science (Class 6)" },
-        { q: "Which process is used to separate grains from stalks after harvesting?", options: ["Winnowing", "Threshing", "Sieving", "Sedimentation"], ans: 1, subject: "Science (Class 6)" },
-        { q: "The perimeter of a regular pentagon with side length 6 cm is:", options: ["24 cm", "30 cm", "36 cm", "40 cm"], ans: 1, subject: "Maths (Class 6)" },
-        { q: "Which of the following is an example of an abiotic component in an ecosystem?", options: ["Microbes", "Sunlight", "Earthworms", "Fungi"], ans: 1, subject: "Science (Class 6)" },
-        { q: "In an electrical circuit, an electric switch is used to:", options: ["Generate electricity", "Complete or break the circuit", "Measure current", "Increase voltage"], ans: 1, subject: "Science (Class 6)" },
-        { q: "Which fraction is equivalent to 3/4?", options: ["6/10", "9/12", "12/20", "15/25"], ans: 1, subject: "Maths (Class 6)" },
-        { q: "Animals that consume both plants and other animals are classified as:", options: ["Herbivores", "Carnivores", "Omnivores", "Autotrophs"], ans: 2, subject: "Science (Class 6)" },
-        { q: "How many millimeters (mm) are there in 2.5 meters?", options: ["250 mm", "2500 mm", "25000 mm", "25 mm"], ans: 1, subject: "Maths (Class 6)" },
-        { q: "The joint in our shoulders allowing movement in all directions is a:", options: ["Hinge joint", "Ball and socket joint", "Pivot joint", "Fixed joint"], ans: 1, subject: "Science (Class 6)" },
-        { q: "Which substance allows light to pass through completely without scattering?", options: ["Opaque material", "Translucent material", "Transparent material", "Frosted glass"], ans: 2, subject: "Science (Class 6)" }
-      ],
-      6: [
-        { q: "Which gas is released when dilute hydrochloric acid reacts with active zinc metal granules?", options: ["Oxygen", "Chlorine", "Hydrogen", "Carbon dioxide"], ans: 2, subject: "Chemistry (Class 10)" },
-        { q: "If sin θ = 3/5, what is the value of tan θ for acute angle θ?", options: ["3/4", "4/3", "4/5", "5/3"], ans: 0, subject: "Maths (Class 10)" },
-        { q: "In Mendel's dihybrid cross, the phenotypic ratio observed in the F2 generation is:", options: ["3:1", "9:3:3:1", "1:2:1", "9:7"], ans: 1, subject: "Biology (Class 10)" },
-        { q: "The power of a convex lens having a focal length of +25 cm is:", options: ["+2 D", "+4 D", "-4 D", "+0.25 D"], ans: 1, subject: "Physics (Class 10)" },
-        { q: "Ethanoic acid reacts with absolute ethanol in the presence of acid catalyst to form an ester with:", options: ["Pungent smell", "Fruity sweet odor", "Rotten egg smell", "Bleaching smell"], ans: 1, subject: "Chemistry (Class 10)" },
-        { q: "The distance of point P(3, 4) from the origin (0, 0) is:", options: ["3 units", "4 units", "5 units", "7 units"], ans: 2, subject: "Maths (Class 10)" },
-        { q: "Anaerobic respiration in human muscle cells during strenuous sprint exercise produces:", options: ["Ethanol + CO2", "Lactic acid + Energy", "Water + CO2", "Urea"], ans: 1, subject: "Biology (Class 10)" },
-        { q: "The magnetic field inside a long straight current-carrying solenoid is:", options: ["Zero", "Uniform throughout", "Decreases towards center", "Increases towards ends"], ans: 1, subject: "Physics (Class 10)" },
-        { q: "The functional group present in propanone (CH3COCH3) is:", options: ["Aldehyde", "Carboxylic acid", "Ketone", "Alcohol"], ans: 2, subject: "Chemistry (Class 10)" },
-        { q: "Two concentric circles have radii 5 cm and 3 cm. The length of the chord of the larger circle touching the smaller circle is:", options: ["4 cm", "6 cm", "8 cm", "10 cm"], ans: 2, subject: "Maths (Class 10)" }
-      ],
-      7: [
-        { q: "Work done by a centripetal force acting on an object revolving in a uniform circular path is:", options: ["Positive", "Negative", "Zero", "Infinite"], ans: 2, subject: "Physics (Class 9)" },
-        { q: "What is the molar mass of water (H2O)? (Atomic mass: H=1 u, O=16 u)", options: ["16 g/mol", "17 g/mol", "18 g/mol", "20 g/mol"], ans: 2, subject: "Chemistry (Class 9)" },
-        { q: "The point (-4, 5) lies in which quadrant of the Cartesian plane?", options: ["Quadrant I", "Quadrant II", "Quadrant III", "Quadrant IV"], ans: 1, subject: "Maths (Class 9)" },
-        { q: "Which complex plant tissue is primarily responsible for the transport of synthesized sugars and amino acids?", options: ["Xylem tracheids", "Xylem vessels", "Phloem", "Cambium"], ans: 2, subject: "Biology (Class 9)" },
-        { q: "The kinetic energy of an object of mass m moving with velocity 2v is:", options: ["½ mv²", "2 mv²", "4 mv²", "8 mv²"], ans: 1, subject: "Physics (Class 9)" },
-        { q: "What is the chemical formula of copper (II) sulphate?", options: ["CuSO4", "Cu2SO4", "Cu(SO4)2", "CuS"], ans: 0, subject: "Chemistry (Class 9)" },
-        { q: "If the radius of a sphere is 7 cm, its total surface area is: (use π = 22/7)", options: ["616 cm²", "154 cm²", "308 cm²", "1232 cm²"], ans: 0, subject: "Maths (Class 9)" },
-        { q: "The cellular organelle known as the 'powerhouse of the cell' due to ATP production is:", options: ["Chloroplast", "Mitochondria", "Ribosome", "Endoplasmic Reticulum"], ans: 1, subject: "Biology (Class 9)" },
-        { q: "Newton's first law of motion is also known as:", options: ["Law of conservation of energy", "Law of gravitation", "Law of inertia", "Law of action and reaction"], ans: 2, subject: "Physics (Class 9)" },
-        { q: "A colloidal solution shows scattering of light beam. This optical effect is known as:", options: ["Raman effect", "Tyndall effect", "Doppler effect", "Photoelectric effect"], ans: 1, subject: "Chemistry (Class 9)" }
-      ],
-      8: [
-        { q: "The audible frequency range for a healthy normal human ear is:", options: ["2 Hz to 2,000 Hz", "20 Hz to 20,000 Hz", "200 Hz to 200,000 Hz", "Below 20 Hz"], ans: 1, subject: "Physics (Class 8)" },
-        { q: "Which metal is liquid at room temperature?", options: ["Bromine", "Mercury", "Gallium", "Cesium"], ans: 1, subject: "Chemistry (Class 8)" },
-        { q: "The total surface area of a cube whose edge measures 5 cm is:", options: ["125 cm²", "150 cm²", "100 cm²", "175 cm²"], ans: 1, subject: "Maths (Class 8)" },
-        { q: "The process of transfer of ovum into female fallopian tube for fertilisation takes place during:", options: ["Menstruation", "Ovulation", "Gestation", "Lactation"], ans: 1, subject: "Biology (Class 8)" },
-        { q: "When an electric current is passed through copper sulphate solution, copper deposits on the electrode connected to the:", options: ["Positive terminal", "Negative terminal (Cathode)", "Ground wire", "Top of solution"], ans: 1, subject: "Physics (Class 8)" },
-        { q: "A quadrilateral with opposite sides parallel and equal, but angles not 90°, and all 4 sides equal is a:", options: ["Rectangle", "Rhombus", "Trapezium", "Kite"], ans: 1, subject: "Maths (Class 8)" },
-        { q: "Which gas is primarily responsible for global warming and enhanced greenhouse effect?", options: ["Oxygen", "Carbon dioxide", "Nitrogen", "Argon"], ans: 1, subject: "Science (Class 8)" },
-        { q: "The angle of reflection is equal to the angle of incidence:", options: ["Only on polished mirrors", "Always on all reflecting surfaces", "Never on rough surfaces", "Only at 45° angle"], ans: 1, subject: "Physics (Class 8)" },
-        { q: "Which synthetic fiber is also referred to as artificial silk?", options: ["Nylon", "Rayon", "Polyester", "Acrylic"], ans: 1, subject: "Chemistry (Class 8)" },
-        { q: "What is the square root of 0.0064?", options: ["0.8", "0.08", "0.008", "0.0008"], ans: 1, subject: "Maths (Class 8)" }
-      ],
-      9: [
-        { q: "During intense aerobic cellular respiration, which molecule is broken down into pyruvic acid in the cytoplasm?", options: ["Fatty acid", "Glucose", "Protein", "Cellulose"], ans: 1, subject: "Biology (Class 7)" },
-        { q: "What is the reciprocal of the rational number -7/11?", options: ["11/7", "-11/7", "7/11", "-7/11"], ans: 1, subject: "Maths (Class 7)" },
-        { q: "The transfer of pollen grains from the anther to the stigma of a flower is known as:", options: ["Fertilisation", "Pollination", "Germination", "Transpiration"], ans: 1, subject: "Biology (Class 7)" },
-        { q: "The image formed by a plane mirror is always:", options: ["Real and inverted", "Virtual and laterally inverted", "Real and magnified", "Virtual and upside down"], ans: 1, subject: "Physics (Class 7)" },
-        { q: "Which pigment imparts red color to human blood?", options: ["Chlorophyll", "Hemoglobin", "Carotene", "Bilirubin"], ans: 1, subject: "Biology (Class 7)" },
-        { q: "If 15% of a number is 45, what is the number?", options: ["300", "250", "450", "350"], ans: 0, subject: "Maths (Class 7)" },
-        { q: "Litmus indicator solution is naturally extracted from which organism?", options: ["Algae", "Lichen", "Bryophyte", "Fungi"], ans: 1, subject: "Chemistry (Class 7)" },
-        { q: "The instrument used in motor vehicles to record the distance traveled is called:", options: ["Speedometer", "Odometer", "Manometer", "Barometer"], ans: 1, subject: "Physics (Class 7)" },
-        { q: "Which blood vessels have thick elastic walls to carry oxygenated blood under high pressure away from the heart?", options: ["Veins", "Arteries", "Capillaries", "Vena Cava"], ans: 1, subject: "Biology (Class 7)" },
-        { q: "The value of (-1) raised to an odd positive integer power is:", options: ["1", "-1", "0", "Undefined"], ans: 1, subject: "Maths (Class 7)" }
-      ],
-      10: [
-        { q: "Which device is used to detect and confirm the presence of electric charge on a body?", options: ["Barometer", "Electroscope", "Ammeter", "Galvanometer"], ans: 1, subject: "Physics (Class 6)" },
-        { q: "What is the Roman numeral for 94?", options: ["XCIV", "CXIV", "LXXXXIV", "CIV"], ans: 0, subject: "Maths (Class 6)" },
-        { q: "The process by which plants lose water vapor through their leaf stomata is called:", options: ["Respiration", "Transpiration", "Condensation", "Guttation"], ans: 1, subject: "Science (Class 6)" },
-        { q: "The SI unit of length in the metric measurement system is:", options: ["Centimeter", "Kilometer", "Meter", "Millimeter"], ans: 2, subject: "Science (Class 6)" },
-        { q: "Which of the following is a prime number?", options: ["51", "57", "59", "63"], ans: 2, subject: "Maths (Class 6)" },
-        { q: "Earthworms breathe through which physiological structure?", options: ["Moist skin", "Trachea", "Gills", "Lungs"], ans: 0, subject: "Science (Class 6)" },
-        { q: "Which part of the electric bulb glows when electric current passes through it?", options: ["Glass casing", "Thick lead wires", "Thin tungsten filament", "Metal base"], ans: 2, subject: "Science (Class 6)" },
-        { q: "What is the HCF of 18 and 48?", options: ["3", "6", "9", "12"], ans: 1, subject: "Maths (Class 6)" },
-        { q: "A shadow is formed when a beam of light falls on:", options: ["A transparent object", "An opaque object", "A luminous flame", "Clean water"], ans: 1, subject: "Science (Class 6)" },
-        { q: "The boiling point of pure water under standard atmospheric pressure is:", options: ["0°C", "50°C", "100°C", "212°C"], ans: 2, subject: "Science (Class 6)" }
-      ],
-      11: [
-        { q: "The chemical formula of Plaster of Paris is:", options: ["CaSO4·2H2O", "CaSO4·½H2O", "CaSO4·H2O", "2CaSO4·H2O"], ans: 1, subject: "Chemistry (Class 10)" },
-        { q: "A convex mirror of focal length f produces an image 1/n times the size of the object. The distance of the object is:", options: ["(n - 1)f", "(n + 1)f", "(n - 1)/f", "f/n"], ans: 0, subject: "Physics (Class 10)" },
-        { q: "The modern periodic table organizes chemical elements based on their increasing:", options: ["Atomic mass", "Atomic number", "Valency", "Density"], ans: 1, subject: "Chemistry (Class 10)" },
-        { q: "If the perimeter and area of a circle are numerically equal, what is the radius of the circle?", options: ["2 units", "π units", "4 units", "7 units"], ans: 0, subject: "Maths (Class 10)" },
-        { q: "Which involuntary action is strictly coordinated by the medulla in the hindbrain?", options: ["Thinking", "Salivation and Vomiting", "Walking in a line", "Picking up a pencil"], ans: 1, subject: "Biology (Class 10)" },
-        { q: "Commercial electric energy unit kilowatt-hour (kWh) equals how many Joules?", options: ["3.6 × 10⁵ J", "3.6 × 10⁶ J", "36 × 10⁶ J", "1000 J"], ans: 1, subject: "Physics (Class 10)" },
-        { q: "The hydrocarbon with formula C3H6 belongs to which homologous series?", options: ["Alkane", "Alkene", "Alkyne", "Alcohol"], ans: 1, subject: "Chemistry (Class 10)" },
-        { q: "The probability of getting a prime number on throwing an unbiased six-sided die is:", options: ["1/6", "1/3", "1/2", "2/3"], ans: 2, subject: "Maths (Class 10)" },
-        { q: "Which endocrine gland is attached to the kidneys and secretes the fight-or-flight hormone?", options: ["Pituitary", "Adrenal", "Thyroid", "Thymus"], ans: 1, subject: "Biology (Class 10)" },
-        { q: "The split-ring commutator in an electric motor acts to:", options: ["Reverse current direction every half rotation", "Maintain constant voltage", "Produce magnetic field", "Prevent overheating"], ans: 0, subject: "Physics (Class 10)" }
-      ],
-      12: [
-        { q: "According to the 10% law of energy transfer in an ecosystem, if producers have 10,000 J of energy, the secondary consumers receive:", options: ["1000 J", "100 J", "10 J", "1 J"], ans: 1, subject: "Biology (Class 10)" },
-        { q: "The mean and mode of a frequency distribution are 28 and 16. Using empirical relation, the median is:", options: ["22", "24", "26", "20"], ans: 1, subject: "Maths (Class 10)" },
-        { q: "Which gas shields life on Earth from harmful solar ultraviolet (UV) radiation?", options: ["Carbon dioxide", "Oxygen", "Ozone (O3)", "Methane"], ans: 2, subject: "Science (Class 10)" },
-        { q: "How many electrons are shared in the formation of a single triple covalent bond in N2 molecule?", options: ["2", "4", "6", "3"], ans: 2, subject: "Chemistry (Class 10)" },
-        { q: "An electric iron draws 5 A of current from a 220 V supply line. The electrical power rating is:", options: ["44 W", "1100 W", "220 W", "550 W"], ans: 1, subject: "Physics (Class 10)" },
-        { q: "The pair of sex chromosomes present in a biological normal human male is:", options: ["XX", "XY", "YY", "XO"], ans: 1, subject: "Biology (Class 10)" },
-        { q: "The discriminant of the quadratic equation 3x² - 5x + 2 = 0 is:", options: ["1", "-1", "25", "49"], ans: 0, subject: "Maths (Class 10)" },
-        { q: "Which metal displacement reaction occurs spontaneously?", options: ["Cu + FeSO4", "Fe + CuSO4", "Ag + CuSO4", "Cu + ZnSO4"], ans: 1, subject: "Chemistry (Class 10)" },
-        { q: "Which optical phenomenon causes the twinkling of stars in the night sky?", options: ["Total internal reflection", "Atmospheric refraction", "Dispersion", "Scattering of light"], ans: 1, subject: "Physics (Class 10)" },
-        { q: "Which component of blood is primarily responsible for blood clotting at injury sites?", options: ["RBCs", "WBCs", "Platelets", "Plasma protein"], ans: 2, subject: "Biology (Class 10)" }
-      ],
-      13: [
-        { q: "Pressure exerted by a liquid on the base of a container depends on:", options: ["Height of liquid column", "Shape of container", "Volume of liquid", "Atmospheric color"], ans: 0, subject: "Physics (Class 8)" },
-        { q: "Which zone of a candle flame is the hottest and shows complete combustion?", options: ["Innermost dark zone", "Middle luminous yellow zone", "Outermost non-luminous blue zone", "Wick core"], ans: 2, subject: "Chemistry (Class 8)" },
-        { q: "What is the value of 5⁰ + 3⁰ - 7⁰?", options: ["0", "1", "2", "-1"], ans: 1, subject: "Maths (Class 8)" },
-        { q: "The female gamete produced by ovaries in humans is called:", options: ["Sperm", "Ovum (Egg)", "Zygote", "Embryo"], ans: 1, subject: "Biology (Class 8)" },
-        { q: "Friction always acts in a direction:", options: ["Parallel to velocity", "Opposite to the relative motion", "Perpendicular to surface", "Along the applied weight"], ans: 1, subject: "Physics (Class 8)" },
-        { q: "The voice box in humans which protrudes in adolescent males as Adam's apple is:", options: ["Pharynx", "Larynx", "Trachea", "Bronchus"], ans: 1, subject: "Biology (Class 8)" },
-        { q: "An iron nail dipped in copper sulfate solution changes the solution color from blue to:", options: ["Yellow", "Light Green", "Pink", "Colorless"], ans: 1, subject: "Chemistry (Class 7)" },
-        { q: "A dice is rolled once. What is the probability of rolling an odd composite number?", options: ["1/6 (which is 9)", "0", "1/6", "1/2"], ans: 1, subject: "Maths (Class 8)" },
-        { q: "The unit of electric potential difference is:", options: ["Ampere", "Volt", "Ohm", "Coulomb"], ans: 1, subject: "Physics (Class 10)" },
-        { q: "Which chemical compound causes permanent hardness in water?", options: ["Sodium chloride", "Calcium and magnesium sulfates/chlorides", "Calcium bicarbonate", "Potassium nitrate"], ans: 1, subject: "Chemistry (Class 9)" }
-      ],
-      14: [
-        { q: "The movement of food down the human esophagus into the stomach is propelled by:", options: ["Gravity alone", "Peristalsis", "Diffusion", "Osmosis"], ans: 1, subject: "Biology (Class 7)" },
-        { q: "The value of (-2)³ × (-3)² is:", options: ["-72", "72", "-36", "36"], ans: 0, subject: "Maths (Class 7)" },
-        { q: "Which of the following is an example of an exothermic reaction?", options: ["Photosynthesis", "Dissolving ammonium chloride", "Respiration", "Evaporation of water"], ans: 2, subject: "Science (Class 10)" },
-        { q: "The focal length of a plane mirror is:", options: ["Zero", "Infinity", "1 meter", "Negative"], ans: 1, subject: "Physics (Class 10)" },
-        { q: "What is the simplest form of the ratio 250 ml to 2 liters?", options: ["1 : 4", "1 : 8", "1 : 10", "1 : 5"], ans: 1, subject: "Maths (Class 6)" },
-        { q: "Plants synthesize carbohydrates via photosynthesis storing excess energy primarily as:", options: ["Glycogen", "Starch", "Cellulose", "Fructose"], ans: 1, subject: "Biology (Class 6)" },
-        { q: "Which gas extinguishes fire by cutting off oxygen contact?", options: ["Hydrogen", "Carbon dioxide", "Oxygen", "Methane"], ans: 1, subject: "Chemistry (Class 8)" },
-        { q: "A car travels 180 km in 3 hours. Its speed in SI units (m/s) is:", options: ["60 m/s", "16.67 m/s", "25 m/s", "20 m/s"], ans: 1, subject: "Physics (Class 9)" },
-        { q: "In human females, fertilisation of the egg by sperm normally occurs in the:", options: ["Uterus", "Fallopian tube (Oviduct)", "Ovary", "Cervix"], ans: 1, subject: "Biology (Class 10)" },
-        { q: "If x = 2 and y = -1, what is the value of 3x²y - 2xy²?", options: ["-16", "-12", "-8", "-14"], ans: 0, subject: "Maths (Class 8)" }
-      ],
-      15: [
-        { q: "The speed of light in a glass medium of refractive index 1.5 is: (c = 3 × 10⁸ m/s)", options: ["1.5 × 10⁸ m/s", "2.0 × 10⁸ m/s", "2.25 × 10⁸ m/s", "3.0 × 10⁸ m/s"], ans: 1, subject: "Physics (Class 10)" },
-        { q: "Which gas is formed when baking soda is heated or mixed with edible tartaric acid?", options: ["Oxygen", "Carbon monoxide", "Carbon dioxide", "Hydrogen"], ans: 2, subject: "Chemistry (Class 10)" },
-        { q: "The diagonal of a square is 10√2 cm. The perimeter of the square is:", options: ["20 cm", "40 cm", "50 cm", "80 cm"], ans: 1, subject: "Maths (Class 9)" },
-        { q: "A cross between a tall pea plant (TT) and a short pea plant (tt) produces F1 progeny that are:", options: ["All tall (Tt)", "All dwarf (tt)", "50% tall, 50% dwarf", "Medium height"], ans: 0, subject: "Biology (Class 10)" },
-        { q: "The force of attraction between two bodies of masses m1 and m2 separated by distance r is inversely proportional to:", options: ["r", "r²", "r³", "√r"], ans: 1, subject: "Physics (Class 9)" },
-        { q: "A solution turns red litmus blue. Its pH is likely to be:", options: ["1", "4", "5", "10"], ans: 3, subject: "Chemistry (Class 10)" },
-        { q: "If the radius of a cylinder is doubled and its height is halved, its curved surface area will:", options: ["Be halved", "Double", "Remain unchanged", "Quadruple"], ans: 2, subject: "Maths (Class 9)" },
-        { q: "The breakdown of pyruvate to give carbon dioxide, water and ATP energy takes place in:", options: ["Cytoplasm", "Mitochondria", "Chloroplast", "Nucleus"], ans: 1, subject: "Biology (Class 10)" },
-        { q: "A 100 W bulb operates on 220 V. The current drawn by the bulb is approximately:", options: ["0.45 A", "2.2 A", "4.5 A", "0.22 A"], ans: 0, subject: "Physics (Class 10)" },
-        { q: "Which element has electronic configuration 2, 8, 7?", options: ["Fluorine", "Chlorine", "Argon", "Sulfur"], ans: 1, subject: "Chemistry (Class 10)" }
-      ]
-    };
-
-    // --- 2. GLOBAL CONSTANTS & DEFAULT STATE ---
-    const ADMIN_PIN = "103695";
-    const LOBBY_DURATION_SEC = 20 * 60; // 20:00 (1200 seconds)
-    const QUIZ_DURATION_SEC = 10 * 60;  // 10:00 (600 seconds)
+    const API_URL = "https://script.google.com/macros/s/AKfycbwsRm9B4rosLSGaeKeDYZdXndbJgs9Oa8xxTU1LPS3tIk39b55W-KpOINlKefxmNVFRug/exec";
     const REQUIRED_QUORUM = 20;
+    const TOP3_PRIZES = [300, 200, 100];
 
-    const DEFAULT_STATE = {
-      round: 1,
-      status: "lobby", // 'lobby' | 'active' | 'cancelled' | 'completed'
-      lobbyStartTime: Date.now(),
-      quizStartTime: null,
-      participants: [],
-      winners: [], // Top 5: { id, name, phone, rank, prize, status: 'unpaid'|'paid'|'removed' }
-      refunds: [], // { id, name, phone, utr, amount: 50, reason, timestamp }
-      archives: [] // Audited past round history
-    };
-
-    // Current student active session in memory
+    let studentToken = localStorage.getItem("cbse_student_token") || "";
+    let adminToken = localStorage.getItem("cbse_admin_token") || "";
     let currentSession = {
-      studentId: null,
-      name: "",
-      phone: "",
-      utr: "",
-      answers: new Array(10).fill(null),
+      name: localStorage.getItem("cbse_student_name") || "",
+      phone: localStorage.getItem("cbse_student_phone") || "",
+      utr: localStorage.getItem("cbse_student_utr") || "",
+      questions: [],
+      answers: {},
       currentQuestionIdx: 0,
-      quizStartTime: null,
-      quizEndTime: null,
-      antiCheatViolations: 0,
+      quizDeadlineAt: 0,
+      quizStartedLocalAt: 0,
       disqualified: false,
       submitted: false
     };
 
+    let currentRoundNumber = 1;
+    let serverTimeSkewMs = 0;
+    let lobbyDeadlineMs = 0;
+    let quizTimerHandle = null;
+    let isTestActive = false;
+    let isSubmittingQuiz = false;
+    let lastAntiCheatAt = 0;
+    let initialViewportW = window.innerWidth;
+    let initialViewportH = window.innerHeight;
+
+    let isPollingStudent = false;
+    let isPollingAdmin = false;
+    let handledRejectedKey = "";
+    let lastLeaderboardSig = "";
+    let lastAnswerKeySig = "";
+
     let trophyTapCount = 0;
     let trophyTapTimer = null;
-    let isAdminAuthenticated = false;
-    let clockInterval = null;
+    const lockedCardIds = new Set();
+    const activeRefundLookup = new Map();
 
-    // --- 3. PERSISTENCE & LOCALSTORAGE SYNC ENGINE ---
-    function loadAppState() {
-      try {
-        const raw = localStorage.getItem("cbse_quiz_arena_master_state");
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return { ...DEFAULT_STATE, ...parsed };
+    function escapeHtml(str) {
+      if (str == null) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function safeDomId(prefix, raw) {
+      return `${prefix}-${String(raw).replace(/[^a-zA-Z0-9_-]/g, "_")}`;
+    }
+
+    function parseAnswersSafe(raw) {
+      if (!raw) return {};
+      if (typeof raw === "object") return { ...raw };
+      if (typeof raw === "string") {
+        try {
+          const p = JSON.parse(raw);
+          return p && typeof p === "object" ? p : {};
+        } catch (e) {
+          return {};
         }
-      } catch (e) {
-        console.error("Failed to load local state", e);
       }
-      return { ...DEFAULT_STATE };
+      return {};
     }
 
-    function saveAppState(state) {
-      try {
-        localStorage.setItem("cbse_quiz_arena_master_state", JSON.stringify(state));
-      } catch (e) {
-        console.error("Failed to save local state", e);
-      }
-    }
-
-    let appState = loadAppState();
-
-    // Cross-tab Synchronization Event Listener (Prevents cycle-id mismatch across windows)
-    window.addEventListener("storage", (event) => {
-      if (event.key === "cbse_quiz_arena_master_state") {
-        appState = loadAppState();
-        handleStateUpdateNotification();
-      }
-    });
-
-    // --- 4. TOAST NOTIFICATION UTILITY ---
     function showToast(message, type = "info") {
       const container = document.getElementById("toast-container");
       const toast = document.createElement("div");
@@ -858,13 +619,9 @@
         type === "warning" ? "bg-amber-950 border-amber-500 text-amber-200" :
         "bg-slate-900 border-slate-700 text-slate-200"
       }`;
-      toast.innerHTML = `<span>${type === 'success' ? '✅' : type === 'error' ? '❌' : type === 'warning' ? '⚠️' : 'ℹ️'}</span><span>${message}</span>`;
+      toast.innerHTML = `<span>${type === "success" ? "✅" : type === "error" ? "❌" : type === "warning" ? "⚠️" : "ℹ️"}</span><span>${escapeHtml(message)}</span>`;
       container.appendChild(toast);
-
-      requestAnimationFrame(() => {
-        toast.classList.remove("translate-y-2", "opacity-0");
-      });
-
+      requestAnimationFrame(() => toast.classList.remove("translate-y-2", "opacity-0"));
       setTimeout(() => {
         toast.classList.add("translate-y-2", "opacity-0");
         setTimeout(() => toast.remove(), 350);
@@ -872,30 +629,86 @@
     }
 
     function copyText(text, msg = "Copied to clipboard!") {
-      navigator.clipboard.writeText(text).then(() => {
-        showToast(msg, "success");
-      }).catch(() => {
-        // Fallback
+      const fallback = () => {
         const el = document.createElement("textarea");
         el.value = text;
+        el.style.position = "fixed";
+        el.style.opacity = "0";
         document.body.appendChild(el);
         el.select();
-        document.execCommand("copy");
+        try { document.execCommand("copy"); } catch (e) {}
         document.body.removeChild(el);
         showToast(msg, "success");
-      });
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg, "success")).catch(fallback);
+      } else {
+        fallback();
+      }
     }
 
-    // --- 5. SCREEN VIEW CONTROLLER ---
+    function updateCloudIndicator(online) {
+      const dot = document.getElementById("cloud-status-dot");
+      const text = document.getElementById("cloud-status-text");
+      if (!dot || !text) return;
+      if (online) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-ping";
+        text.textContent = "LIVE CLOUD";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+        text.textContent = "SYNCING...";
+      }
+    }
+
+    function syncAdminButtonVisibility() {
+      const btn = document.getElementById("admin-panel-btn");
+      if (!btn) return;
+      if (adminToken || localStorage.getItem("cbse_admin_token")) {
+        adminToken = adminToken || localStorage.getItem("cbse_admin_token");
+        btn.classList.remove("hidden");
+      } else {
+        btn.classList.add("hidden");
+      }
+    }
+
+    async function callApi(payload, timeoutMs = 15000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+          redirect: "follow",
+          signal: controller.signal,
+          cache: "no-store"
+        });
+        if (!response.ok) throw new Error("HTTP Server Error: " + response.status);
+        const text = await response.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (e) {
+          throw new Error("Backend did not return JSON. Please redeploy Code.gs as Web App.");
+        }
+        updateCloudIndicator(true);
+        return data;
+      } catch (err) {
+        updateCloudIndicator(false);
+        if (err.name === "AbortError") throw new Error("Request timed out.");
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     function showScreen(screenId) {
       document.querySelectorAll(".screen-view").forEach(el => el.classList.add("hidden"));
       const target = document.getElementById(screenId);
       if (target) {
         target.classList.remove("hidden");
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
-
-      // Quiz header clock toggle
       const quizHeaderTimer = document.getElementById("quiz-header-timer");
       if (screenId === "screen-quiz") {
         quizHeaderTimer.classList.remove("hidden");
@@ -904,240 +717,295 @@
         quizHeaderTimer.classList.add("hidden");
         quizHeaderTimer.classList.remove("flex");
       }
+      syncAdminButtonVisibility();
     }
 
-    // --- 6. TIMERS AND CLOCKS ENGINE ---
     function formatTime(seconds) {
       const s = Math.max(0, Math.floor(seconds));
       const m = Math.floor(s / 60);
       const remS = s % 60;
-      return `${String(m).padStart(2, '0')}:${String(remS).padStart(2, '0')}`;
+      return `${String(m).padStart(2, "0")}:${String(remS).padStart(2, "0")}`;
     }
 
-    function startSystemClock() {
-      if (clockInterval) clearInterval(clockInterval);
+    // Smooth 1-second synchronized lobby timer
+    setInterval(() => {
+      if (!lobbyDeadlineMs) return;
+      const adjustedNow = Date.now() + serverTimeSkewMs;
+      const rem = Math.max(0, Math.floor((lobbyDeadlineMs - adjustedNow) / 1000));
+      const formatted = formatTime(rem);
+      const regElem = document.getElementById("lobby-countdown-reg");
+      const waitElem = document.getElementById("lobby-countdown-waiting");
+      if (regElem) regElem.textContent = formatted;
+      if (waitElem) waitElem.textContent = formatted;
+    }, 1000);
 
-      clockInterval = setInterval(() => {
-        const now = Date.now();
-
-        // 1. Lobby Countdown Engine
-        if (appState.status === "lobby") {
-          const elapsedSec = Math.floor((now - appState.lobbyStartTime) / 1000);
-          const remainingSec = Math.max(0, LOBBY_DURATION_SEC - elapsedSec);
-
-          const timeFormatted = formatTime(remainingSec);
-          const regElem = document.getElementById("lobby-countdown-reg");
-          const waitingElem = document.getElementById("lobby-countdown-waiting");
-          if (regElem) regElem.textContent = timeFormatted;
-          if (waitingElem) waitingElem.textContent = timeFormatted;
-
-          // Check automatic timer conclusion
-          if (remainingSec <= 0) {
-            handleLobbyCountdownExpiry();
-          }
-        }
-
-        // 2. Active Quiz Countdown Engine
-        if (appState.status === "active") {
-          const elapsedQuizSec = Math.floor((now - appState.quizStartTime) / 1000);
-          const remainingQuizSec = Math.max(0, QUIZ_DURATION_SEC - elapsedQuizSec);
-          const quizFormatted = formatTime(remainingQuizSec);
-
-          const quizActiveElem = document.getElementById("quiz-active-timer");
-          const quizHeaderElem = document.getElementById("quiz-header-clock");
-          if (quizActiveElem) quizActiveElem.textContent = quizFormatted;
-          if (quizHeaderElem) quizHeaderElem.textContent = quizFormatted;
-
-          // Auto submit active quiz when 10:00 runs out
-          if (remainingQuizSec <= 0 && currentSession.submitted === false && currentSession.studentId) {
-            submitQuizAnswers(true);
-          }
-        }
-
-        // Update UI dynamically
-        updateWaitingLobbyCounters();
-      }, 1000);
-    }
-
-    function handleLobbyCountdownExpiry() {
-      const approvedCount = appState.participants.filter(p => p.status === "approved").length;
-      if (approvedCount >= REQUIRED_QUORUM) {
-        // Quorum reached -> Auto start quiz
-        adminTriggerStartQuiz();
-      } else {
-        // Quorum not reached -> Cancel round and refund all
-        adminCancelAndRefund("Lobby timer expired with fewer than 20 approved participants.");
-      }
-    }
-
-    // --- 7. REGISTRATION & PAYMENT USER FLOW ---
-    document.getElementById("reg-form").addEventListener("submit", function(e) {
+    // --- STUDENT REGISTRATION & PAYMENT ---
+    document.getElementById("reg-form").addEventListener("submit", async function(e) {
       e.preventDefault();
       const name = document.getElementById("reg-name").value.trim();
-      const phone = document.getElementById("reg-phone").value.trim();
+      const phone = document.getElementById("reg-phone").value.replace(/\D/g, "").trim();
+      const btn = document.getElementById("btn-reg-submit");
 
-      if (!name || phone.length !== 10 || isNaN(phone)) {
-        showToast("Please enter a valid Full Name and 10-digit PhonePe number.", "error");
+      if (!name || name.length < 2) {
+        showToast("Please enter valid Full Name.", "error");
+        return;
+      }
+      if (!/^[6-9]\d{9}$/.test(phone)) {
+        showToast("Please enter a valid 10-digit PhonePe number.", "error");
         return;
       }
 
-      currentSession.name = name;
-      currentSession.phone = phone;
+      btn.disabled = true;
+      const origHtml = btn.innerHTML;
+      btn.innerHTML = `<span>Saving to Cloud... ⏳</span>`;
 
-      // Update Screen 2 links
-      const upiUrl = `upi://pay?pa=7756804720@ybl&pn=CBSE%20Quiz%20Master&am=50`;
-      document.getElementById("upi-intent-link").href = upiUrl;
-      document.getElementById("upi-qr-image").src = `https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=${encodeURIComponent(upiUrl)}`;
+      try {
+        const res = await callApi({ action: "register", name, phone });
+        if (res.ok && res.token) {
+          studentToken = res.token;
+          handledRejectedKey = "";
+          currentSession.name = name;
+          currentSession.phone = phone;
+          localStorage.setItem("cbse_student_token", studentToken);
+          localStorage.setItem("cbse_student_name", name);
+          localStorage.setItem("cbse_student_phone", phone);
 
-      showScreen("screen-payment");
+          document.getElementById("utr-rejected-banner").classList.add("hidden");
+          const upiUrl = `upi://pay?pa=7756804720@ybl&pn=CBSE%20Quiz%20Master&am=50&cu=INR`;
+          document.getElementById("upi-intent-link").href = upiUrl;
+          document.getElementById("upi-qr-image").src = `https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=${encodeURIComponent(upiUrl)}`;
+          showScreen("screen-payment");
+        } else {
+          showToast(res.error || "Unable to register right now.", "error");
+        }
+      } catch (err) {
+        showToast("Cloud Error: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
     });
 
-    document.getElementById("utr-form").addEventListener("submit", function(e) {
+    document.getElementById("utr-form").addEventListener("submit", async function(e) {
       e.preventDefault();
-      const utr = document.getElementById("input-utr").value.trim();
+      const utr = document.getElementById("input-utr").value.replace(/\D/g, "").trim();
+      const btn = document.getElementById("btn-utr-submit");
 
-      if (utr.length !== 12 || isNaN(utr)) {
-        showToast("Please enter a valid 12-digit numeric UTR/Transaction ID.", "error");
+      if (!/^\d{12}$/.test(utr)) {
+        showToast("Please enter a valid 12-digit numeric UTR.", "error");
+        return;
+      }
+      if (!studentToken) {
+        showToast("Session reset for new round. Please re-enter Step 1 details.", "warning");
+        showScreen("screen-registration");
         return;
       }
 
-      // Check duplicate UTR in round
-      const exists = appState.participants.some(p => p.utr === utr);
-      if (exists) {
-        showToast("This UTR has already been submitted for this round.", "warning");
-        return;
+      btn.disabled = true;
+      const origText = btn.textContent;
+      btn.textContent = "Submitting UTR to Cloud... ⏳";
+
+      try {
+        const res = await callApi({ action: "submitUTR", token: studentToken, utr });
+        if (res.ok) {
+          currentSession.utr = utr;
+          handledRejectedKey = "";
+          localStorage.setItem("cbse_student_utr", utr);
+          document.getElementById("utr-rejected-banner").classList.add("hidden");
+
+          document.getElementById("gateway-name").textContent = currentSession.name;
+          document.getElementById("gateway-phone").textContent = currentSession.phone;
+          document.getElementById("gateway-utr").textContent = utr;
+          document.getElementById("gateway-status").textContent = "Awaiting Admin Approval";
+
+          showScreen("screen-verification");
+          showToast("UTR submitted! Visible on Admin Panel now.", "success");
+          pollBackendState(true);
+        } else {
+          showToast(res.error || "Failed to submit UTR.", "error");
+        }
+      } catch (err) {
+        showToast("Cloud Error: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
       }
-
-      const newId = "STU_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
-      currentSession.studentId = newId;
-      currentSession.utr = utr;
-
-      const participant = {
-        id: newId,
-        name: currentSession.name,
-        phone: currentSession.phone,
-        utr: utr,
-        status: "pending", // 'pending' | 'approved' | 'rejected'
-        registeredAt: Date.now(),
-        score: 0,
-        timeTakenSec: 0,
-        disqualified: false,
-        answers: []
-      };
-
-      appState.participants.push(participant);
-      saveAppState(appState);
-
-      // Render Verification Screen
-      document.getElementById("gateway-name").textContent = currentSession.name;
-      document.getElementById("gateway-phone").textContent = currentSession.phone;
-      document.getElementById("gateway-utr").textContent = utr;
-      document.getElementById("gateway-status").textContent = "Awaiting Admin Approval";
-
-      showScreen("screen-verification");
-      showToast("UTR submitted successfully! Awaiting verification.", "success");
-      renderAdminPendingUtrs();
     });
 
-    // --- 8. STATE UPDATE NOTIFICATION & TRANSITION DISPATCHER ---
-    function handleStateUpdateNotification() {
-      // 1. Sync Active Round Badge
-      const roundBadge = document.getElementById("active-round-badge");
-      if (roundBadge) roundBadge.textContent = `ROUND ${appState.round}`;
+    function returnToFreshSameRound() {
+      studentToken = "";
+      handledRejectedKey = "";
+      lastAnswerKeySig = "";
+      localStorage.removeItem("cbse_student_token");
+      localStorage.removeItem("cbse_student_utr");
+      currentSession.utr = "";
+      document.getElementById("input-utr").value = "";
+      document.getElementById("utr-rejected-banner").classList.add("hidden");
+      showScreen("screen-registration");
+      pollBackendState(true);
+    }
 
-      const adminRoundIndicator = document.getElementById("admin-round-indicator");
-      if (adminRoundIndicator) adminRoundIndicator.textContent = `ROUND ${appState.round}`;
+    // --- CLOUD STATE SYNC (STUDENT & LEADERBOARD) ---
+    async function pollBackendState(force = false) {
+      if (isPollingStudent && !force) return;
+      isPollingStudent = true;
+      try {
+        syncAdminButtonVisibility();
+        const res = await callApi({ action: "getState", token: studentToken }, 8000);
+        if (!res.ok) return;
 
-      // 2. If student is on Verification screen, check if approved
-      if (currentSession.studentId) {
-        const student = appState.participants.find(p => p.id === currentSession.studentId);
-        if (student) {
-          if (student.status === "approved") {
-            const currentActiveScreen = document.querySelector(".screen-view:not(.hidden)");
-            if (currentActiveScreen && currentActiveScreen.id === "screen-verification") {
-              showToast("Your payment has been Approved! Welcome to Lobby.", "success");
-              showScreen("screen-waiting-lobby");
-            }
-          } else if (student.status === "rejected") {
-            showToast("Your UTR submission was rejected by the admin.", "error");
-            showScreen("screen-payment");
+        if (res.round && res.round.serverTime) {
+          serverTimeSkewMs = res.round.serverTime - Date.now();
+        }
+
+        const round = res.round;
+        const part = res.participant;
+
+        // Clear stale student token if round was reset/restarted
+        if (studentToken && !part && round.status === "LOBBY") {
+          const activeScreen = document.querySelector(".screen-view:not(.hidden)");
+          studentToken = "";
+          handledRejectedKey = "";
+          localStorage.removeItem("cbse_student_token");
+          localStorage.removeItem("cbse_student_utr");
+          isTestActive = false;
+          clearInterval(quizTimerHandle);
+          if (activeScreen && activeScreen.id !== "screen-registration" && activeScreen.id !== "screen-cancelled") {
+            showScreen("screen-registration");
           }
         }
-      }
 
-      // 3. If student is in waiting lobby and round is now ACTIVE -> Move to Quiz
-      if (appState.status === "active") {
-        const currentActiveScreen = document.querySelector(".screen-view:not(.hidden)");
-        if (currentActiveScreen && (currentActiveScreen.id === "screen-waiting-lobby" || currentActiveScreen.id === "screen-verification")) {
-          startStudentQuiz();
+        currentRoundNumber = Number(round.round || 1);
+        document.getElementById("active-round-badge").textContent = `ROUND ${currentRoundNumber}`;
+        document.getElementById("admin-round-indicator").textContent = `ROUND ${currentRoundNumber}`;
+
+        if (round.lobbyStarted && round.lobbyDuration) {
+          lobbyDeadlineMs = Number(round.lobbyStarted) + (Number(round.lobbyDuration) * 1000);
         }
-      }
 
-      // 4. If round is CANCELLED -> Move to Cancelled/Refund screen
-      if (appState.status === "cancelled") {
-        const currentActiveScreen = document.querySelector(".screen-view:not(.hidden)");
-        if (currentActiveScreen && currentActiveScreen.id !== "screen-cancelled") {
-          document.getElementById("refund-display-phone").textContent = currentSession.phone || "your registered number";
-          showScreen("screen-cancelled");
+        const approvedCount = (res.counts && res.counts.approved) || 0;
+        const counterElem = document.getElementById("waiting-counter");
+        const progressElem = document.getElementById("waiting-progress-bar");
+        if (counterElem) counterElem.textContent = `${approvedCount} / ${REQUIRED_QUORUM} Required`;
+        if (progressElem) {
+          const pct = Math.min(100, Math.round((approvedCount / REQUIRED_QUORUM) * 100));
+          progressElem.style.width = `${Math.max(5, pct)}%`;
         }
+
+        const whatsappBtn = document.getElementById("whatsapp-invite-btn");
+        if (whatsappBtn) {
+          const msg = encodeURIComponent(
+            `🔥 Join CBSE Mega Quiz Arena (Class 6-10) Round ${currentRoundNumber}! Top 3 Win Cash: 1st ₹300, 2nd ₹200, 3rd ₹100 on PhonePe. Entry ₹50 (100% refund if <20 join). Currently ${approvedCount}/20 joined: https://lutere571.github.io/Quiz-arena-1/index.html`
+          );
+          whatsappBtn.href = `https://wa.me/?text=${msg}`;
+        }
+
+        if (part) {
+          const activeScreen = document.querySelector(".screen-view:not(.hidden)");
+          if (part.status === "CANCELLED") {
+            document.getElementById("refund-display-phone").textContent = part.phone || currentSession.phone || "-";
+            studentToken = "";
+            localStorage.removeItem("cbse_student_token");
+            localStorage.removeItem("cbse_student_utr");
+            isTestActive = false;
+            clearInterval(quizTimerHandle);
+            showScreen("screen-cancelled");
+          } else if (part.status === "PENDING") {
+            document.getElementById("gateway-name").textContent = part.name || currentSession.name;
+            document.getElementById("gateway-phone").textContent = part.phone || currentSession.phone;
+            document.getElementById("gateway-utr").textContent = part.utr || currentSession.utr;
+            if (activeScreen && activeScreen.id !== "screen-verification") {
+              showScreen("screen-verification");
+            }
+          } else if (part.status === "APPROVED") {
+            if (activeScreen && activeScreen.id !== "screen-waiting-lobby" && activeScreen.id !== "screen-quiz") {
+              showToast("Payment Approved! Welcome to Waiting Lobby.", "success");
+              showScreen("screen-waiting-lobby");
+            }
+          } else if (part.status === "REJECTED") {
+            const rejKey = `${studentToken}_${part.utr || "rej"}`;
+            if (handledRejectedKey !== rejKey) {
+              handledRejectedKey = rejKey;
+              document.getElementById("utr-rejected-banner").classList.remove("hidden");
+              document.getElementById("input-utr").value = "";
+              showScreen("screen-payment");
+              showToast("UTR rejected by Admin. Please enter valid 12-digit UTR.", "error");
+            }
+          }
+
+          if (round.status === "QUIZ" && (part.status === "APPROVED" || part.status === "QUIZ")) {
+            if (!isTestActive && part.status !== "FINISHED" && part.status !== "DISQUALIFIED") {
+              startStudentQuiz(res.questions, part.quizDeadlineAt, part.answers);
+            }
+          }
+
+          if (part.status === "FINISHED" || part.status === "DISQUALIFIED") {
+            isTestActive = false;
+            clearInterval(quizTimerHandle);
+            renderStudentResults(part, res.standings || []);
+            if (activeScreen && activeScreen.id !== "screen-results") {
+              showScreen("screen-results");
+            }
+          }
+        }
+
+        renderStandingsTable(res.standings || []);
+      } catch (e) {
+        console.warn("Poll notice:", e.message);
+      } finally {
+        isPollingStudent = false;
       }
-
-      // 5. Update waiting counters
-      updateWaitingLobbyCounters();
-
-      // 6. Update Admin and Results tables safely
-      renderAdminPendingUtrs();
-      renderAdminWinners();
-      renderAdminRefunds();
-      renderStandingsTable();
     }
 
-    function updateWaitingLobbyCounters() {
-      const approvedCount = appState.participants.filter(p => p.status === "approved").length;
-      const counterElem = document.getElementById("waiting-counter");
-      const progressElem = document.getElementById("waiting-progress-bar");
-      const whatsappBtn = document.getElementById("whatsapp-invite-btn");
-
-      if (counterElem) counterElem.textContent = `${approvedCount} / ${REQUIRED_QUORUM} Required`;
-      if (progressElem) {
-        const pct = Math.min(100, Math.round((approvedCount / REQUIRED_QUORUM) * 100));
-        progressElem.style.width = `${Math.max(5, pct)}%`;
-      }
-
-      if (whatsappBtn) {
-        const msg = encodeURIComponent(
-          `🔥 Join CBSE Mega Quiz Arena (Class 6-10)! ₹1,000 Cash Prize Pool (1st: ₹300). Entry ₹50 with 100% refund guarantee if <20 players. Currently ${approvedCount}/20 joined. Start now!`
-        );
-        whatsappBtn.href = `https://api.whatsapp.com/send?text=${msg}`;
-      }
-    }
-
-    // --- 9. QUIZ ARENA & ANTI-CHEAT ENGINE ---
-    function startStudentQuiz() {
-      currentSession.quizStartTime = performance.now();
+    // --- QUIZ & ANTI-CHEAT ENGINE ---
+    async function startStudentQuiz(questions, serverDeadlineAt, savedAnswers = null) {
+      if (!questions || questions.length === 0 || isTestActive) return;
+      isTestActive = true;
+      isSubmittingQuiz = false;
+      currentSession.questions = questions;
+      currentSession.answers = parseAnswersSafe(savedAnswers);
       currentSession.currentQuestionIdx = 0;
-      currentSession.answers = new Array(10).fill(null);
-      currentSession.antiCheatViolations = 0;
+      currentSession.quizStartedLocalAt = Date.now();
       currentSession.disqualified = false;
       currentSession.submitted = false;
+      initialViewportW = window.innerWidth;
+      initialViewportH = window.innerHeight;
+
+      currentSession.quizDeadlineAt = Number(serverDeadlineAt || (Date.now() + 600000));
+      try {
+        const startRes = await callApi({ action: "startQuiz", token: studentToken });
+        if (startRes.ok && startRes.quizDeadlineAt) {
+          currentSession.quizDeadlineAt = Number(startRes.quizDeadlineAt);
+        }
+      } catch (e) {}
 
       renderQuizQuestion();
       showScreen("screen-quiz");
-      showToast("Quiz Round Started! 10 Questions, 10 Minutes.", "info");
-    }
+      showToast("Quiz Started! Highest score + fastest time wins!", "info");
 
-    function getRoundQuestions() {
-      const r = appState.round;
-      return QUESTION_BANK[r] || QUESTION_BANK[1];
+      clearInterval(quizTimerHandle);
+      quizTimerHandle = setInterval(() => {
+        const adjustedNow = Date.now() + serverTimeSkewMs;
+        const rem = Math.max(0, Math.floor((currentSession.quizDeadlineAt - adjustedNow) / 1000));
+        const formatted = formatTime(rem);
+        document.getElementById("quiz-active-timer").textContent = formatted;
+        document.getElementById("quiz-header-clock").textContent = formatted;
+        if (rem <= 0) {
+          clearInterval(quizTimerHandle);
+          submitQuizAnswers(false);
+        }
+      }, 1000);
     }
 
     function renderQuizQuestion() {
-      const questions = getRoundQuestions();
+      const questions = currentSession.questions;
+      const totalQ = questions.length || 10;
       const idx = currentSession.currentQuestionIdx;
       const item = questions[idx];
+      if (!item) return;
 
-      document.getElementById("quiz-question-counter").textContent = `Question ${idx + 1} of 10`;
-      document.getElementById("quiz-subject-badge").textContent = item.subject;
+      document.getElementById("quiz-question-counter").textContent = `Question ${idx + 1} of ${totalQ}`;
+      document.getElementById("quiz-subject-badge").textContent = item.subject || "Science";
       document.getElementById("quiz-question-text").textContent = `${idx + 1}. ${item.q}`;
 
       const container = document.getElementById("quiz-options-container");
@@ -1145,43 +1013,43 @@
 
       item.options.forEach((optText, optIdx) => {
         const btn = document.createElement("button");
-        const isSelected = currentSession.answers[idx] === optIdx;
+        const isSelected = currentSession.answers[item.id] === optIdx;
         btn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border text-xs sm:text-sm font-medium transition-all flex items-center justify-between ${
           isSelected
             ? "bg-indigo-600/30 border-indigo-500 text-indigo-100 shadow-md ring-1 ring-indigo-500"
-            : "bg-slate-900 border-slate-800 text-slate-200 hover:bg-slate-850 hover:border-slate-700"
+            : "bg-slate-900 border-slate-800 text-slate-200 hover:bg-slate-800 hover:border-slate-700"
         }`;
         btn.innerHTML = `
           <div class="flex items-center gap-3">
             <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
               isSelected ? "bg-indigo-500 text-white" : "bg-slate-800 text-slate-400"
             }">${String.fromCharCode(65 + optIdx)}</span>
-            <span>${optText}</span>
+            <span>${escapeHtml(optText)}</span>
           </div>
-          ${isSelected ? '<span class="text-indigo-400 font-bold">●</span>' : ''}
+          ${isSelected ? '<span class="text-indigo-400 font-bold">●</span>' : ""}
         `;
-        btn.onclick = () => selectOption(idx, optIdx);
+        btn.onclick = () => {
+          if (currentSession.submitted || currentSession.disqualified) return;
+          container.style.pointerEvents = "none";
+          currentSession.answers[item.id] = optIdx;
+          callApi({ action: "saveAnswer", token: studentToken, questionId: item.id, answerIndex: optIdx }, 5000).catch(() => {});
+          renderQuizQuestion();
+          setTimeout(() => { container.style.pointerEvents = "auto"; }, 120);
+        };
         container.appendChild(btn);
       });
 
-      // Update Navigation Buttons
       const prevBtn = document.getElementById("btn-quiz-prev");
       const nextBtn = document.getElementById("btn-quiz-next");
+      prevBtn.disabled = idx === 0;
 
-      prevBtn.disabled = (idx === 0);
-      if (idx === 9) {
+      if (idx >= totalQ - 1) {
         nextBtn.innerHTML = `<span>Submit Quiz Answers ✅</span>`;
-        nextBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-md shadow-emerald-600/30";
+        nextBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-md shadow-emerald-600/30 disabled:opacity-60";
       } else {
         nextBtn.innerHTML = `<span>Next →</span>`;
-        nextBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-md shadow-indigo-600/30";
+        nextBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-md shadow-indigo-600/30 disabled:opacity-60";
       }
-    }
-
-    function selectOption(qIdx, optIdx) {
-      if (currentSession.submitted || currentSession.disqualified) return;
-      currentSession.answers[qIdx] = optIdx;
-      renderQuizQuestion();
     }
 
     document.getElementById("btn-quiz-prev").addEventListener("click", () => {
@@ -1192,792 +1060,665 @@
     });
 
     document.getElementById("btn-quiz-next").addEventListener("click", () => {
-      if (currentSession.currentQuestionIdx < 9) {
+      const totalQ = currentSession.questions.length || 10;
+      if (currentSession.currentQuestionIdx < totalQ - 1) {
         currentSession.currentQuestionIdx++;
         renderQuizQuestion();
       } else {
-        // Last question -> Submit
+        const answeredCount = Object.keys(currentSession.answers).length;
+        if (answeredCount < totalQ) {
+          if (!confirm(`You answered ${answeredCount} of ${totalQ} questions. Submit quiz now?`)) return;
+        }
         submitQuizAnswers(false);
       }
     });
 
-    // Anti-Cheat Engine Handlers
-    window.addEventListener("visibilitychange", handleAntiCheatTrigger);
-    window.addEventListener("blur", handleAntiCheatTrigger);
+    async function handleAntiCheatTrigger(reason) {
+      if (!isTestActive || isSubmittingQuiz) return;
+      const now = Date.now();
+      if (now - currentSession.quizStartedLocalAt < 2000) return;
+      if (now - lastAntiCheatAt < 2500) return;
+      lastAntiCheatAt = now;
 
-    function handleAntiCheatTrigger() {
-      const activeScreen = document.querySelector(".screen-view:not(.hidden)");
-      if (!activeScreen || activeScreen.id !== "screen-quiz") return;
-      if (currentSession.submitted || currentSession.disqualified) return;
-
-      currentSession.antiCheatViolations++;
-
-      if (currentSession.antiCheatViolations === 1) {
-        document.getElementById("anti-cheat-overlay").classList.remove("hidden");
-      } else if (currentSession.antiCheatViolations >= 2) {
-        currentSession.disqualified = true;
-        showToast("Disqualified! 2nd violation detected. Auto-submitting with 0 score.", "error");
-        submitQuizAnswers(true);
-      }
+      try {
+        const res = await callApi({ action: "antiCheat", token: studentToken, reason });
+        if (res.ok) {
+          if (res.disqualified) {
+            isTestActive = false;
+            currentSession.disqualified = true;
+            showToast("Disqualified! 2nd violation detected. Auto-submitting with 0 score.", "error");
+            await submitQuizAnswers(true);
+            return;
+          }
+          if (res.offense === 1) {
+            document.getElementById("anti-cheat-overlay").classList.remove("hidden");
+          }
+        }
+      } catch (e) {}
     }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) handleAntiCheatTrigger("visibilitychange");
+    });
+    window.addEventListener("blur", () => {
+      handleAntiCheatTrigger("window_blur");
+    });
+    window.addEventListener("resize", () => {
+      if (!isTestActive) return;
+      if (Math.abs(window.innerWidth - initialViewportW) > 120 || Math.abs(window.innerHeight - initialViewportH) > 220) {
+        handleAntiCheatTrigger("split_screen_resize");
+      }
+    });
 
     function dismissAntiCheatWarning() {
       document.getElementById("anti-cheat-overlay").classList.add("hidden");
     }
 
-    // Submit Answers and Compute Score
-    function submitQuizAnswers(forcedDisqualification = false) {
-      if (currentSession.submitted) return;
-      currentSession.submitted = true;
-      currentSession.quizEndTime = performance.now();
+    async function submitQuizAnswers(forcedDisqualification = false) {
+      if (isSubmittingQuiz) return;
+      isSubmittingQuiz = true;
+      isTestActive = false;
+      clearInterval(quizTimerHandle);
 
-      const questions = getRoundQuestions();
-      let calculatedScore = 0;
+      const nextBtn = document.getElementById("btn-quiz-next");
+      if (nextBtn) {
+        nextBtn.disabled = true;
+        nextBtn.textContent = "Submitting... ⏳";
+      }
 
-      if (!forcedDisqualification && !currentSession.disqualified) {
-        questions.forEach((item, index) => {
-          if (currentSession.answers[index] === item.ans) {
-            calculatedScore++;
-          }
+      try {
+        const res = await callApi({
+          action: "finishQuiz",
+          token: studentToken,
+          answers: currentSession.answers,
+          disqualified: !!forcedDisqualification
         });
-      } else {
-        calculatedScore = 0;
-      }
-
-      const totalTimeMs = Math.max(100, currentSession.quizEndTime - (currentSession.quizStartTime || currentSession.quizEndTime));
-      const totalTimeSec = (totalTimeMs / 1000);
-
-      // Save into appState participant
-      if (currentSession.studentId) {
-        const p = appState.participants.find(item => item.id === currentSession.studentId);
-        if (p) {
-          p.score = calculatedScore;
-          p.timeTakenSec = parseFloat(totalTimeSec.toFixed(3));
-          p.disqualified = currentSession.disqualified || forcedDisqualification;
-          p.answers = [...currentSession.answers];
-          p.submittedAt = Date.now();
+        if (res.ok && res.participant) {
+          renderStudentResults(res.participant, res.standings || []);
+          showScreen("screen-results");
+        } else {
+          throw new Error(res.error || "Submission rejected.");
         }
+      } catch (err) {
+        isSubmittingQuiz = false;
+        showToast("Retrying submission: " + err.message, "warning");
+        pollBackendState(true);
+      } finally {
+        if (nextBtn) nextBtn.disabled = false;
       }
-
-      computeWinnersAndPayouts();
-      saveAppState(appState);
-
-      // Render Screen 6 (Results)
-      renderStudentResults(calculatedScore, totalTimeSec, forcedDisqualification || currentSession.disqualified);
-      showScreen("screen-results");
     }
 
-    function renderStudentResults(score, timeSec, isDisqualified) {
-      document.getElementById("result-score").textContent = isDisqualified ? "DISQUALIFIED (0)" : `${score} / 10`;
-      document.getElementById("result-time").textContent = `${timeSec.toFixed(3)}s`;
+    function renderStudentResults(part, standings) {
+      const totalQ = (part.answerKey && part.answerKey.length) || 10;
+      const isDisq = Boolean(part.disqualified);
+      document.getElementById("result-emoji").textContent = isDisq ? "❌" : "🎉";
+      document.getElementById("result-heading").textContent = isDisq ? "Disqualified (Anti-Cheat)" : "Quiz Completed!";
+      document.getElementById("result-score").textContent = isDisq ? "DISQUALIFIED (0)" : `${part.score || 0} / ${totalQ}`;
+      document.getElementById("result-time").textContent = `${Number(part.timeTaken || 0).toFixed(3)}s`;
 
-      // Answer Key Render
-      const questions = getRoundQuestions();
-      const container = document.getElementById("result-answer-key");
-      container.innerHTML = "";
+      const sig = `${part.id || studentToken}_${part.score}_${isDisq}`;
+      if (part.answerKey && part.answerKey.length > 0 && lastAnswerKeySig !== sig) {
+        lastAnswerKeySig = sig;
+        const parsedAns = parseAnswersSafe(part.answers);
+        const container = document.getElementById("result-answer-key");
+        container.innerHTML = "";
 
-      questions.forEach((q, idx) => {
-        const studentChoice = currentSession.answers[idx];
-        const isCorrect = (!isDisqualified && studentChoice === q.ans);
-        const card = document.createElement("div");
-        card.className = `p-3 rounded-xl border text-xs ${
-          isCorrect ? "bg-emerald-950/40 border-emerald-500/30" : "bg-rose-950/40 border-rose-500/30"
-        }`;
-        card.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
-            <span class="font-bold text-slate-200">${idx + 1}. ${q.q}</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${
-              isCorrect ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"
-            }">${isCorrect ? "CORRECT ✓" : "INCORRECT ✕"}</span>
-          </div>
-          <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px]">
-            <div class="text-slate-400">Your Answer: <span class="font-semibold ${isCorrect ? 'text-emerald-400' : 'text-rose-400'}">${studentChoice !== null ? q.options[studentChoice] : 'Not Answered'}</span></div>
-            <div class="text-slate-400">Correct Answer: <span class="font-semibold text-emerald-400">${q.options[q.ans]}</span></div>
-          </div>
-        `;
-        container.appendChild(card);
-      });
+        part.answerKey.forEach((q, idx) => {
+          const chosenIdx = parsedAns[q.id];
+          const isCorrect = !isDisq && chosenIdx !== undefined && chosenIdx !== null && Number(chosenIdx) === Number(q.answer);
+          const chosenText = (chosenIdx !== undefined && chosenIdx !== null && q.options[chosenIdx] !== undefined)
+            ? q.options[chosenIdx]
+            : "Not Answered";
+          const correctText = q.options[q.answer];
 
-      renderStandingsTable();
-    }
-
-    // --- 10. LEADERBOARD COMPUTATION & TIE BREAKING ---
-    function computeWinnersAndPayouts() {
-      // Sort approved participants: Disqualified last, then Score DESC, then Time Taken ASC
-      const validParticipants = appState.participants.filter(p => p.status === "approved");
-
-      validParticipants.sort((a, b) => {
-        if (a.disqualified && !b.disqualified) return 1;
-        if (!a.disqualified && b.disqualified) return -1;
-        if (b.score !== a.score) return b.score - a.score;
-        return a.timeTakenSec - b.timeTakenSec;
-      });
-
-      // Prize tiers: Rank 1: ₹300, Rank 2: ₹200, Rank 3: ₹150, Rank 4: ₹100, Rank 5: ₹50
-      const PRIZES = [300, 200, 150, 100, 50];
-
-      // Maintain existing paid or removed statuses to avoid flicker
-      const currentWinnersMap = new Map();
-      appState.winners.forEach(w => currentWinnersMap.set(w.id, w));
-
-      const updatedWinners = [];
-      for (let i = 0; i < Math.min(5, validParticipants.length); i++) {
-        const p = validParticipants[i];
-        if (p.disqualified) continue; // Disqualified students are excluded from cash prizes
-
-        const existing = currentWinnersMap.get(p.id);
-        updatedWinners.push({
-          id: p.id,
-          name: p.name,
-          phone: p.phone,
-          utr: p.utr,
-          rank: i + 1,
-          score: p.score,
-          timeTakenSec: p.timeTakenSec,
-          prize: PRIZES[i] || 0,
-          status: existing ? existing.status : "unpaid"
+          const card = document.createElement("div");
+          card.className = `p-3 rounded-xl border text-xs ${
+            isCorrect ? "bg-emerald-950/40 border-emerald-500/30" : "bg-rose-950/40 border-rose-500/30"
+          }`;
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <span class="font-bold text-slate-200">${idx + 1}. ${escapeHtml(q.q)}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${
+                isCorrect ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"
+              }">${isCorrect ? "CORRECT ✓" : "INCORRECT ✕"}</span>
+            </div>
+            <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px]">
+              <div class="text-slate-400">Your Answer: <span class="font-semibold ${isCorrect ? "text-emerald-400" : "text-rose-400"}">${escapeHtml(chosenText)}</span></div>
+              <div class="text-slate-400">Correct Answer: <span class="font-semibold text-emerald-400">${escapeHtml(correctText)}</span></div>
+            </div>
+          `;
+          container.appendChild(card);
         });
       }
 
-      appState.winners = updatedWinners;
-
-      // Check if current user is top 5
-      if (currentSession.studentId) {
-        const inTop5 = updatedWinners.some(w => w.id === currentSession.studentId);
-        const alertBox = document.getElementById("result-prize-alert");
-        if (alertBox) {
-          if (inTop5) alertBox.classList.remove("hidden");
-          else alertBox.classList.add("hidden");
-        }
-      }
+      renderStandingsTable(standings);
     }
 
-    // --- 11. NON-FLICKERING DOM DIFFING RENDERING (ADMIN & LEADERBOARD) ---
-
-    // Standings Table
-    function renderStandingsTable() {
+    function renderStandingsTable(standings) {
       const tbody = document.getElementById("standings-table-body");
       if (!tbody) return;
 
-      const validParticipants = appState.participants.filter(p => p.status === "approved");
-      validParticipants.sort((a, b) => {
+      const sorted = [...(standings || [])].sort((a, b) => {
         if (a.disqualified && !b.disqualified) return 1;
         if (!a.disqualified && b.disqualified) return -1;
-        if (b.score !== a.score) return b.score - a.score;
-        return a.timeTakenSec - b.timeTakenSec;
+        const scoreDiff = Number(b.score || 0) - Number(a.score || 0);
+        if (scoreDiff !== 0) return scoreDiff;
+        return Number(a.timeTaken || 999999) - Number(b.timeTaken || 999999);
       });
 
-      if (validParticipants.length === 0) {
+      // Check if current student is in Top 3
+      const alertBox = document.getElementById("result-prize-alert");
+      if (alertBox) {
+        const myIdx = sorted.findIndex(p => p.phone === currentSession.phone && !p.disqualified);
+        if (myIdx >= 0 && myIdx < 3) alertBox.classList.remove("hidden");
+        else alertBox.classList.add("hidden");
+      }
+
+      const sig = JSON.stringify(sorted.map(p => [p.name, p.score, p.timeTaken, p.disqualified]));
+      if (sig === lastLeaderboardSig) return;
+      lastLeaderboardSig = sig;
+
+      if (sorted.length === 0) {
         tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-500 italic">No approved submissions yet.</td></tr>`;
         return;
       }
 
-      const PRIZE_TAGS = ["₹300 🥇", "₹200 🥈", "₹150 🥉", "₹100 🎖️", "₹50 🎖️"];
-
-      // Reconcile rows
+      const PRIZE_TAGS = ["₹300 🥇", "₹200 🥈", "₹100 🥉"];
       tbody.innerHTML = "";
-      validParticipants.forEach((p, idx) => {
+      sorted.forEach((p, idx) => {
         const tr = document.createElement("tr");
-        const isCurrent = (p.id === currentSession.studentId);
-        const isTop5 = idx < 5 && !p.disqualified;
+        const isCurrent = p.phone === currentSession.phone;
+        const isTop3 = idx < 3 && !p.disqualified;
 
-        tr.className = `${isCurrent ? 'bg-indigo-950/40 font-bold' : ''} hover:bg-slate-900/50 transition-colors`;
+        tr.className = `${isCurrent ? "bg-indigo-950/40 font-bold" : ""} hover:bg-slate-900/50 transition-colors`;
         tr.innerHTML = `
           <td class="py-2.5 px-3">
             <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-mono font-bold ${
-              idx === 0 ? 'bg-amber-500 text-slate-950' :
-              idx === 1 ? 'bg-slate-300 text-slate-950' :
-              idx === 2 ? 'bg-amber-700 text-white' :
-              'bg-slate-800 text-slate-300'
+              idx === 0 ? "bg-amber-500 text-slate-950" :
+              idx === 1 ? "bg-slate-300 text-slate-950" :
+              idx === 2 ? "bg-amber-700 text-white" :
+              "bg-slate-800 text-slate-300"
             }">${idx + 1}</span>
           </td>
           <td class="py-2.5 px-3">
             <div class="flex items-center gap-1.5">
-              <span>${p.name}</span>
-              ${p.disqualified ? '<span class="text-[9px] px-1 rounded bg-rose-500/20 text-rose-400 font-bold">DISQUALIFIED</span>' : ''}
-              ${isCurrent ? '<span class="text-[9px] px-1 rounded bg-indigo-500 text-white font-bold">YOU</span>' : ''}
+              <span>${escapeHtml(p.name)}</span>
+              ${p.disqualified ? '<span class="text-[9px] px-1 rounded bg-rose-500/20 text-rose-400 font-bold">DISQUALIFIED</span>' : ""}
+              ${isCurrent ? '<span class="text-[9px] px-1 rounded bg-indigo-500 text-white font-bold">YOU</span>' : ""}
             </div>
           </td>
-          <td class="py-2.5 px-3 font-mono font-bold ${p.disqualified ? 'text-rose-400' : 'text-emerald-400'}">${p.score}/10</td>
-          <td class="py-2.5 px-3 font-mono text-slate-400">${p.timeTakenSec.toFixed(3)}s</td>
-          <td class="py-2.5 px-3 text-right font-bold ${isTop5 ? 'text-amber-400' : 'text-slate-500'}">
-            ${isTop5 ? PRIZE_TAGS[idx] : '-'}
+          <td class="py-2.5 px-3 font-mono font-bold ${p.disqualified ? "text-rose-400" : "text-emerald-400"}">${escapeHtml(p.score)}/10</td>
+          <td class="py-2.5 px-3 font-mono text-slate-400">${Number(p.timeTaken || 0).toFixed(3)}s</td>
+          <td class="py-2.5 px-3 text-right font-bold ${isTop3 ? "text-amber-400" : "text-slate-500"}">
+            ${isTop3 ? PRIZE_TAGS[idx] : "-"}
           </td>
         `;
         tbody.appendChild(tr);
       });
     }
 
-    // Admin Pending UTRs: Keyed rendering to prevent disappearing cards/flicker
-    function renderAdminPendingUtrs() {
-      const container = document.getElementById("pending-utrs-list");
-      const badge = document.getElementById("pending-utr-count-badge");
-      if (!container) return;
+    // ====================================================
+    // ADMIN LIVE CLOUD DASHBOARD (ZERO-FLICKER KEYED DIFF)
+    // ====================================================
+    async function adminPollState(force = false) {
+      if (!adminToken) return;
+      if (isPollingAdmin && !force) return;
+      isPollingAdmin = true;
+      syncAdminButtonVisibility();
 
-      const pending = appState.participants.filter(p => p.status === "pending");
-      if (badge) badge.textContent = pending.length;
-
-      // Keyed reconciliation
-      const currentDomIds = new Set(Array.from(container.children).map(c => c.getAttribute("data-id")));
-      const newIds = new Set(pending.map(p => p.id));
-
-      // Remove DOM nodes that are no longer pending
-      Array.from(container.children).forEach(child => {
-        const id = child.getAttribute("data-id");
-        if (!newIds.has(id)) {
-          child.remove();
+      try {
+        const res = await callApi({ action: "adminState", adminToken });
+        if (!res.ok) {
+          const errMsg = String(res.error || "").toLowerCase();
+          if (errMsg.includes("pin") || errMsg.includes("auth") || errMsg.includes("token")) {
+            adminToken = "";
+            localStorage.removeItem("cbse_admin_token");
+            syncAdminButtonVisibility();
+            closeAdminDashboard();
+            openAdminPinModal();
+          }
+          return;
         }
-      });
 
-      if (pending.length === 0) {
-        if (container.children.length === 0) {
-          container.innerHTML = `<div class="p-4 text-center text-xs text-slate-500 italic">No pending UTR verifications.</div>`;
+        if (res.round && res.round.round) {
+          currentRoundNumber = Number(res.round.round);
+          document.getElementById("active-round-badge").textContent = `ROUND ${currentRoundNumber}`;
+          document.getElementById("admin-round-indicator").textContent = `ROUND ${currentRoundNumber}`;
         }
-        return;
-      } else {
-        // If placeholder exists, remove it
-        const placeholder = container.querySelector(".italic");
-        if (placeholder) placeholder.remove();
+
+        // 1. Pending UTR Approvals
+        const utrBox = document.getElementById("pending-utrs-list");
+        const utrBadge = document.getElementById("pending-utr-count-badge");
+        if (utrBox) {
+          const pending = res.pending || [];
+          if (utrBadge) utrBadge.textContent = pending.length;
+          const validIds = new Set(pending.map(p => p.id));
+
+          Array.from(utrBox.children).forEach(child => {
+            const id = child.getAttribute("data-id");
+            if (id && !validIds.has(id) && !lockedCardIds.has(id)) child.remove();
+          });
+
+          if (pending.length === 0) {
+            if (utrBox.children.length === 0) {
+              utrBox.innerHTML = `<div class="placeholder-empty p-4 text-center text-xs text-slate-500 italic">No pending UTR verifications.</div>`;
+            }
+          } else {
+            const ph = utrBox.querySelector(".placeholder-empty");
+            if (ph) ph.remove();
+            pending.forEach(p => {
+              if (lockedCardIds.has(p.id)) return;
+              if (!utrBox.querySelector(`[data-id="${p.id}"]`)) {
+                const card = document.createElement("div");
+                card.setAttribute("data-id", p.id);
+                card.className = "bg-slate-950/90 border border-slate-800 p-3 rounded-xl transition-all duration-300 flex items-center justify-between gap-3";
+                card.innerHTML = `
+                  <div class="space-y-0.5 text-xs">
+                    <div class="flex items-center gap-2">
+                      <span class="font-bold text-slate-200">${escapeHtml(p.name)}</span>
+                      <span class="font-mono text-slate-400 text-[11px]">+91 ${escapeHtml(p.phone)}</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-[11px]">
+                      <span class="text-slate-500">UTR:</span>
+                      <span class="font-mono font-bold text-amber-400 tracking-wider">${escapeHtml(p.utr)}</span>
+                      <button type="button" onclick="copyText('${escapeHtml(p.utr)}', 'UTR Copied!')" class="text-[10px] text-indigo-400 hover:underline">Copy</button>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 action-buttons">
+                    <button type="button" onclick="adminApproveUtr('${escapeHtml(p.id)}')" class="px-2.5 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">Approve ✅</button>
+                    <button type="button" onclick="adminRejectUtr('${escapeHtml(p.id)}')" class="px-2.5 py-1.5 bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 border border-rose-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">Reject ❌</button>
+                  </div>
+                `;
+                utrBox.appendChild(card);
+              }
+            });
+          }
+        }
+
+        // 2. Top 3 Winners Payouts (Rank 1: ₹300, Rank 2: ₹200, Rank 3: ₹100)
+        const winBox = document.getElementById("winners-payout-list");
+        if (winBox) {
+          const dueWinners = (res.winners || [])
+            .filter(w => w.status === "DUE" && Number(w.rank) <= 3)
+            .sort((a, b) => Number(a.rank) - Number(b.rank));
+          const validWinIds = new Set(dueWinners.map(w => w.id));
+
+          Array.from(winBox.children).forEach(child => {
+            const id = child.getAttribute("data-winner-id");
+            if (id && !validWinIds.has(id) && !lockedCardIds.has(`win_${id}`)) child.remove();
+          });
+
+          if (dueWinners.length === 0) {
+            if (winBox.children.length === 0) {
+              winBox.innerHTML = `<div class="placeholder-empty p-4 text-center text-xs text-slate-500 italic">No unpaid Top 3 winners currently pending.</div>`;
+            }
+          } else {
+            const ph = winBox.querySelector(".placeholder-empty");
+            if (ph) ph.remove();
+            dueWinners.forEach(w => {
+              if (lockedCardIds.has(`win_${w.id}`)) return;
+              const prizeAmt = TOP3_PRIZES[Number(w.rank) - 1] || w.prize;
+              if (!winBox.querySelector(`[data-winner-id="${w.id}"]`)) {
+                const card = document.createElement("div");
+                card.setAttribute("data-winner-id", w.id);
+                card.className = "bg-slate-950/90 border border-amber-500/30 p-3 rounded-xl transition-all duration-300 flex items-center justify-between gap-3";
+                card.innerHTML = `
+                  <div class="space-y-0.5 text-xs">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 font-mono">Rank ${escapeHtml(w.rank)}</span>
+                      <span class="font-bold text-slate-200">${escapeHtml(w.name)}</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-[11px]">
+                      <span class="font-mono text-slate-400">PhonePe: ${escapeHtml(w.phone)}</span>
+                      <button type="button" onclick="copyText('${escapeHtml(w.phone)}', 'PhonePe Number Copied!')" class="text-[10px] text-indigo-400 hover:underline">Copy</button>
+                    </div>
+                    <div class="text-[11px] font-bold text-amber-400">Cash Prize: ₹${escapeHtml(prizeAmt)}</div>
+                  </div>
+                  <div class="flex items-center gap-1.5 winner-actions">
+                    <button type="button" onclick="adminMarkWinnerPaid('${escapeHtml(w.id)}')" class="px-2.5 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">Paid ✅</button>
+                    <button type="button" onclick="adminRemoveWinner('${escapeHtml(w.id)}')" class="px-2.5 py-1.5 bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 border border-rose-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">Remove ❌</button>
+                  </div>
+                `;
+                winBox.appendChild(card);
+              }
+            });
+          }
+        }
+
+        // 3. Pending Refunds (Current Round Unpaid Only + Paid/Remove)
+        const refBox = document.getElementById("pending-refunds-list");
+        const refBadge = document.getElementById("refunds-count-badge");
+        if (refBox) {
+          const activeRefunds = (res.refunds || []).filter(r => String(r.status || "").toUpperCase() === "PENDING");
+          if (refBadge) refBadge.textContent = activeRefunds.length;
+          const validRefIds = new Set(activeRefunds.map(r => safeDomId("ref", r.id || `${r.round}_${r.phone}`)));
+
+          Array.from(refBox.children).forEach(child => {
+            if (child.id && !validRefIds.has(child.id) && !lockedCardIds.has(child.id)) child.remove();
+          });
+
+          if (activeRefunds.length === 0) {
+            if (refBox.children.length === 0) {
+              refBox.innerHTML = `<div class="placeholder-empty p-3 text-center text-xs text-slate-500 italic">No pending refunds in current round.</div>`;
+            }
+          } else {
+            const ph = refBox.querySelector(".placeholder-empty");
+            if (ph) ph.remove();
+            activeRefunds.forEach(ref => {
+              const domId = safeDomId("ref", ref.id || `${ref.round}_${ref.phone}`);
+              activeRefundLookup.set(domId, ref);
+              if (lockedCardIds.has(domId)) return;
+              if (!document.getElementById(domId)) {
+                const item = document.createElement("div");
+                item.id = domId;
+                item.className = "p-2.5 bg-slate-950/90 border border-rose-900/50 rounded-xl flex items-center justify-between gap-2 text-xs transition-all duration-300";
+                item.innerHTML = `
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-bold text-slate-200">${escapeHtml(ref.name)}</span>
+                      <span class="font-mono font-bold text-amber-400">₹${escapeHtml(ref.amount || 50)}</span>
+                      <span class="text-[10px] text-slate-500 font-mono">(R${escapeHtml(ref.round || currentRoundNumber)})</span>
+                    </div>
+                    <p class="text-[11px] font-mono text-emerald-400 mt-0.5">📱 ${escapeHtml(ref.phone)}</p>
+                    <p class="text-[10px] text-slate-500">${escapeHtml(ref.reason || "Round Cancelled")}</p>
+                  </div>
+                  <div class="flex items-center gap-1.5 refund-actions">
+                    <button type="button" onclick="copyText('${escapeHtml(ref.phone)}', 'PhonePe Number Copied!')" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-indigo-300 rounded-lg text-[11px] font-bold border border-slate-700">Copy</button>
+                    <button type="button" onclick="adminMarkRefundPaid('${domId}')" class="px-2.5 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">Paid ✅</button>
+                    <button type="button" onclick="adminRemoveRefund('${domId}')" class="px-2.5 py-1.5 bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 border border-rose-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">Remove ❌</button>
+                  </div>
+                `;
+                refBox.appendChild(item);
+              }
+            });
+          }
+        }
+      } catch (e) {
+        console.error("Admin poll error:", e);
+      } finally {
+        isPollingAdmin = false;
       }
-
-      // Add or update nodes
-      pending.forEach(p => {
-        let card = container.querySelector(`[data-id="${p.id}"]`);
-        if (!card) {
-          card = document.createElement("div");
-          card.setAttribute("data-id", p.id);
-          card.className = "bg-slate-950/90 border border-slate-800 p-3 rounded-xl transition-all duration-300 flex items-center justify-between gap-3";
-          container.appendChild(card);
-        }
-
-        card.innerHTML = `
-          <div class="space-y-0.5 text-xs">
-            <div class="flex items-center gap-2">
-              <span class="font-bold text-slate-200">${p.name}</span>
-              <span class="font-mono text-slate-400 text-[11px]">+91 ${p.phone}</span>
-            </div>
-            <div class="flex items-center gap-2 text-[11px]">
-              <span class="text-slate-500">UTR:</span>
-              <span class="font-mono font-bold text-amber-400 tracking-wider">${p.utr}</span>
-              <button onclick="copyText('${p.utr}', 'UTR Copied!')" class="text-[10px] text-indigo-400 hover:underline">Copy</button>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 action-buttons">
-            <button onclick="adminApproveUtr('${p.id}')" class="px-2.5 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">
-              Approve ✅
-            </button>
-            <button onclick="adminRejectUtr('${p.id}')" class="px-2.5 py-1.5 bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 border border-rose-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">
-              Reject ❌
-            </button>
-          </div>
-        `;
-      });
     }
 
-    // Instant Visual Feedback Admin Approvals
+    function animateAdminCardAction(lockKey, cardEl, borderAddClass, borderRemoveClass, btnContainerSelector, statusHtml, apiCallFn, successMsg) {
+      if (lockedCardIds.has(lockKey)) return;
+      lockedCardIds.add(lockKey);
+      if (cardEl) {
+        if (borderRemoveClass) cardEl.classList.remove(borderRemoveClass);
+        cardEl.classList.add(...borderAddClass.split(" "));
+        const box = cardEl.querySelector(btnContainerSelector);
+        if (box) box.innerHTML = statusHtml;
+      }
+      Promise.resolve()
+        .then(() => apiCallFn())
+        .then(() => { if (successMsg) showToast(successMsg, "success"); })
+        .catch(err => showToast("Action Error: " + err.message, "error"))
+        .finally(() => {
+          setTimeout(() => {
+            if (cardEl) cardEl.classList.add("fade-out");
+            setTimeout(() => {
+              if (cardEl) cardEl.remove();
+              lockedCardIds.delete(lockKey);
+              adminPollState(true);
+            }, 350);
+          }, 450);
+        });
+    }
+
     function adminApproveUtr(studentId) {
       const card = document.querySelector(`[data-id="${studentId}"]`);
-      if (card) {
-        card.classList.remove("border-slate-800");
-        card.classList.add("border-emerald-500", "bg-emerald-950/30");
-        const actionBox = card.querySelector(".action-buttons");
-        if (actionBox) actionBox.innerHTML = `<span class="text-xs font-bold text-emerald-400 animate-pulse">Approved! ✅</span>`;
-      }
-
-      setTimeout(() => {
-        if (card) card.classList.add("fade-out");
-        setTimeout(() => {
-          const p = appState.participants.find(item => item.id === studentId);
-          if (p) {
-            p.status = "approved";
-            saveAppState(appState);
-            renderAdminPendingUtrs();
-            updateWaitingLobbyCounters();
-            showToast(`Approved student ${p.name}!`, "success");
-          }
-        }, 400);
-      }, 500);
+      animateAdminCardAction(
+        studentId,
+        card,
+        "border-emerald-500 bg-emerald-950/30",
+        "border-slate-800",
+        ".action-buttons",
+        `<span class="text-xs font-bold text-emerald-400">Approved! ✅</span>`,
+        () => callApi({ action: "approve", adminToken, participantId: studentId }),
+        "Student payment approved!"
+      );
     }
 
     function adminRejectUtr(studentId) {
+      if (!confirm("Reject this student's UTR?")) return;
       const card = document.querySelector(`[data-id="${studentId}"]`);
-      if (card) {
-        card.classList.remove("border-slate-800");
-        card.classList.add("border-rose-500", "bg-rose-950/30");
-        const actionBox = card.querySelector(".action-buttons");
-        if (actionBox) actionBox.innerHTML = `<span class="text-xs font-bold text-rose-400">Rejected ❌</span>`;
-      }
-
-      setTimeout(() => {
-        if (card) card.classList.add("fade-out");
-        setTimeout(() => {
-          const p = appState.participants.find(item => item.id === studentId);
-          if (p) {
-            p.status = "rejected";
-            // Add to refunds log
-            appState.refunds.push({
-              id: "REF_" + Date.now(),
-              name: p.name,
-              phone: p.phone,
-              utr: p.utr,
-              amount: 50,
-              reason: "UTR Submission Rejected by Admin",
-              timestamp: Date.now()
-            });
-            saveAppState(appState);
-            renderAdminPendingUtrs();
-            renderAdminRefunds();
-            showToast(`Rejected UTR for ${p.name}. Moved to refund queue.`, "warning");
-          }
-        }, 400);
-      }, 500);
-    }
-
-    // Top 5 Winners Payouts: Non-flickering keyed cards
-    function renderAdminWinners() {
-      const container = document.getElementById("winners-payout-list");
-      if (!container) return;
-
-      const activeWinners = appState.winners.filter(w => w.status === "unpaid");
-
-      if (activeWinners.length === 0) {
-        container.innerHTML = `<div class="p-4 text-center text-xs text-slate-500 italic">No unpaid top 5 winners currently pending.</div>`;
-        return;
-      }
-
-      // Reconcile
-      const placeholder = container.querySelector(".italic");
-      if (placeholder) placeholder.remove();
-
-      const newIds = new Set(activeWinners.map(w => w.id));
-      Array.from(container.children).forEach(child => {
-        const id = child.getAttribute("data-winner-id");
-        if (!newIds.has(id)) child.remove();
-      });
-
-      activeWinners.forEach(w => {
-        let card = container.querySelector(`[data-winner-id="${w.id}"]`);
-        if (!card) {
-          card = document.createElement("div");
-          card.setAttribute("data-winner-id", w.id);
-          card.className = "bg-slate-950/90 border border-amber-500/30 p-3 rounded-xl transition-all duration-300 flex items-center justify-between gap-3";
-          container.appendChild(card);
-        }
-
-        card.innerHTML = `
-          <div class="space-y-0.5 text-xs">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 font-mono">Rank ${w.rank}</span>
-              <span class="font-bold text-slate-200">${w.name}</span>
-            </div>
-            <div class="flex items-center gap-2 text-[11px]">
-              <span class="font-mono text-slate-400">PhonePe: ${w.phone}</span>
-              <button onclick="copyText('${w.phone}', 'PhonePe Number Copied!')" class="text-[10px] text-indigo-400 hover:underline">Copy</button>
-            </div>
-            <div class="text-[11px] font-bold text-amber-400">Cash Prize: ₹${w.prize}</div>
-          </div>
-          <div class="flex items-center gap-1.5 winner-actions">
-            <button onclick="adminMarkWinnerPaid('${w.id}')" class="px-2.5 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">
-              Paid ✅
-            </button>
-            <button onclick="adminRemoveWinner('${w.id}')" class="px-2.5 py-1.5 bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 border border-rose-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">
-              Remove ❌
-            </button>
-          </div>
-        `;
-      });
+      animateAdminCardAction(
+        studentId,
+        card,
+        "border-rose-500 bg-rose-950/30",
+        "border-slate-800",
+        ".action-buttons",
+        `<span class="text-xs font-bold text-rose-400">Rejected ❌</span>`,
+        () => callApi({ action: "reject", adminToken, participantId: studentId }),
+        "UTR rejected & moved to refund queue."
+      );
     }
 
     function adminMarkWinnerPaid(winnerId) {
+      if (!confirm("Confirm: Cash prize paid via PhonePe?")) return;
       const card = document.querySelector(`[data-winner-id="${winnerId}"]`);
-      if (card) {
-        card.classList.remove("border-amber-500/30");
-        card.classList.add("border-emerald-500", "bg-emerald-950/40");
-        const actionBox = card.querySelector(".winner-actions");
-        if (actionBox) actionBox.innerHTML = `<span class="text-xs font-bold text-emerald-400">PAID! ✅</span>`;
-      }
-
-      setTimeout(() => {
-        if (card) card.classList.add("fade-out");
-        setTimeout(() => {
-          const w = appState.winners.find(item => item.id === winnerId);
-          if (w) {
-            w.status = "paid";
-            w.paidAt = Date.now();
-            saveAppState(appState);
-            renderAdminWinners();
-            showToast(`Marked prize of ₹${w.prize} for ${w.name} as PAID!`, "success");
-          }
-        }, 400);
-      }, 500);
+      animateAdminCardAction(
+        `win_${winnerId}`,
+        card,
+        "border-emerald-500 bg-emerald-950/40",
+        "border-amber-500/30",
+        ".winner-actions",
+        `<span class="text-xs font-bold text-emerald-400">PAID! ✅</span>`,
+        () => callApi({ action: "markPaid", adminToken, winnerId }),
+        "Winner payout marked PAID!"
+      );
     }
 
     function adminRemoveWinner(winnerId) {
+      if (!confirm("Disqualify and remove this winner?")) return;
       const card = document.querySelector(`[data-winner-id="${winnerId}"]`);
-      if (card) {
-        card.classList.remove("border-amber-500/30");
-        card.classList.add("border-rose-500", "bg-rose-950/40");
-        const actionBox = card.querySelector(".winner-actions");
-        if (actionBox) actionBox.innerHTML = `<span class="text-xs font-bold text-rose-400">REMOVED ❌</span>`;
-      }
-
-      setTimeout(() => {
-        if (card) card.classList.add("fade-out");
-        setTimeout(() => {
-          const w = appState.winners.find(item => item.id === winnerId);
-          if (w) {
-            w.status = "removed";
-            w.removedAt = Date.now();
-            // Also mark participant as disqualified
-            const p = appState.participants.find(item => item.id === winnerId);
-            if (p) p.disqualified = true;
-
-            computeWinnersAndPayouts();
-            saveAppState(appState);
-            renderAdminWinners();
-            renderStandingsTable();
-            showToast(`Removed winner ${w.name}. Standings recalculated.`, "warning");
-          }
-        }, 400);
-      }, 500);
+      animateAdminCardAction(
+        `win_${winnerId}`,
+        card,
+        "border-rose-500 bg-rose-950/40",
+        "border-amber-500/30",
+        ".winner-actions",
+        `<span class="text-xs font-bold text-rose-400">REMOVED ❌</span>`,
+        () => callApi({ action: "removeWinner", adminToken, winnerId }),
+        "Winner removed & Top 3 recalculated."
+      );
     }
 
-    // Pending Refunds List
-    function renderAdminRefunds() {
-      const container = document.getElementById("pending-refunds-list");
-      const badge = document.getElementById("refunds-count-badge");
-      if (!container) return;
-
-      const refunds = appState.refunds || [];
-      if (badge) badge.textContent = refunds.length;
-
-      if (refunds.length === 0) {
-        container.innerHTML = `<div class="p-3 text-center text-xs text-slate-500 italic">No pending refunds in queue.</div>`;
-        return;
-      }
-
-      container.innerHTML = "";
-      refunds.slice().reverse().forEach(ref => {
-        const item = document.createElement("div");
-        item.className = "p-2.5 bg-slate-950/80 border border-slate-800 rounded-lg flex items-center justify-between text-xs";
-        item.innerHTML = `
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-bold text-slate-200">${ref.name}</span>
-              <span class="font-mono text-amber-400">₹${ref.amount}</span>
-            </div>
-            <p class="text-[10px] text-slate-500 mt-0.5">${ref.reason}</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="font-mono text-slate-300 text-[11px]">${ref.phone}</span>
-            <button onclick="copyText('${ref.phone}', 'PhonePe Number Copied!')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-indigo-300 rounded text-[10px] border border-slate-700">Copy Phone</button>
-          </div>
-        `;
-        container.appendChild(item);
-      });
+    function adminMarkRefundPaid(domId) {
+      const rec = activeRefundLookup.get(domId);
+      if (!rec) return;
+      if (!confirm(`Confirm: ₹${rec.amount || 50} refund paid to ${rec.name} (${rec.phone})?`)) return;
+      const card = document.getElementById(domId);
+      animateAdminCardAction(
+        domId,
+        card,
+        "border-emerald-500 bg-emerald-950/40",
+        "border-rose-900/50",
+        ".refund-actions",
+        `<span class="text-xs font-bold text-emerald-400">PAID! ✅</span>`,
+        () => callApi({
+          action: "markRefundPaid",
+          adminToken,
+          refundId: rec.id || "",
+          phone: rec.phone || "",
+          round: rec.round || currentRoundNumber
+        }),
+        `Refund ₹${rec.amount || 50} marked PAID!`
+      );
     }
 
-    // --- 12. WORKING REFRESH BUTTONS WITH VISUAL FEEDBACK ---
-    function attachRefreshHandler(buttonId, callback) {
+    function adminRemoveRefund(domId) {
+      const rec = activeRefundLookup.get(domId);
+      if (!rec) return;
+      if (!confirm(`Remove refund entry for ${rec.name}?`)) return;
+      const card = document.getElementById(domId);
+      animateAdminCardAction(
+        domId,
+        card,
+        "border-rose-500 bg-rose-950/40",
+        "border-rose-900/50",
+        ".refund-actions",
+        `<span class="text-xs font-bold text-rose-400">REMOVED ❌</span>`,
+        () => callApi({
+          action: "removeRefund",
+          adminToken,
+          refundId: rec.id || "",
+          phone: rec.phone || "",
+          round: rec.round || currentRoundNumber
+        }),
+        "Refund entry removed."
+      );
+    }
+
+    // --- ADMIN LIFECYCLE CONTROLS ---
+    async function runAdminLifecycle(btnId, actionFn, successMsg) {
+      const btn = document.getElementById(btnId);
+      if (btn) btn.disabled = true;
+      try {
+        const res = await actionFn();
+        if (res && !res.ok) {
+          showToast(res.error || "Action failed.", "error");
+        } else {
+          lockedCardIds.clear();
+          lastLeaderboardSig = "";
+          if (successMsg) showToast(successMsg, "success");
+          await adminPollState(true);
+          await pollBackendState(true);
+        }
+      } catch (e) {
+        showToast("Error: " + e.message, "error");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    document.getElementById("btn-force-start").addEventListener("click", () => {
+      if (!confirm("Force start quiz now for all approved students?")) return;
+      runAdminLifecycle("btn-force-start", () => callApi({ action: "forceStart", adminToken }), "Quiz Force Started!");
+    });
+
+    document.getElementById("btn-cancel-refund").addEventListener("click", () => {
+      if (!confirm(`Cancel Round ${currentRoundNumber}, queue ₹50 refunds, and reload Round ${currentRoundNumber} fresh?`)) return;
+      runAdminLifecycle("btn-cancel-refund", () => callApi({ action: "cancelRound", adminToken }), `Round ${currentRoundNumber} cancelled & reloaded fresh!`);
+    });
+
+    document.getElementById("btn-restart-round").addEventListener("click", () => {
+      if (!confirm(`Archive current round & refunds, and restart Round ${currentRoundNumber} cleanly?`)) return;
+      runAdminLifecycle("btn-restart-round", () => callApi({ action: "restartRound", adminToken }), `Round ${currentRoundNumber} restarted cleanly!`);
+    });
+
+    document.getElementById("btn-next-round").addEventListener("click", () => {
+      if (!confirm("Archive current round & old refunds, and advance to Next Round?")) return;
+      runAdminLifecycle("btn-next-round", () => callApi({ action: "nextRound", adminToken }), "Advanced to Next Round cleanly!");
+    });
+
+    // --- REFRESH BUTTONS WITH VISUAL FEEDBACK ---
+    function attachRefreshHandler(buttonId, fn) {
       const btn = document.getElementById(buttonId);
       if (!btn) return;
-      btn.addEventListener("click", () => {
-        const originalHtml = btn.innerHTML;
-        btn.innerHTML = `<span class="text-emerald-400 font-bold">Updated! ✓</span>`;
+      btn.addEventListener("click", async () => {
+        const orig = btn.innerHTML;
         btn.disabled = true;
-        callback();
+        btn.innerHTML = `<span class="text-emerald-400 font-bold">Updated! ✓</span>`;
+        await fn(true);
         setTimeout(() => {
-          btn.innerHTML = originalHtml;
+          btn.innerHTML = orig;
           btn.disabled = false;
         }, 1200);
       });
     }
 
-    attachRefreshHandler("btn-refresh-standings", () => renderStandingsTable());
-    attachRefreshHandler("btn-refresh-utrs", () => renderAdminPendingUtrs());
-    attachRefreshHandler("btn-refresh-winners", () => renderAdminWinners());
+    attachRefreshHandler("btn-refresh-standings", pollBackendState);
+    attachRefreshHandler("btn-refresh-utrs", adminPollState);
+    attachRefreshHandler("btn-refresh-winners", adminPollState);
+    attachRefreshHandler("btn-refresh-refunds", adminPollState);
 
-    // --- 13. MASTER AUDITED 5-CATEGORY EXCEL (.CSV) EXPORT ---
-    document.getElementById("btn-export-csv").addEventListener("click", () => {
-      exportAuditedMasterCsv();
-    });
-
-    function cleanCsvCell(str) {
-      if (str === null || str === undefined) return '""';
-      const clean = String(str).replace(/"/g, '""');
-      return `"${clean}"`;
-    }
-
-    function exportAuditedMasterCsv() {
-      const roundNum = appState.round;
-      const validParticipants = appState.participants.filter(p => p.status === "approved");
-      validParticipants.sort((a, b) => {
-        if (a.disqualified && !b.disqualified) return 1;
-        if (!a.disqualified && b.disqualified) return -1;
-        if (b.score !== a.score) return b.score - a.score;
-        return a.timeTakenSec - b.timeTakenSec;
-      });
-
-      const paidWinners = appState.winners.filter(w => w.status === "paid");
-      const unpaidWinners = appState.winners.filter(w => w.status === "unpaid");
-      const removedWinners = appState.winners.filter(w => w.status === "removed");
-      const allRefunds = appState.refunds || [];
-      const generalParticipants = validParticipants.slice(5).filter(p => !p.disqualified);
-
-      let csv = "";
-
-      // SECTION 1
-      csv += "================================================================================\n";
-      csv += "SECTION 1: TOP WINNERS - CASH TRANSFERRED (PAID)\n";
-      csv += "================================================================================\n";
-      csv += "Round,Rank,Student Name,PhonePe Number,Prize (INR),UTR/Transaction ID,Status,Timestamp\n";
-      if (paidWinners.length === 0) {
-        csv += "No records available for this section.\n";
-      } else {
-        paidWinners.forEach(w => {
-          csv += [
-            cleanCsvCell(roundNum),
-            cleanCsvCell(w.rank),
-            cleanCsvCell(w.name),
-            cleanCsvCell(w.phone),
-            cleanCsvCell(w.prize),
-            cleanCsvCell(w.utr),
-            cleanCsvCell("PAID"),
-            cleanCsvCell(new Date(w.paidAt || Date.now()).toISOString())
-          ].join(",") + "\n";
-        });
-      }
-      csv += "\n\n";
-
-      // SECTION 2
-      csv += "================================================================================\n";
-      csv += "SECTION 2: TOP WINNERS - UNPAID / DUE PAYOUTS\n";
-      csv += "================================================================================\n";
-      csv += "Round,Rank,Student Name,PhonePe Number,Prize (INR),UTR/Transaction ID,Status,Timestamp\n";
-      if (unpaidWinners.length === 0) {
-        csv += "No records available for this section.\n";
-      } else {
-        unpaidWinners.forEach(w => {
-          csv += [
-            cleanCsvCell(roundNum),
-            cleanCsvCell(w.rank),
-            cleanCsvCell(w.name),
-            cleanCsvCell(w.phone),
-            cleanCsvCell(w.prize),
-            cleanCsvCell(w.utr),
-            cleanCsvCell("UNPAID / DUE"),
-            cleanCsvCell(new Date().toISOString())
-          ].join(",") + "\n";
-        });
-      }
-      csv += "\n\n";
-
-      // SECTION 3
-      csv += "================================================================================\n";
-      csv += "SECTION 3: DISQUALIFIED / REMOVED WINNERS LIST\n";
-      csv += "================================================================================\n";
-      csv += "Round,Position/ID,Student Name,PhonePe Number,Reason,Timestamp\n";
-      const disqualifiedAll = appState.participants.filter(p => p.disqualified);
-      if (removedWinners.length === 0 && disqualifiedAll.length === 0) {
-        csv += "No records available for this section.\n";
-      } else {
-        removedWinners.forEach(w => {
-          csv += [
-            cleanCsvCell(roundNum),
-            cleanCsvCell(`Rank ${w.rank}`),
-            cleanCsvCell(w.name),
-            cleanCsvCell(w.phone),
-            cleanCsvCell("Manually Removed by Admin"),
-            cleanCsvCell(new Date(w.removedAt || Date.now()).toISOString())
-          ].join(",") + "\n";
-        });
-        disqualifiedAll.forEach(p => {
-          if (!removedWinners.some(rw => rw.id === p.id)) {
-            csv += [
-              cleanCsvCell(roundNum),
-              cleanCsvCell("Participant"),
-              cleanCsvCell(p.name),
-              cleanCsvCell(p.phone),
-              cleanCsvCell("Anti-Cheat Disqualification (2 Offenses)"),
-              cleanCsvCell(new Date().toISOString())
-            ].join(",") + "\n";
-          }
-        });
-      }
-      csv += "\n\n";
-
-      // SECTION 4
-      csv += "================================================================================\n";
-      csv += "SECTION 4: 100% REFUNDS LOG (CANCELLED ROUNDS / REJECTIONS)\n";
-      csv += "================================================================================\n";
-      csv += "Round,Student Name,PhonePe Number,Refund Amount (INR),Reason,Timestamp\n";
-      if (allRefunds.length === 0) {
-        csv += "No records available for this section.\n";
-      } else {
-        allRefunds.forEach(ref => {
-          csv += [
-            cleanCsvCell(roundNum),
-            cleanCsvCell(ref.name),
-            cleanCsvCell(ref.phone),
-            cleanCsvCell(ref.amount),
-            cleanCsvCell(ref.reason),
-            cleanCsvCell(new Date(ref.timestamp).toISOString())
-          ].join(",") + "\n";
-        });
-      }
-      csv += "\n\n";
-
-      // SECTION 5
-      csv += "================================================================================\n";
-      csv += "SECTION 5: GENERAL PARTICIPATION LOG (RANKS 6+)\n";
-      csv += "================================================================================\n";
-      csv += "Round,Rank,Student Name,PhonePe Number,Score (Out of 10),Time Taken (Seconds),Timestamp\n";
-      if (generalParticipants.length === 0) {
-        csv += "No records available for this section.\n";
-      } else {
-        generalParticipants.forEach((p, idx) => {
-          csv += [
-            cleanCsvCell(roundNum),
-            cleanCsvCell(idx + 6),
-            cleanCsvCell(p.name),
-            cleanCsvCell(p.phone),
-            cleanCsvCell(p.score),
-            cleanCsvCell(p.timeTakenSec.toFixed(3)),
-            cleanCsvCell(new Date(p.submittedAt || Date.now()).toISOString())
-          ].join(",") + "\n";
-        });
-      }
-
-      // Trigger Direct CSV Download
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.setAttribute("href", url);
-      link.setAttribute("download", `CBSE_Mega_Quiz_Master_Report_Round_${roundNum}_${Date.now()}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showToast("Audited Excel (.CSV) Report exported successfully!", "success");
-    }
-
-    // --- 14. ADMIN QUICK ACTIONS & SCREEN WIPE LOGIC ---
-    function archiveCurrentRoundData(reason) {
-      const archiveRecord = {
-        round: appState.round,
-        reason: reason,
-        archivedAt: Date.now(),
-        participants: [...appState.participants],
-        winners: [...appState.winners],
-        refunds: [...appState.refunds]
-      };
-      if (!appState.archives) appState.archives = [];
-      appState.archives.push(archiveRecord);
-    }
-
-    // 1. Force Start Quiz Now
-    document.getElementById("btn-force-start").addEventListener("click", () => {
-      const approvedCount = appState.participants.filter(p => p.status === "approved").length;
-      if (approvedCount < 1) {
-        showToast("Cannot start quiz with 0 approved students.", "error");
-        return;
-      }
-      adminTriggerStartQuiz();
-    });
-
-    function adminTriggerStartQuiz() {
-      appState.status = "active";
-      appState.quizStartTime = Date.now();
-      saveAppState(appState);
-      showToast("Quiz Round Force Started by Admin!", "success");
-      handleStateUpdateNotification();
-    }
-
-    // 2. Cancel Round & Refund (Complete Screen Wipe + Auto-Archive)
-    document.getElementById("btn-cancel-refund").addEventListener("click", () => {
-      if (confirm("Are you sure you want to CANCEL this round? All approved students will be added to the 100% refund ledger and the live screen will wipe clean.")) {
-        adminCancelAndRefund("Manually cancelled by Admin");
-      }
-    });
-
-    function adminCancelAndRefund(reasonStr) {
-      // Add all approved and pending participants to refund ledger
-      appState.participants.forEach(p => {
-        if (p.status === "approved" || p.status === "pending") {
-          appState.refunds.push({
-            id: "REF_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
-            name: p.name,
-            phone: p.phone,
-            utr: p.utr,
-            amount: 50,
-            reason: reasonStr,
-            timestamp: Date.now()
-          });
+    // --- 5-CATEGORY AUDITED EXCEL (.CSV) EXPORT ---
+    document.getElementById("btn-export-csv").addEventListener("click", async () => {
+      const btn = document.getElementById("btn-export-csv");
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span>Exporting... ⏳</span>`;
+      try {
+        const res = await callApi({ action: "exportData", adminToken });
+        if (!res.ok) {
+          showToast(res.error || "Export failed.", "error");
+          return;
         }
-      });
+        const cell = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+        const paidTop3 = (res.paidWinners || []).filter(w => !w.rank || Number(w.rank) <= 3);
+        const dueTop3 = (res.dueWinners || []).filter(w => Number(w.rank) <= 3);
+        const rank4Plus = (res.participation || []).filter(p => !p.rank || Number(p.rank) >= 4);
 
-      appState.status = "cancelled";
-      archiveCurrentRoundData(reasonStr);
+        let csv = `CBSE MEGA QUIZ ARENA - MASTER AUDITED REPORT (TOP 3 PRIZES: ₹300 / ₹200 / ₹100)\n`;
+        csv += `Exported At,${cell(new Date().toLocaleString())}\n\n`;
 
-      // Clean live arena state
-      appState.participants = [];
-      appState.winners = [];
-      appState.lobbyStartTime = Date.now();
-      appState.quizStartTime = null;
+        csv += "SECTION 1: TOP 3 WINNERS - CASH TRANSFERRED (PAID)\n";
+        csv += "Round,Rank,Student Name,PhonePe Number,Prize (INR),Status\n";
+        if (!paidTop3.length) csv += "No records available.\n";
+        paidTop3.forEach(w => {
+          const p = TOP3_PRIZES[Number(w.rank) - 1] || w.prize;
+          csv += [cell(w.round), cell(w.rank || "-"), cell(w.name), cell(w.phone), cell(p), cell("PAID")].join(",") + "\n";
+        });
+        csv += "\n";
 
-      saveAppState(appState);
-      handleStateUpdateNotification();
-      showToast("Round Cancelled. 100% refunds queued.", "warning");
-    }
+        csv += "SECTION 2: TOP 3 WINNERS - UNPAID / DUE PAYOUTS\n";
+        csv += "Round,Rank,Student Name,PhonePe Number,Prize (INR),Status\n";
+        if (!dueTop3.length) csv += "No records available.\n";
+        dueTop3.forEach(w => {
+          const p = TOP3_PRIZES[Number(w.rank) - 1] || w.prize;
+          csv += [cell(w.round), cell(w.rank), cell(w.name), cell(w.phone), cell(p), cell("UNPAID / DUE")].join(",") + "\n";
+        });
+        csv += "\n";
 
-    // 3. Restart Same Round (Complete Screen Wipe + Reset Timer to 20:00)
-    document.getElementById("btn-restart-round").addEventListener("click", () => {
-      if (confirm("Restart this round? Current active participants will be archived and screen will wipe clean.")) {
-        archiveCurrentRoundData("Round Restarted");
-        appState.status = "lobby";
-        appState.lobbyStartTime = Date.now();
-        appState.quizStartTime = null;
-        appState.participants = [];
-        appState.winners = [];
-        saveAppState(appState);
-        handleStateUpdateNotification();
-        showScreen("screen-registration");
-        showToast("Round restarted cleanly. Lobby timer reset to 20:00.", "success");
+        csv += "SECTION 3: DISQUALIFIED / REMOVED WINNERS LIST\n";
+        csv += "Round,Student Name,PhonePe Number,Status\n";
+        if (!res.removed || !res.removed.length) csv += "No records available.\n";
+        else res.removed.forEach(w => {
+          csv += [cell(w.round), cell(w.name), cell(w.phone), cell("REMOVED")].join(",") + "\n";
+        });
+        csv += "\n";
+
+        csv += "SECTION 4: 100% REFUNDS LOG (CANCELLED ROUNDS & REJECTIONS)\n";
+        csv += "Round,Student Name,PhonePe Number,Amount (INR),Status,Reason\n";
+        if (!res.refunds || !res.refunds.length) csv += "No records available.\n";
+        else res.refunds.forEach(r => {
+          csv += [cell(r.round), cell(r.name), cell(r.phone), cell(r.amount || 50), cell(r.status), cell(r.reason || "")].join(",") + "\n";
+        });
+        csv += "\n";
+
+        csv += "SECTION 5: GENERAL PARTICIPATION LOG (RANKS 4+)\n";
+        csv += "Round,Rank,Student Name,PhonePe Number,Score (Out of 10),Time Taken (s),Status\n";
+        if (!rank4Plus.length) csv += "No records available.\n";
+        else rank4Plus.forEach(p => {
+          csv += [cell(p.round), cell(p.rank), cell(p.name), cell(p.phone), cell(p.score), cell(Number(p.timeTaken).toFixed(3)), cell(p.status)].join(",") + "\n";
+        });
+
+        const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `CBSE_Mega_Quiz_Audited_Report_${Date.now()}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("Master Audited CSV Report exported!", "success");
+      } catch (e) {
+        showToast("Export error: " + e.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
       }
     });
 
-    // 4. Next Round (R+1, Load Fresh 10 Questions, Complete Screen Wipe)
-    document.getElementById("btn-next-round").addEventListener("click", () => {
-      if (confirm(`Advance to Round ${appState.round + 1}? Previous round will be archived and screen will wipe clean.`)) {
-        archiveCurrentRoundData(`Completed Round ${appState.round}`);
-        appState.round = (appState.round % 15) + 1; // 1 to 15 cycling
-        appState.status = "lobby";
-        appState.lobbyStartTime = Date.now();
-        appState.quizStartTime = null;
-        appState.participants = [];
-        appState.winners = [];
-        saveAppState(appState);
-        handleStateUpdateNotification();
-        showScreen("screen-registration");
-        showToast(`Advanced to Round ${appState.round}! Fresh questions loaded.`, "success");
-      }
-    });
-
-    // --- 15. SECRET ADMIN PIN GATEWAY (3 TAPS ON TROPHY) ---
+    // --- SECRET ADMIN PIN GATEWAY (3 TAPS ON TROPHY) ---
     document.getElementById("trophy-btn").addEventListener("click", () => {
       trophyTapCount++;
       clearTimeout(trophyTapTimer);
-
-      trophyTapTimer = setTimeout(() => {
+      trophyTapTimer = setTimeout(() => { trophyTapCount = 0; }, 1800);
+      if (trophyTapCount >= 3) {
         trophyTapCount = 0;
-      }, 2000);
-
-      if (trophyTapCount === 3) {
-        trophyTapCount = 0;
-        if (isAdminAuthenticated) {
-          openAdminDashboard();
-        } else {
-          openAdminPinModal();
-        }
+        if (adminToken) openAdminDashboard();
+        else openAdminPinModal();
       }
     });
 
@@ -1991,45 +1732,68 @@
       document.getElementById("admin-pin-modal").classList.add("hidden");
     }
 
-    document.getElementById("admin-pin-form").addEventListener("submit", (e) => {
+    document.getElementById("admin-pin-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const enteredPin = document.getElementById("admin-pin-input").value.trim();
-      if (enteredPin === ADMIN_PIN) {
-        isAdminAuthenticated = true;
-        closeAdminPinModal();
-        document.getElementById("admin-panel-btn").classList.remove("hidden");
-        openAdminDashboard();
-        showToast("Admin Gateway Unlocked!", "success");
-      } else {
-        showToast("Invalid Master PIN!", "error");
-        document.getElementById("admin-pin-input").value = "";
+      const pin = document.getElementById("admin-pin-input").value.trim();
+      const btn = document.getElementById("btn-unlock-admin");
+      if (!pin) return;
+
+      btn.disabled = true;
+      btn.textContent = "Checking...";
+      try {
+        const res = await callApi({ action: "adminLogin", pin });
+        if (res.ok && res.adminToken) {
+          adminToken = res.adminToken;
+          localStorage.setItem("cbse_admin_token", adminToken);
+          closeAdminPinModal();
+          syncAdminButtonVisibility();
+          openAdminDashboard();
+          showToast("Admin Gateway Unlocked!", "success");
+        } else {
+          showToast(res.error || "Invalid Master PIN!", "error");
+          document.getElementById("admin-pin-input").value = "";
+        }
+      } catch (err) {
+        showToast("Login Error: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Unlock";
       }
     });
 
     document.getElementById("admin-panel-btn").addEventListener("click", openAdminDashboard);
 
     function openAdminDashboard() {
-      renderAdminPendingUtrs();
-      renderAdminWinners();
-      renderAdminRefunds();
       document.getElementById("admin-modal").classList.remove("hidden");
+      adminPollState(true);
     }
 
     function closeAdminDashboard() {
       document.getElementById("admin-modal").classList.add("hidden");
     }
 
-    // --- 16. APPLICATION INITIALIZATION ---
-    function initApp() {
-      startSystemClock();
-      handleStateUpdateNotification();
-
-      // Show initial registration screen
-      showScreen("screen-registration");
+    function adminLogout() {
+      adminToken = "";
+      localStorage.removeItem("cbse_admin_token");
+      syncAdminButtonVisibility();
+      closeAdminDashboard();
+      showToast("Admin logged out.", "info");
     }
 
-    // Start App
-    window.addEventListener("DOMContentLoaded", initApp);
+    // --- INITIALIZE & START LIVE POLLING ---
+    window.addEventListener("DOMContentLoaded", () => {
+      if (currentSession.name) document.getElementById("reg-name").value = currentSession.name;
+      if (currentSession.phone) document.getElementById("reg-phone").value = currentSession.phone;
+      syncAdminButtonVisibility();
+      pollBackendState(true);
+
+      setInterval(() => pollBackendState(false), 3000);
+      setInterval(() => {
+        if (adminToken && !document.getElementById("admin-modal").classList.contains("hidden")) {
+          adminPollState(false);
+        }
+      }, 3500);
+    });
   </script>
 </body>
 </html>
