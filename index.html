@@ -668,7 +668,7 @@
             }
           }
 
-          if (part.status === "FINISHED" || part.status === "DISQUALIFIED") {
+          if (part.status === "FINISHED" || part.status === "DISQUALIFIED") {             currentSession.isQuizRunning = false;             renderResultsScreen(part, res.standings || [], quizProgress, round);             const cur = document.querySelector(".screen-view:not(.hidden)");             if (cur && cur.id !== "screen-results") showScreen("screen-results");           }         } else if (part && (part.status === "FINISHED" || part.status === "DISQUALIFIED")) {           currentSession.isQuizRunning = false;           renderResultsScreen(part, res.standings || [], quizProgress, round);         }       } catch (e) {} finally { isPollingStudent = false; }     } {             currentSession.isQuizRunning = false;             renderResultsScreen(part, res.standings || [], quizProgress, round);             const cur = document.querySelector(".screen-view:not(.hidden)");             if (cur && cur.id !== "screen-results") showScreen("screen-results");           }         } else if (part && (part.status === "FINISHED" || part.status === "DISQUALIFIED")) {           currentSession.isQuizRunning = false;           renderResultsScreen(part, res.standings || [], quizProgress, round);         }       } catch (e) {} finally { isPollingStudent = false; }     } {             currentSession.isQuizRunning = false;             renderResultsScreen(part, res.standings || [], quizProgress, round);             const cur = document.querySelector(".screen-view:not(.hidden)");             if (cur && cur.id !== "screen-results") showScreen("screen-results");           }         } else if (part && (part.status === "FINISHED" || part.status === "DISQUALIFIED")) {           currentSession.isQuizRunning = false;           renderResultsScreen(part, res.standings || [], quizProgress, round);         }       } catch (e) {} finally { isPollingStudent = false; }     } {             currentSession.isQuizRunning = false;             renderResultsScreen(part, res.standings || [], quizProgress, round);             const cur = document.querySelector(".screen-view:not(.hidden)");             if (cur && cur.id !== "screen-results") showScreen("screen-results");           }         } else if (part && (part.status === "FINISHED" || part.status === "DISQUALIFIED")) {           currentSession.isQuizRunning = false;           renderResultsScreen(part, res.standings || [], quizProgress, round);         }       } catch (e) {} finally { isPollingStudent = false; }     } {             currentSession.isQuizRunning = false;             renderResultsScreen(part, res.standings || [], quizProgress, round);             const cur = document.querySelector(".screen-view:not(.hidden)");             if (cur && cur.id !== "screen-results") showScreen("screen-results");           }         } else if (part && (part.status === "FINISHED" || part.status === "DISQUALIFIED")) {           currentSession.isQuizRunning = false;           renderResultsScreen(part, res.standings || [], quizProgress, round);         }       } catch (e) {} finally { isPollingStudent = false; }     } {             currentSession.isQuizRunning = false;             renderResultsScreen(part, res.standings || [], quizProgress, round);             const cur = document.querySelector(".screen-view:not(.hidden)");             if (cur && cur.id !== "screen-results") showScreen("screen-results");           }         } else if (part && (part.status === "FINISHED" || part.status === "DISQUALIFIED")) {           currentSession.isQuizRunning = false;           renderResultsScreen(part, res.standings || [], quizProgress, round);         }       } catch (e) {} finally { isPollingStudent = false; }     } {             currentSession.isQuizRunning = false;             renderResultsScreen(part, res.standings || [], quizProgress, round);             const cur = document.querySelector(".screen-view:not(.hidden)");             if (cur && cur.id !== "screen-results") showScreen("screen-results");           }         } else if (part && (part.status === "FINISHED" || part.status === "DISQUALIFIED")) {           currentSession.isQuizRunning = false;           renderResultsScreen(part, res.standings || [], quizProgress, round);         }       } catch (e) {} finally { isPollingStudent = false; }     } {
             currentSession.isQuizRunning = false;
             renderResultsScreen(part, res.standings || [], quizProgress);
             const cur = document.querySelector(".screen-view:not(.hidden)");
@@ -772,7 +772,7 @@
       } catch (e) { currentSession.submitted = false; pollStudentState(true); }
     }
 
-    function renderResultsScreen(part, standings, quizProgress) {
+    function renderResultsScreen(part, standings, quizProgress, roundObj = null) {
       document.getElementById("result-score").textContent = part.disqualified ? "DISQUALIFIED (0)" : `${part.score || 0} / 10`;
       document.getElementById("result-time").textContent = `${Number(part.timeTaken || 0).toFixed(3)}s`;
       document.getElementById("result-emoji").textContent = part.disqualified ? "❌" : "🎉";
@@ -801,40 +801,77 @@
       const lbLocked = document.getElementById("leaderboard-locked-msg");
       const lbTableWrap = document.getElementById("leaderboard-table-wrap");
 
-      if (!quizProgress || !quizProgress.allSubmitted) {
-        waitBox.classList.remove("hidden"); finalBanner.classList.add("hidden"); prizeAlert.classList.add("hidden");
-        lbLocked.classList.remove("hidden"); lbTableWrap.classList.add("hidden");
+      const isPublished = Boolean(
+        (roundObj && roundObj.ranksPublished) ||
+        (quizProgress && quizProgress.allSubmitted) ||
+        (Array.isArray(standings) && standings.length > 0)
+      );
+
+      if (!isPublished) {
+        waitBox.classList.remove("hidden");
+        finalBanner.classList.add("hidden");
+        prizeAlert.classList.add("hidden");
+        lbLocked.classList.remove("hidden");
+        lbTableWrap.classList.add("hidden");
         waitProgress.textContent = `Submitted: ${(quizProgress && quizProgress.submitted) || 1} / ${(quizProgress && quizProgress.total) || "?"} students`;
       } else {
-        waitBox.classList.add("hidden"); lbLocked.classList.add("hidden"); lbTableWrap.classList.remove("hidden");
-        renderStandingsTable(standings, part.id);
-        const me = (standings || []).find(s => s.id === part.id);
+        const wasLocked = lbTableWrap.classList.contains("hidden");
+        waitBox.classList.add("hidden");
+        lbLocked.classList.add("hidden");
+        lbTableWrap.classList.remove("hidden");
+        if (wasLocked) lastLeaderboardSig = "";
+
+        const rankedList = renderStandingsTable(standings, part.id, part.phone);
+        const me = rankedList.find(s =>
+          (part.id && s.id === part.id) ||
+          (part.phone && s.phone && String(s.phone) === String(part.phone)) ||
+          (part.name && s.name && s.name.trim().toLowerCase() === part.name.trim().toLowerCase())
+        );
+
+        finalBanner.classList.remove("hidden");
         if (me) {
-          finalBanner.classList.remove("hidden");
-          myRankSpan.textContent = `#${me.rank}`;
+          myRankSpan.textContent = `#${me.rank} / ${rankedList.length}`;
           prizeAlert.classList.toggle("hidden", me.disqualified || Number(me.rank) > 3);
+        } else {
+          myRankSpan.textContent = "Published (Check Table Below)";
+          prizeAlert.classList.add("hidden");
         }
       }
     }
 
-    function renderStandingsTable(standings, myId = null) {
+    function renderStandingsTable(standings, myId = null, myPhone = null) {
       const tbody = document.getElementById("standings-table-body");
-      if (!tbody) return;
-      const sorted = [...(standings || [])].sort((a, b) => Number(a.rank) - Number(b.rank));
-      const sig = JSON.stringify(sorted.map(p => [p.rank, p.name, p.score, p.timeTaken, p.disqualified]));
-      if (sig === lastLeaderboardSig) return;
+      const sorted = [...(standings || [])].sort((a, b) => {
+        if (a.disqualified && !b.disqualified) return 1;
+        if (!a.disqualified && b.disqualified) return -1;
+        const scoreDiff = Number(b.score || 0) - Number(a.score || 0);
+        if (scoreDiff !== 0) return scoreDiff;
+        return Number(a.timeTaken || 999999) - Number(b.timeTaken || 999999);
+      }).map((p, idx) => ({ ...p, rank: idx + 1 }));
+
+      if (!tbody) return sorted;
+
+      const sig = JSON.stringify(sorted.map(p => [p.rank, p.id, p.name, p.score, p.timeTaken, p.disqualified]));
+      if (sig === lastLeaderboardSig) return sorted;
       lastLeaderboardSig = sig;
-      if (sorted.length === 0) { tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-500 italic">No submissions yet.</td></tr>`; return; }
+
+      if (sorted.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-500 italic">No submissions yet.</td></tr>`;
+        return sorted;
+      }
 
       const PRIZE_TAGS = { 1: "₹300 🥇", 2: "₹200 🥈", 3: "₹100 🥉" };
       tbody.innerHTML = "";
       sorted.forEach(p => {
-        const rankNum = Number(p.rank), isTop3 = rankNum <= 3 && !p.disqualified, isMe = myId && p.id === myId;
+        const rankNum = Number(p.rank);
+        const isTop3 = rankNum <= 3 && !p.disqualified;
+        const isMe = (myId && p.id === myId) || (myPhone && p.phone && String(p.phone) === String(myPhone));
         const tr = document.createElement("tr");
-        tr.className = `${isMe ? 'bg-indigo-950/50' : ''} hover:bg-slate-900/50`;
+        tr.className = `${isMe ? 'bg-indigo-950/60' : ''} hover:bg-slate-900/50`;
         tr.innerHTML = `<td class="py-2.5 px-3"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-mono font-bold ${rankNum === 1 ? 'bg-amber-500 text-slate-950' : rankNum === 2 ? 'bg-slate-300 text-slate-950' : rankNum === 3 ? 'bg-amber-700 text-white' : 'bg-slate-800 text-slate-300'}">${rankNum}</span></td><td class="py-2.5 px-3 font-bold">${escapeHtml(p.name)} ${isMe ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-indigo-500 text-white ml-1">YOU</span>' : ''} ${p.disqualified ? '<span class="text-[9px] px-1 rounded bg-rose-500/20 text-rose-400">DISQUALIFIED</span>' : ''}</td><td class="py-2.5 px-3 font-mono font-bold ${p.disqualified ? 'text-rose-400' : 'text-emerald-400'}">${p.score}/10</td><td class="py-2.5 px-3 font-mono text-slate-400">${Number(p.timeTaken).toFixed(3)}s</td><td class="py-2.5 px-3 text-right font-bold ${isTop3 ? 'text-amber-400' : 'text-slate-500'}">${isTop3 ? PRIZE_TAGS[rankNum] : '-'}</td>`;
         tbody.appendChild(tr);
       });
+      return sorted;
     }
 
     function getStatusBadgeHtml(status) {
