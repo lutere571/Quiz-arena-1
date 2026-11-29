@@ -92,16 +92,16 @@
           <p class="text-[11px] text-slate-500 mt-0.5">Round automatically starts or refunds when timer runs out</p>
         </div>
 
-        <form id="reg-form" class="space-y-4 max-w-md mx-auto">
+        <form id="reg-form" autocomplete="off" class="space-y-4 max-w-md mx-auto">
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5" for="reg-name">Student Full Name</label>
-            <input type="text" id="reg-name" required placeholder="e.g. Aarav Sharma" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 transition-colors">
+            <input type="text" id="reg-name" name="student_full_name_new" autocomplete="off" required placeholder="e.g. Aarav Sharma" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 transition-colors">
           </div>
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5" for="reg-phone">10-Digit PhonePe Number</label>
             <div class="relative">
               <span class="absolute left-3.5 top-3.5 text-sm font-semibold text-slate-500">+91</span>
-              <input type="tel" id="reg-phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="9876543210" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-12 pr-4 py-3 text-sm focus:outline-none focus:border-indigo-500 transition-colors font-mono">
+              <input type="tel" id="reg-phone" name="student_phonepe_new" autocomplete="off" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="9876543210" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-12 pr-4 py-3 text-sm focus:outline-none focus:border-indigo-500 transition-colors font-mono">
             </div>
             <p class="text-[11px] text-slate-500 mt-1">Cash prizes and guaranteed refunds are credited directly to this number.</p>
           </div>
@@ -152,10 +152,10 @@
           </div>
         </div>
 
-        <form id="utr-form" class="space-y-4">
+        <form id="utr-form" autocomplete="off" class="space-y-4">
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1" for="input-utr">12-Digit UPI Transaction / UTR Number</label>
-            <input type="tel" id="input-utr" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" required placeholder="e.g. 408512345678" oninput="this.value=this.value.replace(/\D/g,'').slice(0,12)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400 font-mono tracking-widest transition-colors">
+            <input type="tel" id="input-utr" autocomplete="off" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" required placeholder="e.g. 408512345678" oninput="this.value=this.value.replace(/\D/g,'').slice(0,12)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400 font-mono tracking-widest transition-colors">
             <p class="text-[11px] text-slate-500 mt-1">Found in PhonePe transaction history / receipt.</p>
           </div>
           <div class="flex gap-2">
@@ -499,12 +499,16 @@
     const REQUIRED_QUORUM = 20;
     const TOP3_PRIZES = { 1: 300, 2: 200, 3: 100 };
 
+    // Clean up any previously stored name/phone so form always loads completely empty
+    localStorage.removeItem("cbse_student_name");
+    localStorage.removeItem("cbse_student_phone");
+
     let studentToken = localStorage.getItem("cbse_student_token") || "";
     let adminToken = localStorage.getItem("cbse_admin_token") || "";
     let currentSession = {
-      name: localStorage.getItem("cbse_student_name") || "",
-      phone: localStorage.getItem("cbse_student_phone") || "",
-      utr: localStorage.getItem("cbse_student_utr") || "",
+      name: "",
+      phone: "",
+      utr: "",
       questions: [],
       answers: {},
       currentQuestionIdx: 0,
@@ -679,8 +683,6 @@
           currentSession.name = name;
           currentSession.phone = phone;
           localStorage.setItem("cbse_student_token", studentToken);
-          localStorage.setItem("cbse_student_name", name);
-          localStorage.setItem("cbse_student_phone", phone);
 
           const upiUrl = `upi://pay?pa=7756804720@ybl&pn=CBSE%20Quiz%20Master&am=50&cu=INR`;
           document.getElementById("upi-intent-link").href = upiUrl;
@@ -712,7 +714,6 @@
         if (res.ok) {
           currentSession.utr = utr;
           handledRejectedKey = "";
-          localStorage.setItem("cbse_student_utr", utr);
           document.getElementById("utr-rejected-banner").classList.add("hidden");
 
           document.getElementById("gateway-name").textContent = currentSession.name || "Student";
@@ -738,7 +739,11 @@
       handledRejectedKey = "";
       lastAnswerKeySig = "";
       localStorage.removeItem("cbse_student_token");
-      localStorage.removeItem("cbse_student_utr");
+      currentSession.name = "";
+      currentSession.phone = "";
+      currentSession.utr = "";
+      document.getElementById("reg-name").value = "";
+      document.getElementById("reg-phone").value = "";
       document.getElementById("input-utr").value = "";
       showScreen("screen-registration");
       pollStudentState(true);
@@ -783,23 +788,25 @@
         if (studentToken && !part && round.status === "LOBBY") {
           studentToken = "";
           localStorage.removeItem("cbse_student_token");
-          localStorage.removeItem("cbse_student_utr");
           currentSession.isQuizRunning = false;
           if (!isAdminOpen) showScreen("screen-registration");
         }
 
         if (part && !isAdminOpen) {
+          if (part.name) currentSession.name = part.name;
+          if (part.phone) currentSession.phone = part.phone;
+          if (part.utr) currentSession.utr = part.utr;
+
           if (part.status === "CANCELLED") {
-            document.getElementById("refund-display-phone").textContent = part.phone || currentSession.phone;
+            document.getElementById("refund-display-phone").textContent = part.phone || currentSession.phone || "-";
             studentToken = "";
             localStorage.removeItem("cbse_student_token");
-            localStorage.removeItem("cbse_student_utr");
             currentSession.isQuizRunning = false;
             showScreen("screen-cancelled");
           } else if (part.status === "PENDING") {
-            document.getElementById("gateway-name").textContent = part.name || currentSession.name;
-            document.getElementById("gateway-phone").textContent = part.phone || currentSession.phone;
-            document.getElementById("gateway-utr").textContent = part.utr || currentSession.utr;
+            document.getElementById("gateway-name").textContent = part.name || currentSession.name || "-";
+            document.getElementById("gateway-phone").textContent = part.phone || currentSession.phone || "-";
+            document.getElementById("gateway-utr").textContent = part.utr || currentSession.utr || "-";
             const cur = document.querySelector(".screen-view:not(.hidden)");
             if (cur && cur.id !== "screen-verification") showScreen("screen-verification");
           } else if (part.status === "APPROVED") {
@@ -1031,7 +1038,6 @@
         return Number(a.timeTaken) - Number(b.timeTaken);
       });
 
-      // Check if current student is in Top 3
       const alertBox = document.getElementById("result-prize-alert");
       if (alertBox && myId) {
         const myRankIdx = sorted.findIndex(p => p.id === myId && !p.disqualified);
@@ -1072,9 +1078,7 @@
       });
     }
 
-    // ====================================================
     // ADMIN DASHBOARD (CLOUD CONNECTED + ZERO FLICKER)
-    // ====================================================
     async function pollAdminState(force = false) {
       if (!adminToken) return;
       if (isPollingAdmin && !force) return;
@@ -1445,9 +1449,9 @@
       showToast("Admin logged out.", "info");
     }
 
-    // INIT
-    if (currentSession.name) document.getElementById("reg-name").value = currentSession.name;
-    if (currentSession.phone) document.getElementById("reg-phone").value = currentSession.phone;
+    // INIT (Always starts with clean blank input fields)
+    document.getElementById("reg-name").value = "";
+    document.getElementById("reg-phone").value = "";
     syncAdminButton();
 
     pollStudentState(true);
