@@ -668,12 +668,15 @@
             }
           }
 
-          if (part.status === "FINISHED" || part.status === "DISQUALIFIED") {             currentSession.isQuizRunning = false;             renderResultsScreen(part, res.standings || [], quizProgress, round);             const cur = document.querySelector(".screen-view:not(.hidden)");             if (cur && cur.id !== "screen-results") showScreen("screen-results");           }         } else if (part && (part.status === "FINISHED" || part.status === "DISQUALIFIED")) {           currentSession.isQuizRunning = false;           renderResultsScreen(part, res.standings || [], quizProgress, round);         }       } catch (e) {} finally { isPollingStudent = false; }     } {             currentSession.isQuizRunning = false;             renderResultsScreen(part, res.standings || [], quizProgress, round);             const cur = document.querySelector(".screen-view:not(.hidden)");             if (cur && cur.id !== "screen-results") showScreen("screen-results");           }         } else if (part && (part.status === "FINISHED" || part.status === "DISQUALIFIED")) {           currentSession.isQuizRunning = false;           renderResultsScreen(part, res.standings || [], quizProgress, round);         }       } catch (e) {} finally { isPollingStudent = false; }     } {             currentSession.isQuizRunning = false;             renderResultsScreen(part, res.standings || [], quizProgress, round);             const cur = document.querySelector(".screen-view:not(.hidden)");             if (cur && cur.id !== "screen-results") showScreen("screen-results");           }         } else if (part && (part.status === "FINISHED" || part.status === "DISQUALIFIED")) {           currentSession.isQuizRunning = false;           renderResultsScreen(part, res.standings || [], quizProgress, round);         }       } catch (e) {} finally { isPollingStudent = false; }     } {             currentSession.isQuizRunning = false;             renderResultsScreen(part, res.standings || [], quizProgress, round);             const cur = document.querySelector(".screen-view:not(.hidden)");             if (cur && cur.id !== "screen-results") showScreen("screen-results");           }         } else if (part && (part.status === "FINISHED" || part.status === "DISQUALIFIED")) {           currentSession.isQuizRunning = false;           renderResultsScreen(part, res.standings || [], quizProgress, round);         }       } catch (e) {} finally { isPollingStudent = false; }     } {             currentSession.isQuizRunning = false;             renderResultsScreen(part, res.standings || [], quizProgress, round);             const cur = document.querySelector(".screen-view:not(.hidden)");             if (cur && cur.id !== "screen-results") showScreen("screen-results");           }         } else if (part && (part.status === "FINISHED" || part.status === "DISQUALIFIED")) {           currentSession.isQuizRunning = false;           renderResultsScreen(part, res.standings || [], quizProgress, round);         }       } catch (e) {} finally { isPollingStudent = false; }     } {             currentSession.isQuizRunning = false;             renderResultsScreen(part, res.standings || [], quizProgress, round);             const cur = document.querySelector(".screen-view:not(.hidden)");             if (cur && cur.id !== "screen-results") showScreen("screen-results");           }         } else if (part && (part.status === "FINISHED" || part.status === "DISQUALIFIED")) {           currentSession.isQuizRunning = false;           renderResultsScreen(part, res.standings || [], quizProgress, round);         }       } catch (e) {} finally { isPollingStudent = false; }     } {             currentSession.isQuizRunning = false;             renderResultsScreen(part, res.standings || [], quizProgress, round);             const cur = document.querySelector(".screen-view:not(.hidden)");             if (cur && cur.id !== "screen-results") showScreen("screen-results");           }         } else if (part && (part.status === "FINISHED" || part.status === "DISQUALIFIED")) {           currentSession.isQuizRunning = false;           renderResultsScreen(part, res.standings || [], quizProgress, round);         }       } catch (e) {} finally { isPollingStudent = false; }     } {
+          if (part.status === "FINISHED" || part.status === "DISQUALIFIED") {
             currentSession.isQuizRunning = false;
-            renderResultsScreen(part, res.standings || [], quizProgress);
+            renderResultsScreen(part, res.standings || [], quizProgress, round);
             const cur = document.querySelector(".screen-view:not(.hidden)");
             if (cur && cur.id !== "screen-results") showScreen("screen-results");
           }
+        } else if (part && (part.status === "FINISHED" || part.status === "DISQUALIFIED")) {
+          currentSession.isQuizRunning = false;
+          renderResultsScreen(part, res.standings || [], quizProgress, round);
         }
       } catch (e) {} finally { isPollingStudent = false; }
     }
@@ -766,7 +769,7 @@
       try {
         const res = await callApi({ action: "finishQuiz", token: studentToken, answers: currentSession.answers, disqualified: !!disqualified });
         if (res.ok && res.participant) {
-          renderResultsScreen(res.participant, res.standings || [], res.quizProgress || { submitted: 1, total: 1, allSubmitted: false });
+          renderResultsScreen(res.participant, res.standings || [], res.quizProgress || { submitted: 1, total: 1, allSubmitted: false }, null);
           showScreen("screen-results");
         } else { currentSession.submitted = false; pollStudentState(true); }
       } catch (e) { currentSession.submitted = false; pollStudentState(true); }
@@ -1105,7 +1108,7 @@
 
     document.getElementById("admin-panel-btn").addEventListener("click", openAdminDashboard);
     function openAdminDashboard() { document.getElementById("admin-modal").classList.remove("hidden"); pollAdminState(true); }
-    function closeAdminDashboard() { document.getElementById("admin-modal").classList.add("hidden"); }
+    function closeAdminDashboard() { document.getElementById("admin-modal").classList.add("hidden"); pollStudentState(true); }
     function adminLogout() { adminToken = ""; localStorage.removeItem("cbse_admin_token"); syncAdminButton(); closeAdminDashboard(); showToast("Admin logged out.", "info"); }
 
     document.getElementById("reg-name").value = "";
