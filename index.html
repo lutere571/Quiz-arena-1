@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CBSE Mega Quiz Arena (Class 6-10)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -23,8 +23,6 @@
   <!-- TOP HEADER -->
   <header class="sticky top-0 z-40 glass-card border-b border-slate-800/80 px-4 py-3 shadow-lg shadow-black/40">
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
-      
-      <!-- Trophy Icon with 3-Tap Admin Trigger -->
       <div class="flex items-center gap-3">
         <div id="trophy-btn" class="cursor-pointer select-none p-2 rounded-xl bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 active:scale-95 transition-all text-amber-400 flex items-center justify-center shadow-inner" title="Tap 3 times for Admin Gateway">
           <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
@@ -39,42 +37,34 @@
         </div>
       </div>
 
-      <!-- Center Status Badges -->
       <div class="flex items-center gap-2">
         <span id="active-round-badge" class="px-2.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-indigo-500/20 border border-indigo-500/40 text-indigo-300">
           ROUND 1
         </span>
         <div id="cloud-status-badge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
-          <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          <span id="cloud-status-text" class="hidden sm:inline">LIVE CLOUD</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span class="hidden sm:inline">LIVE CLOUD</span>
         </div>
         <div id="quiz-header-timer" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-rose-500/20 border border-rose-500/50 text-rose-300 animate-pulse">
           ⏱️ <span id="quiz-header-clock">10:00</span>
         </div>
       </div>
 
-      <!-- Right Action / Admin Access Button -->
       <div class="flex items-center gap-2">
         <button id="admin-panel-btn" class="hidden px-3 py-1.5 text-xs font-black bg-amber-500 text-slate-950 rounded-lg hover:bg-amber-400 transition-all shadow-md active:scale-95">
-          Admin 👑
+          Admin Dashboard ⚙️
         </button>
       </div>
-
     </div>
   </header>
 
-  <!-- TOAST NOTIFICATION CONTAINER -->
   <div id="toast-container" class="fixed top-16 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- MAIN VIEWPORT CONTAINER -->
   <main class="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 flex flex-col justify-center">
 
-    <!-- ========================================== -->
-    <!-- SCREEN 1: REGISTRATION LOBBY               -->
-    <!-- ========================================== -->
+    <!-- SCREEN 1: REGISTRATION LOBBY -->
     <section id="screen-registration" class="screen-view">
       <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-800">
-        
         <div class="bg-gradient-to-br from-indigo-950/80 to-slate-900 border border-indigo-500/30 rounded-xl p-5 mb-6 shadow-inner">
           <div class="flex items-center justify-between mb-3 border-b border-indigo-500/20 pb-2">
             <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Official Contest Rules</span>
@@ -87,11 +77,11 @@
             </li>
             <li class="flex items-start gap-2">
               <span class="text-amber-400 font-bold">🏆</span>
-              <span><strong>Top 3 Cash Prizes (Fastest + Most Correct):</strong> 🥇 <strong>Rank 1: ₹300</strong> | 🥈 <strong>Rank 2: ₹200</strong> | 🥉 <strong>Rank 3: ₹100</strong> sent directly via PhonePe.</span>
+              <span><strong>Top 3 Cash Prizes (Highest Score + Fastest Time):</strong> 🥇 <strong>Rank 1: ₹300</strong> | 🥈 <strong>Rank 2: ₹200</strong> | 🥉 <strong>Rank 3: ₹100</strong> directly on PhonePe.</span>
             </li>
             <li class="flex items-start gap-2">
               <span class="text-rose-400 font-bold">🛡️</span>
-              <span><strong>Anti-Cheat Engine:</strong> 10 MCQs in 10 Minutes. Tab switching, split screen, or app minimizing gives 1 warning; 2nd offense causes immediate disqualification with 0 score!</span>
+              <span><strong>Anti-Cheat Engine:</strong> 10 MCQs in 10 Minutes. Tab switching, split screen or app minimizing gives 1 warning; 2nd offense causes auto-disqualification with zero score!</span>
             </li>
           </ul>
         </div>
@@ -120,13 +110,10 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </button>
         </form>
-
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- SCREEN 2: PAYMENT & UTR ENTRY              -->
-    <!-- ========================================== -->
+    <!-- SCREEN 2: PAYMENT & UTR ENTRY -->
     <section id="screen-payment" class="screen-view hidden">
       <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-800 max-w-lg mx-auto">
         <div class="text-center mb-5">
@@ -136,7 +123,7 @@
         </div>
 
         <div id="utr-rejected-banner" class="hidden mb-4 p-3 rounded-xl bg-rose-950/70 border border-rose-500 text-rose-200 text-xs font-bold text-center">
-          ❌ Previous UTR could not be verified. Please check your payment receipt and enter the correct 12-digit UTR below.
+          ❌ Previous UTR was rejected by Admin. Please enter the correct 12-digit UTR below.
         </div>
 
         <a id="upi-intent-link" href="upi://pay?pa=7756804720@ybl&pn=CBSE%20Quiz%20Master&am=50&cu=INR" class="mb-5 flex items-center justify-center gap-2 w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition-all active:scale-95 text-sm">
@@ -179,16 +166,14 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- SCREEN 3: VERIFICATION GATEWAY             -->
-    <!-- ========================================== -->
+    <!-- SCREEN 3: VERIFICATION GATEWAY -->
     <section id="screen-verification" class="screen-view hidden">
       <div class="glass-card rounded-2xl p-8 shadow-2xl border border-slate-800 max-w-md mx-auto text-center">
         <div class="w-20 h-20 mx-auto mb-4 relative flex items-center justify-center bg-indigo-500/10 rounded-full border border-indigo-500/30">
           <span class="text-4xl animate-bounce">⏳</span>
         </div>
         <h2 class="text-2xl font-black text-slate-100">Verifying Payment...</h2>
-        <p class="text-xs text-slate-400 mt-1">Your payment proof has been submitted to the admin team.</p>
+        <p class="text-xs text-slate-400 mt-1">Your payment proof has been sent to the Admin Dashboard.</p>
 
         <div class="my-6 bg-slate-900/90 border border-slate-800 p-4 rounded-xl text-left space-y-2 text-xs">
           <div class="flex justify-between border-b border-slate-800 pb-1.5">
@@ -215,12 +200,9 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- SCREEN 4: APPROVED LIVE WAITING LOBBY      -->
-    <!-- ========================================== -->
+    <!-- SCREEN 4: APPROVED LIVE WAITING LOBBY -->
     <section id="screen-waiting-lobby" class="screen-view hidden">
       <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-800 max-w-xl mx-auto text-center">
-        
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 mb-4">
           <span>Payment Approved ✅</span>
         </div>
@@ -246,7 +228,7 @@
           </div>
         </div>
 
-        <a id="whatsapp-invite-btn" href="https://wa.me/?text=%F0%9F%8F%86%20Join%20CBSE%20Mega%20Quiz%20Arena%20(Class%206-10)!%20Top%203%20Win%20%E2%82%B9300%2C%20%E2%82%B9200%20%26%20%E2%82%B9100%20on%20PhonePe.%20Entry%20%E2%82%B950%20(100%25%20refund%20if%20%3C20%20join)%3A%20https%3A%2F%2Flutere571.github.io%2FQuiz-arena-1%2Findex.html" target="_blank" class="inline-flex items-center justify-center gap-2 w-full max-w-md bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-emerald-600/30 transition-all active:scale-95 text-sm mb-4">
+        <a id="whatsapp-invite-btn" href="#" target="_blank" class="inline-flex items-center justify-center gap-2 w-full max-w-md bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-emerald-600/30 transition-all active:scale-95 text-sm mb-4">
           <span>📲 Invite Friends on WhatsApp (+1 Player)</span>
         </a>
 
@@ -256,22 +238,17 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- SCREEN 5: ACTIVE QUIZ ARENA (ANTI-CHEAT)   -->
-    <!-- ========================================== -->
+    <!-- SCREEN 5: ACTIVE QUIZ ARENA (ANTI-CHEAT) -->
     <section id="screen-quiz" class="screen-view hidden">
       <div class="glass-card rounded-2xl p-5 sm:p-7 shadow-2xl border border-slate-800">
-        
         <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
           <div class="flex items-center gap-2">
             <span id="quiz-question-counter" class="text-xs font-mono font-bold bg-slate-800 text-slate-300 px-3 py-1 rounded-lg border border-slate-700">Question 1 of 10</span>
             <span id="quiz-subject-badge" class="text-[11px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 px-2.5 py-1 rounded-lg">Physics</span>
           </div>
-          <div class="flex items-center gap-2">
-            <div class="text-right">
-              <span class="text-[10px] text-slate-500 uppercase block leading-none">Time Left</span>
-              <span id="quiz-active-timer" class="text-lg sm:text-xl font-mono font-black text-rose-400">10:00</span>
-            </div>
+          <div class="text-right">
+            <span class="text-[10px] text-slate-500 uppercase block leading-none">Time Left</span>
+            <span id="quiz-active-timer" class="text-lg sm:text-xl font-mono font-black text-rose-400">10:00</span>
           </div>
         </div>
 
@@ -290,26 +267,22 @@
           <div class="text-[11px] text-slate-500 font-medium hidden sm:block">
             Anti-Cheat Protected Arena 🛡️
           </div>
-          <button id="btn-quiz-next" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-md shadow-indigo-600/30 disabled:opacity-60">
+          <button id="btn-quiz-next" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-md shadow-indigo-600/30">
             Next →
           </button>
         </div>
-
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- SCREEN 6: RESULTS & LEADERBOARD           -->
-    <!-- ========================================== -->
+    <!-- SCREEN 6: RESULTS & LEADERBOARD -->
     <section id="screen-results" class="screen-view hidden">
       <div class="space-y-6">
-        
         <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-800 text-center">
           <div class="inline-block p-3 rounded-full bg-indigo-500/10 border border-indigo-500/30 mb-3">
             <span id="result-emoji" class="text-4xl">🎉</span>
           </div>
-          <h2 id="result-heading" class="text-2xl sm:text-3xl font-black">Quiz Completed!</h2>
-          <p class="text-xs text-slate-400 mt-1">Ranked by highest score and fastest completion time.</p>
+          <h2 id="result-title" class="text-2xl sm:text-3xl font-black">Quiz Completed!</h2>
+          <p class="text-xs text-slate-400 mt-1">Ranked by highest correct answers and fastest completion time.</p>
 
           <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto my-6">
             <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
@@ -339,7 +312,7 @@
           <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
             <div>
               <h3 class="text-sm font-bold uppercase tracking-wider text-amber-400">Live Round Standings</h3>
-              <p class="text-[11px] text-slate-500">Top 3 win guaranteed cash: 1st ₹300 | 2nd ₹200 | 3rd ₹100</p>
+              <p class="text-[11px] text-slate-500">Top 3 win guaranteed cash: 1st ₹300 🥇 | 2nd ₹200 🥈 | 3rd ₹100 🥉</p>
             </div>
             <button id="btn-refresh-standings" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 flex items-center gap-1.5 transition-all">
               <span>Refresh</span> 🔄
@@ -361,13 +334,10 @@
             </table>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- SCREEN 7: ROUND CANCELLED & RELOAD SCREEN  -->
-    <!-- ========================================== -->
+    <!-- SCREEN 7: ROUND CANCELLED & RELOAD SCREEN -->
     <section id="screen-cancelled" class="screen-view hidden">
       <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl border border-rose-900/40 max-w-lg mx-auto text-center">
         <div class="w-16 h-16 mx-auto mb-4 bg-rose-500/10 border border-rose-500/30 rounded-full flex items-center justify-center text-3xl">
@@ -376,7 +346,7 @@
         <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/40">Round Cancelled &amp; Reloaded</span>
         <h2 class="text-2xl font-black text-slate-100 mt-3">Same Round Reset Fresh</h2>
         <p class="text-xs sm:text-sm text-slate-400 mt-2">
-          This round was cancelled and immediately reloaded fresh so students can join right away.
+          This round was cancelled and immediately reloaded fresh so everyone can join right away.
         </p>
 
         <div class="my-6 bg-slate-900/90 border border-emerald-500/30 p-4 rounded-xl text-left">
@@ -384,7 +354,7 @@
             <span>✅ 100% Refund Assured (₹50)</span>
           </div>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Your full entry fee of <strong>₹50</strong> has been logged for refund to your PhonePe mobile number:
+            Your full entry fee of <strong>₹50</strong> has been queued for refund to your PhonePe mobile number:
           </p>
           <div class="mt-3 p-2.5 bg-slate-950 border border-slate-800 rounded-lg flex items-center justify-between">
             <span class="text-xs text-slate-500">Refund PhonePe:</span>
@@ -392,7 +362,7 @@
           </div>
         </div>
 
-        <button onclick="returnToFreshSameRound()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3.5 rounded-xl text-xs shadow-lg transition-colors">
+        <button onclick="returnToFreshLobby()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 rounded-xl text-xs transition-colors shadow-lg">
           Join Fresh Reloaded Round Now ➔
         </button>
       </div>
@@ -400,15 +370,12 @@
 
   </main>
 
-  <!-- ========================================== -->
-  <!-- ADMIN PIN AUTHENTICATION MODAL             -->
-  <!-- ========================================== -->
+  <!-- ADMIN PIN MODAL -->
   <div id="admin-pin-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
     <div class="glass-card max-w-xs w-full p-6 rounded-2xl border border-slate-700 shadow-2xl text-center">
       <div class="text-2xl mb-2">🔐</div>
       <h3 class="text-base font-bold text-slate-100">Admin Secret Gateway</h3>
       <p class="text-xs text-slate-400 mb-4">Enter Master Admin PIN to open dashboard</p>
-      
       <form id="admin-pin-form" class="space-y-3">
         <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="6" placeholder="Enter PIN" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-center text-lg font-mono tracking-widest focus:outline-none focus:border-amber-400">
         <div class="flex gap-2">
@@ -419,21 +386,17 @@
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- SCREEN 8: SECRET ADMIN LIVE DASHBOARD      -->
-  <!-- ========================================== -->
+  <!-- SCREEN 8: SECRET ADMIN LIVE DASHBOARD -->
   <div id="admin-modal" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col p-3 sm:p-6 overflow-y-auto hidden">
     <div class="max-w-6xl w-full mx-auto glass-card rounded-2xl border border-slate-800 p-5 sm:p-7 shadow-2xl flex-1 flex flex-col">
-      
       <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4 mb-6">
         <div>
           <div class="flex items-center gap-2">
             <h2 class="text-xl sm:text-2xl font-black text-amber-400">Admin Live Control Dashboard</h2>
             <span id="admin-round-indicator" class="text-xs bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 px-2 py-0.5 rounded font-mono font-bold">ROUND 1</span>
           </div>
-          <p class="text-xs text-slate-400 mt-0.5">Live Cloud UTR Approver, Top 3 Payouts (₹300 / ₹200 / ₹100) &amp; Refund Ledger</p>
+          <p class="text-xs text-slate-400 mt-0.5">Live Cloud UTR Approver, Top 3 Payouts &amp; Refund Registry</p>
         </div>
-        
         <div class="flex items-center gap-2">
           <button id="btn-export-csv" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/30 flex items-center gap-1.5 transition-all">
             <span>📥 Export Master Audited CSV</span>
@@ -449,22 +412,22 @@
 
       <!-- Quick Action Controls -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-        <button id="btn-force-start" class="bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/40 p-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all disabled:opacity-60">
+        <button id="btn-force-start" class="bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/40 p-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all">
           <span class="text-base">🚀</span>
           <span>Force Start Now</span>
         </button>
 
-        <button id="btn-cancel-refund" class="bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 border border-rose-500/40 p-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all disabled:opacity-60">
+        <button id="btn-cancel-refund" class="bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 border border-rose-500/40 p-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all">
           <span class="text-base">🛑</span>
           <span>Cancel &amp; Reload Round</span>
         </button>
 
-        <button id="btn-restart-round" class="bg-amber-600/20 hover:bg-amber-600/40 text-amber-300 border border-amber-500/40 p-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all disabled:opacity-60">
+        <button id="btn-restart-round" class="bg-amber-600/20 hover:bg-amber-600/40 text-amber-300 border border-amber-500/40 p-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all">
           <span class="text-base">🔄</span>
           <span>Restart Same Round</span>
         </button>
 
-        <button id="btn-next-round" class="bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 p-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all disabled:opacity-60">
+        <button id="btn-next-round" class="bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 p-3 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all">
           <span class="text-base">⏭️</span>
           <span>Next Round (R+1)</span>
         </button>
@@ -472,8 +435,6 @@
 
       <!-- Main Dashboard Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 flex-1">
-        
-        <!-- PENDING UTR APPROVALS CARD -->
         <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 flex flex-col">
           <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2">
             <div class="flex items-center gap-2">
@@ -484,11 +445,9 @@
               <span>Refresh</span> 🔄
             </button>
           </div>
-
           <div id="pending-utrs-list" class="space-y-2 flex-1 overflow-y-auto max-h-96 pr-1"></div>
         </div>
 
-        <!-- TOP 3 WINNERS PAYOUT CARD -->
         <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 flex flex-col">
           <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2">
             <div>
@@ -499,26 +458,23 @@
               <span>Refresh</span> 🔄
             </button>
           </div>
-
           <div id="winners-payout-list" class="space-y-2 flex-1 overflow-y-auto max-h-96 pr-1"></div>
         </div>
-
       </div>
 
-      <!-- BOTTOM PENDING REFUNDS SECTION -->
+      <!-- PENDING REFUNDS SECTION -->
       <div class="mt-6 bg-slate-900/80 border border-slate-800 rounded-xl p-4">
         <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2">
           <div class="flex items-center gap-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-rose-400">Pending 100% Refunds (Current Round)</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-rose-400">Pending 100% Refunds Ledger (Current Round)</h3>
             <span id="refunds-count-badge" class="px-2 py-0.5 text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300 rounded-full">0</span>
           </div>
           <button id="btn-refresh-refunds" class="text-[11px] bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded text-slate-300 border border-slate-700 flex items-center gap-1">
             <span>Refresh</span> 🔄
           </button>
         </div>
-        <div id="pending-refunds-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+        <div id="pending-refunds-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
       </div>
-
     </div>
   </div>
 
@@ -528,7 +484,7 @@
       <div class="text-4xl mb-2">⚠️</div>
       <h3 class="text-lg font-black text-rose-400">ANTI-CHEAT WARNING! (Offense 1/2)</h3>
       <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-        Tab switch, split-screen or screen blur detected!
+        Tab switch, split-screen or screen blur detected! 
         <br><br>
         <span class="text-amber-300 font-bold">A second offense will lead to IMMEDIATE DISQUALIFICATION and auto-submission with a score of 0.</span>
       </p>
@@ -538,13 +494,10 @@
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- LIVE CLOUD SYNCHRONIZED JAVASCRIPT ENGINE  -->
-  <!-- ========================================== -->
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwsRm9B4rosLSGaeKeDYZdXndbJgs9Oa8xxTU1LPS3tIk39b55W-KpOINlKefxmNVFRug/exec";
     const REQUIRED_QUORUM = 20;
-    const TOP3_PRIZES = [300, 200, 100];
+    const TOP3_PRIZES = { 1: 300, 2: 200, 3: 100 };
 
     let studentToken = localStorage.getItem("cbse_student_token") || "";
     let adminToken = localStorage.getItem("cbse_admin_token") || "";
@@ -557,57 +510,66 @@
       currentQuestionIdx: 0,
       quizDeadlineAt: 0,
       quizStartedLocalAt: 0,
-      disqualified: false,
+      isQuizRunning: false,
       submitted: false
     };
 
-    let currentRoundNumber = 1;
-    let serverTimeSkewMs = 0;
+    let currentRoundNum = 1;
     let lobbyDeadlineMs = 0;
-    let quizTimerHandle = null;
-    let isTestActive = false;
-    let isSubmittingQuiz = false;
-    let lastAntiCheatAt = 0;
-    let initialViewportW = window.innerWidth;
-    let initialViewportH = window.innerHeight;
-
+    let serverTimeSkewMs = 0;
+    let trophyTapCount = 0;
+    let trophyTapTimer = null;
     let isPollingStudent = false;
     let isPollingAdmin = false;
     let handledRejectedKey = "";
     let lastLeaderboardSig = "";
     let lastAnswerKeySig = "";
-
-    let trophyTapCount = 0;
-    let trophyTapTimer = null;
+    let lastAntiCheatAt = 0;
+    let initW = window.innerWidth;
+    let initH = window.innerHeight;
     const lockedCardIds = new Set();
-    const activeRefundLookup = new Map();
+    const refundLookup = new Map();
+
+    async function callApi(payload, timeoutMs = 15000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+          redirect: "follow",
+          signal: controller.signal,
+          cache: "no-store"
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const text = await res.text();
+        const data = JSON.parse(text);
+        setCloudStatus(true);
+        return data;
+      } catch (err) {
+        setCloudStatus(false);
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function setCloudStatus(online) {
+      const el = document.getElementById("cloud-status-badge");
+      if (!el) return;
+      if (online) {
+        el.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400";
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span><span class="hidden sm:inline">LIVE CLOUD</span>`;
+      } else {
+        el.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/10 border border-amber-500/30 text-amber-400";
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span><span class="hidden sm:inline">SYNCING...</span>`;
+      }
+    }
 
     function escapeHtml(str) {
       if (str == null) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
-
-    function safeDomId(prefix, raw) {
-      return `${prefix}-${String(raw).replace(/[^a-zA-Z0-9_-]/g, "_")}`;
-    }
-
-    function parseAnswersSafe(raw) {
-      if (!raw) return {};
-      if (typeof raw === "object") return { ...raw };
-      if (typeof raw === "string") {
-        try {
-          const p = JSON.parse(raw);
-          return p && typeof p === "object" ? p : {};
-        } catch (e) {
-          return {};
-        }
-      }
-      return {};
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
     }
 
     function showToast(message, type = "info") {
@@ -619,7 +581,7 @@
         type === "warning" ? "bg-amber-950 border-amber-500 text-amber-200" :
         "bg-slate-900 border-slate-700 text-slate-200"
       }`;
-      toast.innerHTML = `<span>${type === "success" ? "✅" : type === "error" ? "❌" : type === "warning" ? "⚠️" : "ℹ️"}</span><span>${escapeHtml(message)}</span>`;
+      toast.innerHTML = `<span>${type === 'success' ? '✅' : type === 'error' ? '❌' : type === 'warning' ? '⚠️' : 'ℹ️'}</span><span>${escapeHtml(message)}</span>`;
       container.appendChild(toast);
       requestAnimationFrame(() => toast.classList.remove("translate-y-2", "opacity-0"));
       setTimeout(() => {
@@ -628,7 +590,7 @@
       }, 3000);
     }
 
-    function copyText(text, msg = "Copied to clipboard!") {
+    function copyText(text, msg = "Copied!") {
       const fallback = () => {
         const el = document.createElement("textarea");
         el.value = text;
@@ -647,59 +609,11 @@
       }
     }
 
-    function updateCloudIndicator(online) {
-      const dot = document.getElementById("cloud-status-dot");
-      const text = document.getElementById("cloud-status-text");
-      if (!dot || !text) return;
-      if (online) {
-        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-ping";
-        text.textContent = "LIVE CLOUD";
-      } else {
-        dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
-        text.textContent = "SYNCING...";
-      }
-    }
-
-    function syncAdminButtonVisibility() {
+    function syncAdminButton() {
       const btn = document.getElementById("admin-panel-btn");
       if (!btn) return;
-      if (adminToken || localStorage.getItem("cbse_admin_token")) {
-        adminToken = adminToken || localStorage.getItem("cbse_admin_token");
-        btn.classList.remove("hidden");
-      } else {
-        btn.classList.add("hidden");
-      }
-    }
-
-    async function callApi(payload, timeoutMs = 15000) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const response = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload),
-          redirect: "follow",
-          signal: controller.signal,
-          cache: "no-store"
-        });
-        if (!response.ok) throw new Error("HTTP Server Error: " + response.status);
-        const text = await response.text();
-        let data;
-        try {
-          data = JSON.parse(text);
-        } catch (e) {
-          throw new Error("Backend did not return JSON. Please redeploy Code.gs as Web App.");
-        }
-        updateCloudIndicator(true);
-        return data;
-      } catch (err) {
-        updateCloudIndicator(false);
-        if (err.name === "AbortError") throw new Error("Request timed out.");
-        throw err;
-      } finally {
-        clearTimeout(timer);
-      }
+      if (adminToken) btn.classList.remove("hidden");
+      else btn.classList.add("hidden");
     }
 
     function showScreen(screenId) {
@@ -709,56 +623,54 @@
         target.classList.remove("hidden");
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
-      const quizHeaderTimer = document.getElementById("quiz-header-timer");
+      const qTimer = document.getElementById("quiz-header-timer");
       if (screenId === "screen-quiz") {
-        quizHeaderTimer.classList.remove("hidden");
-        quizHeaderTimer.classList.add("flex");
+        qTimer.classList.remove("hidden");
+        qTimer.classList.add("flex");
       } else {
-        quizHeaderTimer.classList.add("hidden");
-        quizHeaderTimer.classList.remove("flex");
+        qTimer.classList.add("hidden");
+        qTimer.classList.remove("flex");
       }
-      syncAdminButtonVisibility();
+      syncAdminButton();
     }
 
-    function formatTime(seconds) {
-      const s = Math.max(0, Math.floor(seconds));
-      const m = Math.floor(s / 60);
-      const remS = s % 60;
-      return `${String(m).padStart(2, "0")}:${String(remS).padStart(2, "0")}`;
+    function formatSec(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     }
 
-    // Smooth 1-second synchronized lobby timer
     setInterval(() => {
-      if (!lobbyDeadlineMs) return;
-      const adjustedNow = Date.now() + serverTimeSkewMs;
-      const rem = Math.max(0, Math.floor((lobbyDeadlineMs - adjustedNow) / 1000));
-      const formatted = formatTime(rem);
-      const regElem = document.getElementById("lobby-countdown-reg");
-      const waitElem = document.getElementById("lobby-countdown-waiting");
-      if (regElem) regElem.textContent = formatted;
-      if (waitElem) waitElem.textContent = formatted;
+      const now = Date.now() + serverTimeSkewMs;
+      if (lobbyDeadlineMs > 0) {
+        const rem = Math.max(0, Math.floor((lobbyDeadlineMs - now) / 1000));
+        const str = formatSec(rem);
+        const rEl = document.getElementById("lobby-countdown-reg");
+        const wEl = document.getElementById("lobby-countdown-waiting");
+        if (rEl) rEl.textContent = str;
+        if (wEl) wEl.textContent = str;
+      }
+      if (currentSession.isQuizRunning && currentSession.quizDeadlineAt > 0) {
+        const remQ = Math.max(0, Math.floor((currentSession.quizDeadlineAt - now) / 1000));
+        const strQ = formatSec(remQ);
+        const aEl = document.getElementById("quiz-active-timer");
+        const hEl = document.getElementById("quiz-header-clock");
+        if (aEl) aEl.textContent = strQ;
+        if (hEl) hEl.textContent = strQ;
+        if (remQ <= 0 && !currentSession.submitted) submitQuizAnswers(false);
+      }
     }, 1000);
 
-    // --- STUDENT REGISTRATION & PAYMENT ---
+    // STEP 1: REGISTER STUDENT
     document.getElementById("reg-form").addEventListener("submit", async function(e) {
       e.preventDefault();
       const name = document.getElementById("reg-name").value.trim();
       const phone = document.getElementById("reg-phone").value.replace(/\D/g, "").trim();
       const btn = document.getElementById("btn-reg-submit");
 
-      if (!name || name.length < 2) {
-        showToast("Please enter valid Full Name.", "error");
-        return;
-      }
-      if (!/^[6-9]\d{9}$/.test(phone)) {
-        showToast("Please enter a valid 10-digit PhonePe number.", "error");
-        return;
-      }
+      if (!name || name.length < 2) { showToast("Enter valid Full Name.", "error"); return; }
+      if (!/^[6-9]\d{9}$/.test(phone)) { showToast("Enter valid 10-digit PhonePe number.", "error"); return; }
 
       btn.disabled = true;
-      const origHtml = btn.innerHTML;
-      btn.innerHTML = `<span>Saving to Cloud... ⏳</span>`;
-
       try {
         const res = await callApi({ action: "register", name, phone });
         if (res.ok && res.token) {
@@ -770,41 +682,31 @@
           localStorage.setItem("cbse_student_name", name);
           localStorage.setItem("cbse_student_phone", phone);
 
-          document.getElementById("utr-rejected-banner").classList.add("hidden");
           const upiUrl = `upi://pay?pa=7756804720@ybl&pn=CBSE%20Quiz%20Master&am=50&cu=INR`;
           document.getElementById("upi-intent-link").href = upiUrl;
           document.getElementById("upi-qr-image").src = `https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=${encodeURIComponent(upiUrl)}`;
+          document.getElementById("utr-rejected-banner").classList.add("hidden");
           showScreen("screen-payment");
         } else {
           showToast(res.error || "Unable to register right now.", "error");
         }
       } catch (err) {
-        showToast("Cloud Error: " + err.message, "error");
+        showToast("Network Error: " + err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.innerHTML = origHtml;
       }
     });
 
+    // STEP 2: SUBMIT UTR TO CLOUD
     document.getElementById("utr-form").addEventListener("submit", async function(e) {
       e.preventDefault();
       const utr = document.getElementById("input-utr").value.replace(/\D/g, "").trim();
       const btn = document.getElementById("btn-utr-submit");
 
-      if (!/^\d{12}$/.test(utr)) {
-        showToast("Please enter a valid 12-digit numeric UTR.", "error");
-        return;
-      }
-      if (!studentToken) {
-        showToast("Session reset for new round. Please re-enter Step 1 details.", "warning");
-        showScreen("screen-registration");
-        return;
-      }
+      if (!/^\d{12}$/.test(utr)) { showToast("Enter valid 12-digit numeric UTR.", "error"); return; }
+      if (!studentToken) { showScreen("screen-registration"); return; }
 
       btn.disabled = true;
-      const origText = btn.textContent;
-      btn.textContent = "Submitting UTR to Cloud... ⏳";
-
       try {
         const res = await callApi({ action: "submitUTR", token: studentToken, utr });
         if (res.ok) {
@@ -813,44 +715,41 @@
           localStorage.setItem("cbse_student_utr", utr);
           document.getElementById("utr-rejected-banner").classList.add("hidden");
 
-          document.getElementById("gateway-name").textContent = currentSession.name;
-          document.getElementById("gateway-phone").textContent = currentSession.phone;
+          document.getElementById("gateway-name").textContent = currentSession.name || "Student";
+          document.getElementById("gateway-phone").textContent = currentSession.phone || "-";
           document.getElementById("gateway-utr").textContent = utr;
           document.getElementById("gateway-status").textContent = "Awaiting Admin Approval";
 
           showScreen("screen-verification");
-          showToast("UTR submitted! Visible on Admin Panel now.", "success");
-          pollBackendState(true);
+          showToast("UTR sent to Admin Panel!", "success");
+          pollStudentState(true);
         } else {
-          showToast(res.error || "Failed to submit UTR.", "error");
+          showToast(res.error || "UTR submission failed.", "error");
         }
       } catch (err) {
-        showToast("Cloud Error: " + err.message, "error");
+        showToast("Network Error: " + err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = origText;
       }
     });
 
-    function returnToFreshSameRound() {
+    function returnToFreshLobby() {
       studentToken = "";
       handledRejectedKey = "";
       lastAnswerKeySig = "";
       localStorage.removeItem("cbse_student_token");
       localStorage.removeItem("cbse_student_utr");
-      currentSession.utr = "";
       document.getElementById("input-utr").value = "";
-      document.getElementById("utr-rejected-banner").classList.add("hidden");
       showScreen("screen-registration");
-      pollBackendState(true);
+      pollStudentState(true);
     }
 
-    // --- CLOUD STATE SYNC (STUDENT & LEADERBOARD) ---
-    async function pollBackendState(force = false) {
+    // LIVE STATE POLLING
+    async function pollStudentState(force = false) {
       if (isPollingStudent && !force) return;
       isPollingStudent = true;
       try {
-        syncAdminButtonVisibility();
+        syncAdminButton();
         const res = await callApi({ action: "getState", token: studentToken }, 8000);
         if (!res.ok) return;
 
@@ -860,151 +759,116 @@
 
         const round = res.round;
         const part = res.participant;
+        const isAdminOpen = !document.getElementById("admin-modal").classList.contains("hidden");
 
-        // Clear stale student token if round was reset/restarted
-        if (studentToken && !part && round.status === "LOBBY") {
-          const activeScreen = document.querySelector(".screen-view:not(.hidden)");
-          studentToken = "";
-          handledRejectedKey = "";
-          localStorage.removeItem("cbse_student_token");
-          localStorage.removeItem("cbse_student_utr");
-          isTestActive = false;
-          clearInterval(quizTimerHandle);
-          if (activeScreen && activeScreen.id !== "screen-registration" && activeScreen.id !== "screen-cancelled") {
-            showScreen("screen-registration");
-          }
-        }
-
-        currentRoundNumber = Number(round.round || 1);
-        document.getElementById("active-round-badge").textContent = `ROUND ${currentRoundNumber}`;
-        document.getElementById("admin-round-indicator").textContent = `ROUND ${currentRoundNumber}`;
+        currentRoundNum = Number(round.round || 1);
+        document.getElementById("active-round-badge").textContent = `ROUND ${currentRoundNum}`;
+        document.getElementById("admin-round-indicator").textContent = `ROUND ${currentRoundNum}`;
 
         if (round.lobbyStarted && round.lobbyDuration) {
           lobbyDeadlineMs = Number(round.lobbyStarted) + (Number(round.lobbyDuration) * 1000);
         }
 
         const approvedCount = (res.counts && res.counts.approved) || 0;
-        const counterElem = document.getElementById("waiting-counter");
-        const progressElem = document.getElementById("waiting-progress-bar");
-        if (counterElem) counterElem.textContent = `${approvedCount} / ${REQUIRED_QUORUM} Required`;
-        if (progressElem) {
-          const pct = Math.min(100, Math.round((approvedCount / REQUIRED_QUORUM) * 100));
-          progressElem.style.width = `${Math.max(5, pct)}%`;
+        document.getElementById("waiting-counter").textContent = `${approvedCount} / ${REQUIRED_QUORUM} Required`;
+        document.getElementById("waiting-progress-bar").style.width = `${Math.max(5, Math.min(100, Math.round((approvedCount / REQUIRED_QUORUM) * 100)))}%`;
+
+        const shareBtn = document.getElementById("whatsapp-invite-btn");
+        if (shareBtn) {
+          const msg = encodeURIComponent(`🔥 Join CBSE Mega Quiz Arena (Class 6-10)! Round ${currentRoundNum} (${approvedCount}/20 joined). Top 3 Win ₹300, ₹200 & ₹100 on PhonePe! Entry ₹50 (100% refund if <20 join): https://lutere571.github.io/Quiz-arena-1/index.html`);
+          shareBtn.href = `https://api.whatsapp.com/send?text=${msg}`;
         }
 
-        const whatsappBtn = document.getElementById("whatsapp-invite-btn");
-        if (whatsappBtn) {
-          const msg = encodeURIComponent(
-            `🔥 Join CBSE Mega Quiz Arena (Class 6-10) Round ${currentRoundNumber}! Top 3 Win Cash: 1st ₹300, 2nd ₹200, 3rd ₹100 on PhonePe. Entry ₹50 (100% refund if <20 join). Currently ${approvedCount}/20 joined: https://lutere571.github.io/Quiz-arena-1/index.html`
-          );
-          whatsappBtn.href = `https://wa.me/?text=${msg}`;
+        // If round restarted cleanly and old token is gone
+        if (studentToken && !part && round.status === "LOBBY") {
+          studentToken = "";
+          localStorage.removeItem("cbse_student_token");
+          localStorage.removeItem("cbse_student_utr");
+          currentSession.isQuizRunning = false;
+          if (!isAdminOpen) showScreen("screen-registration");
         }
 
-        if (part) {
-          const activeScreen = document.querySelector(".screen-view:not(.hidden)");
+        if (part && !isAdminOpen) {
           if (part.status === "CANCELLED") {
-            document.getElementById("refund-display-phone").textContent = part.phone || currentSession.phone || "-";
+            document.getElementById("refund-display-phone").textContent = part.phone || currentSession.phone;
             studentToken = "";
             localStorage.removeItem("cbse_student_token");
             localStorage.removeItem("cbse_student_utr");
-            isTestActive = false;
-            clearInterval(quizTimerHandle);
+            currentSession.isQuizRunning = false;
             showScreen("screen-cancelled");
           } else if (part.status === "PENDING") {
             document.getElementById("gateway-name").textContent = part.name || currentSession.name;
             document.getElementById("gateway-phone").textContent = part.phone || currentSession.phone;
             document.getElementById("gateway-utr").textContent = part.utr || currentSession.utr;
-            if (activeScreen && activeScreen.id !== "screen-verification") {
-              showScreen("screen-verification");
-            }
+            const cur = document.querySelector(".screen-view:not(.hidden)");
+            if (cur && cur.id !== "screen-verification") showScreen("screen-verification");
           } else if (part.status === "APPROVED") {
-            if (activeScreen && activeScreen.id !== "screen-waiting-lobby" && activeScreen.id !== "screen-quiz") {
+            const cur = document.querySelector(".screen-view:not(.hidden)");
+            if (cur && cur.id !== "screen-waiting-lobby" && cur.id !== "screen-quiz") {
               showToast("Payment Approved! Welcome to Waiting Lobby.", "success");
               showScreen("screen-waiting-lobby");
             }
           } else if (part.status === "REJECTED") {
-            const rejKey = `${studentToken}_${part.utr || "rej"}`;
-            if (handledRejectedKey !== rejKey) {
-              handledRejectedKey = rejKey;
+            const rKey = `${studentToken}_${part.utr || "rej"}`;
+            if (handledRejectedKey !== rKey) {
+              handledRejectedKey = rKey;
               document.getElementById("utr-rejected-banner").classList.remove("hidden");
               document.getElementById("input-utr").value = "";
               showScreen("screen-payment");
-              showToast("UTR rejected by Admin. Please enter valid 12-digit UTR.", "error");
+              showToast("UTR rejected by Admin. Please submit valid UTR.", "error");
             }
           }
 
           if (round.status === "QUIZ" && (part.status === "APPROVED" || part.status === "QUIZ")) {
-            if (!isTestActive && part.status !== "FINISHED" && part.status !== "DISQUALIFIED") {
-              startStudentQuiz(res.questions, part.quizDeadlineAt, part.answers);
+            if (!currentSession.isQuizRunning && part.status !== "FINISHED" && part.status !== "DISQUALIFIED") {
+              startQuizArena(res.questions, part.quizDeadlineAt, part.answers);
             }
           }
 
           if (part.status === "FINISHED" || part.status === "DISQUALIFIED") {
-            isTestActive = false;
-            clearInterval(quizTimerHandle);
-            renderStudentResults(part, res.standings || []);
-            if (activeScreen && activeScreen.id !== "screen-results") {
-              showScreen("screen-results");
-            }
+            currentSession.isQuizRunning = false;
+            renderResultsScreen(part, res.standings || []);
+            const cur = document.querySelector(".screen-view:not(.hidden)");
+            if (cur && cur.id !== "screen-results") showScreen("screen-results");
           }
         }
 
         renderStandingsTable(res.standings || []);
-      } catch (e) {
-        console.warn("Poll notice:", e.message);
-      } finally {
+      } catch (e) {} finally {
         isPollingStudent = false;
       }
     }
 
-    // --- QUIZ & ANTI-CHEAT ENGINE ---
-    async function startStudentQuiz(questions, serverDeadlineAt, savedAnswers = null) {
-      if (!questions || questions.length === 0 || isTestActive) return;
-      isTestActive = true;
-      isSubmittingQuiz = false;
+    // QUIZ ENGINE
+    async function startQuizArena(questions, deadlineAt, savedAnswers) {
+      if (!questions || questions.length === 0 || currentSession.isQuizRunning) return;
+      currentSession.isQuizRunning = true;
+      currentSession.submitted = false;
       currentSession.questions = questions;
-      currentSession.answers = parseAnswersSafe(savedAnswers);
+      currentSession.answers = (savedAnswers && typeof savedAnswers === "object") ? { ...savedAnswers } : {};
       currentSession.currentQuestionIdx = 0;
       currentSession.quizStartedLocalAt = Date.now();
-      currentSession.disqualified = false;
-      currentSession.submitted = false;
-      initialViewportW = window.innerWidth;
-      initialViewportH = window.innerHeight;
+      currentSession.quizDeadlineAt = Number(deadlineAt || (Date.now() + 600000));
+      initW = window.innerWidth;
+      initH = window.innerHeight;
 
-      currentSession.quizDeadlineAt = Number(serverDeadlineAt || (Date.now() + 600000));
       try {
-        const startRes = await callApi({ action: "startQuiz", token: studentToken });
-        if (startRes.ok && startRes.quizDeadlineAt) {
-          currentSession.quizDeadlineAt = Number(startRes.quizDeadlineAt);
-        }
+        const res = await callApi({ action: "startQuiz", token: studentToken });
+        if (res.ok && res.quizDeadlineAt) currentSession.quizDeadlineAt = Number(res.quizDeadlineAt);
       } catch (e) {}
 
       renderQuizQuestion();
       showScreen("screen-quiz");
-      showToast("Quiz Started! Highest score + fastest time wins!", "info");
-
-      clearInterval(quizTimerHandle);
-      quizTimerHandle = setInterval(() => {
-        const adjustedNow = Date.now() + serverTimeSkewMs;
-        const rem = Math.max(0, Math.floor((currentSession.quizDeadlineAt - adjustedNow) / 1000));
-        const formatted = formatTime(rem);
-        document.getElementById("quiz-active-timer").textContent = formatted;
-        document.getElementById("quiz-header-clock").textContent = formatted;
-        if (rem <= 0) {
-          clearInterval(quizTimerHandle);
-          submitQuizAnswers(false);
-        }
-      }, 1000);
+      showToast("Quiz Started! Most correct + fastest time wins!", "info");
     }
 
     function renderQuizQuestion() {
-      const questions = currentSession.questions;
-      const totalQ = questions.length || 10;
+      const qs = currentSession.questions;
       const idx = currentSession.currentQuestionIdx;
-      const item = questions[idx];
+      const item = qs[idx];
       if (!item) return;
 
-      document.getElementById("quiz-question-counter").textContent = `Question ${idx + 1} of ${totalQ}`;
+      document.getElementById("quiz-question-counter").textContent = `Question ${idx + 1} of ${qs.length}`;
       document.getElementById("quiz-subject-badge").textContent = item.subject || "Science";
       document.getElementById("quiz-question-text").textContent = `${idx + 1}. ${item.q}`;
 
@@ -1012,8 +876,8 @@
       container.innerHTML = "";
 
       item.options.forEach((optText, optIdx) => {
-        const btn = document.createElement("button");
         const isSelected = currentSession.answers[item.id] === optIdx;
+        const btn = document.createElement("button");
         btn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border text-xs sm:text-sm font-medium transition-all flex items-center justify-between ${
           isSelected
             ? "bg-indigo-600/30 border-indigo-500 text-indigo-100 shadow-md ring-1 ring-indigo-500"
@@ -1026,29 +890,26 @@
             }">${String.fromCharCode(65 + optIdx)}</span>
             <span>${escapeHtml(optText)}</span>
           </div>
-          ${isSelected ? '<span class="text-indigo-400 font-bold">●</span>' : ""}
+          ${isSelected ? '<span class="text-indigo-400 font-bold">●</span>' : ''}
         `;
         btn.onclick = () => {
-          if (currentSession.submitted || currentSession.disqualified) return;
-          container.style.pointerEvents = "none";
+          if (currentSession.submitted) return;
           currentSession.answers[item.id] = optIdx;
           callApi({ action: "saveAnswer", token: studentToken, questionId: item.id, answerIndex: optIdx }, 5000).catch(() => {});
           renderQuizQuestion();
-          setTimeout(() => { container.style.pointerEvents = "auto"; }, 120);
         };
         container.appendChild(btn);
       });
 
       const prevBtn = document.getElementById("btn-quiz-prev");
       const nextBtn = document.getElementById("btn-quiz-next");
-      prevBtn.disabled = idx === 0;
-
-      if (idx >= totalQ - 1) {
+      prevBtn.disabled = (idx === 0);
+      if (idx === qs.length - 1) {
         nextBtn.innerHTML = `<span>Submit Quiz Answers ✅</span>`;
-        nextBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-md shadow-emerald-600/30 disabled:opacity-60";
+        nextBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-md shadow-emerald-600/30";
       } else {
         nextBtn.innerHTML = `<span>Next →</span>`;
-        nextBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-md shadow-indigo-600/30 disabled:opacity-60";
+        nextBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-md shadow-indigo-600/30";
       }
     }
 
@@ -1060,21 +921,17 @@
     });
 
     document.getElementById("btn-quiz-next").addEventListener("click", () => {
-      const totalQ = currentSession.questions.length || 10;
-      if (currentSession.currentQuestionIdx < totalQ - 1) {
+      if (currentSession.currentQuestionIdx < currentSession.questions.length - 1) {
         currentSession.currentQuestionIdx++;
         renderQuizQuestion();
       } else {
-        const answeredCount = Object.keys(currentSession.answers).length;
-        if (answeredCount < totalQ) {
-          if (!confirm(`You answered ${answeredCount} of ${totalQ} questions. Submit quiz now?`)) return;
-        }
         submitQuizAnswers(false);
       }
     });
 
-    async function handleAntiCheatTrigger(reason) {
-      if (!isTestActive || isSubmittingQuiz) return;
+    // ANTI-CHEAT
+    async function triggerAntiCheat(reason) {
+      if (!currentSession.isQuizRunning || currentSession.submitted) return;
       const now = Date.now();
       if (now - currentSession.quizStartedLocalAt < 2000) return;
       if (now - lastAntiCheatAt < 2500) return;
@@ -1084,133 +941,101 @@
         const res = await callApi({ action: "antiCheat", token: studentToken, reason });
         if (res.ok) {
           if (res.disqualified) {
-            isTestActive = false;
-            currentSession.disqualified = true;
-            showToast("Disqualified! 2nd violation detected. Auto-submitting with 0 score.", "error");
-            await submitQuizAnswers(true);
-            return;
-          }
-          if (res.offense === 1) {
+            showToast("Disqualified! 2nd violation detected.", "error");
+            submitQuizAnswers(true);
+          } else if (res.offense === 1) {
             document.getElementById("anti-cheat-overlay").classList.remove("hidden");
           }
         }
       } catch (e) {}
     }
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) handleAntiCheatTrigger("visibilitychange");
-    });
-    window.addEventListener("blur", () => {
-      handleAntiCheatTrigger("window_blur");
-    });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) triggerAntiCheat("visibilitychange"); });
+    window.addEventListener("blur", () => triggerAntiCheat("blur"));
     window.addEventListener("resize", () => {
-      if (!isTestActive) return;
-      if (Math.abs(window.innerWidth - initialViewportW) > 120 || Math.abs(window.innerHeight - initialViewportH) > 220) {
-        handleAntiCheatTrigger("split_screen_resize");
-      }
+      if (!currentSession.isQuizRunning) return;
+      if (Math.abs(window.innerWidth - initW) > 120 || Math.abs(window.innerHeight - initH) > 220) triggerAntiCheat("resize");
     });
 
     function dismissAntiCheatWarning() {
       document.getElementById("anti-cheat-overlay").classList.add("hidden");
     }
 
-    async function submitQuizAnswers(forcedDisqualification = false) {
-      if (isSubmittingQuiz) return;
-      isSubmittingQuiz = true;
-      isTestActive = false;
-      clearInterval(quizTimerHandle);
-
-      const nextBtn = document.getElementById("btn-quiz-next");
-      if (nextBtn) {
-        nextBtn.disabled = true;
-        nextBtn.textContent = "Submitting... ⏳";
-      }
+    async function submitQuizAnswers(disqualified = false) {
+      if (currentSession.submitted) return;
+      currentSession.submitted = true;
+      currentSession.isQuizRunning = false;
 
       try {
         const res = await callApi({
           action: "finishQuiz",
           token: studentToken,
           answers: currentSession.answers,
-          disqualified: !!forcedDisqualification
+          disqualified: !!disqualified
         });
         if (res.ok && res.participant) {
-          renderStudentResults(res.participant, res.standings || []);
+          renderResultsScreen(res.participant, res.standings || []);
           showScreen("screen-results");
         } else {
-          throw new Error(res.error || "Submission rejected.");
+          currentSession.submitted = false;
+          pollStudentState(true);
         }
-      } catch (err) {
-        isSubmittingQuiz = false;
-        showToast("Retrying submission: " + err.message, "warning");
-        pollBackendState(true);
-      } finally {
-        if (nextBtn) nextBtn.disabled = false;
+      } catch (e) {
+        currentSession.submitted = false;
+        pollStudentState(true);
       }
     }
 
-    function renderStudentResults(part, standings) {
-      const totalQ = (part.answerKey && part.answerKey.length) || 10;
-      const isDisq = Boolean(part.disqualified);
-      document.getElementById("result-emoji").textContent = isDisq ? "❌" : "🎉";
-      document.getElementById("result-heading").textContent = isDisq ? "Disqualified (Anti-Cheat)" : "Quiz Completed!";
-      document.getElementById("result-score").textContent = isDisq ? "DISQUALIFIED (0)" : `${part.score || 0} / ${totalQ}`;
+    function renderResultsScreen(part, standings) {
+      document.getElementById("result-score").textContent = part.disqualified ? "DISQUALIFIED (0)" : `${part.score || 0} / 10`;
       document.getElementById("result-time").textContent = `${Number(part.timeTaken || 0).toFixed(3)}s`;
+      document.getElementById("result-emoji").textContent = part.disqualified ? "❌" : "🎉";
+      document.getElementById("result-title").textContent = part.disqualified ? "Disqualified" : "Quiz Completed!";
 
-      const sig = `${part.id || studentToken}_${part.score}_${isDisq}`;
-      if (part.answerKey && part.answerKey.length > 0 && lastAnswerKeySig !== sig) {
+      const sig = `${part.id}_${part.score}_${part.disqualified}`;
+      if (part.answerKey && lastAnswerKeySig !== sig) {
         lastAnswerKeySig = sig;
-        const parsedAns = parseAnswersSafe(part.answers);
         const container = document.getElementById("result-answer-key");
         container.innerHTML = "";
-
         part.answerKey.forEach((q, idx) => {
-          const chosenIdx = parsedAns[q.id];
-          const isCorrect = !isDisq && chosenIdx !== undefined && chosenIdx !== null && Number(chosenIdx) === Number(q.answer);
-          const chosenText = (chosenIdx !== undefined && chosenIdx !== null && q.options[chosenIdx] !== undefined)
-            ? q.options[chosenIdx]
-            : "Not Answered";
-          const correctText = q.options[q.answer];
-
+          const choice = part.answers ? part.answers[q.id] : undefined;
+          const isCorrect = !part.disqualified && choice !== undefined && Number(choice) === Number(q.answer);
           const card = document.createElement("div");
-          card.className = `p-3 rounded-xl border text-xs ${
-            isCorrect ? "bg-emerald-950/40 border-emerald-500/30" : "bg-rose-950/40 border-rose-500/30"
-          }`;
+          card.className = `p-3 rounded-xl border text-xs ${isCorrect ? "bg-emerald-950/40 border-emerald-500/30" : "bg-rose-950/40 border-rose-500/30"}`;
           card.innerHTML = `
             <div class="flex items-start justify-between gap-2">
               <span class="font-bold text-slate-200">${idx + 1}. ${escapeHtml(q.q)}</span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${
-                isCorrect ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"
-              }">${isCorrect ? "CORRECT ✓" : "INCORRECT ✕"}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isCorrect ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"}">${isCorrect ? "CORRECT ✓" : "INCORRECT ✕"}</span>
             </div>
             <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px]">
-              <div class="text-slate-400">Your Answer: <span class="font-semibold ${isCorrect ? "text-emerald-400" : "text-rose-400"}">${escapeHtml(chosenText)}</span></div>
-              <div class="text-slate-400">Correct Answer: <span class="font-semibold text-emerald-400">${escapeHtml(correctText)}</span></div>
+              <div class="text-slate-400">Your Answer: <span class="font-semibold ${isCorrect ? 'text-emerald-400' : 'text-rose-400'}">${choice !== undefined ? escapeHtml(q.options[choice]) : 'Not Answered'}</span></div>
+              <div class="text-slate-400">Correct Answer: <span class="font-semibold text-emerald-400">${escapeHtml(q.options[q.answer])}</span></div>
             </div>
           `;
           container.appendChild(card);
         });
       }
 
-      renderStandingsTable(standings);
+      renderStandingsTable(standings, part.id);
     }
 
-    function renderStandingsTable(standings) {
+    // TOP 3 WINNERS STANDINGS TABLE (₹300 / ₹200 / ₹100)
+    function renderStandingsTable(standings, myId = null) {
       const tbody = document.getElementById("standings-table-body");
       if (!tbody) return;
 
       const sorted = [...(standings || [])].sort((a, b) => {
         if (a.disqualified && !b.disqualified) return 1;
         if (!a.disqualified && b.disqualified) return -1;
-        const scoreDiff = Number(b.score || 0) - Number(a.score || 0);
-        if (scoreDiff !== 0) return scoreDiff;
-        return Number(a.timeTaken || 999999) - Number(b.timeTaken || 999999);
+        if (Number(b.score) !== Number(a.score)) return Number(b.score) - Number(a.score);
+        return Number(a.timeTaken) - Number(b.timeTaken);
       });
 
       // Check if current student is in Top 3
       const alertBox = document.getElementById("result-prize-alert");
-      if (alertBox) {
-        const myIdx = sorted.findIndex(p => p.phone === currentSession.phone && !p.disqualified);
-        if (myIdx >= 0 && myIdx < 3) alertBox.classList.remove("hidden");
+      if (alertBox && myId) {
+        const myRankIdx = sorted.findIndex(p => p.id === myId && !p.disqualified);
+        if (myRankIdx >= 0 && myRankIdx < 3) alertBox.classList.remove("hidden");
         else alertBox.classList.add("hidden");
       }
 
@@ -1219,502 +1044,346 @@
       lastLeaderboardSig = sig;
 
       if (sorted.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-500 italic">No approved submissions yet.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-500 italic">No submissions yet.</td></tr>`;
         return;
       }
 
       const PRIZE_TAGS = ["₹300 🥇", "₹200 🥈", "₹100 🥉"];
       tbody.innerHTML = "";
       sorted.forEach((p, idx) => {
-        const tr = document.createElement("tr");
-        const isCurrent = p.phone === currentSession.phone;
         const isTop3 = idx < 3 && !p.disqualified;
-
-        tr.className = `${isCurrent ? "bg-indigo-950/40 font-bold" : ""} hover:bg-slate-900/50 transition-colors`;
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-900/50 transition-colors";
         tr.innerHTML = `
           <td class="py-2.5 px-3">
             <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-mono font-bold ${
-              idx === 0 ? "bg-amber-500 text-slate-950" :
-              idx === 1 ? "bg-slate-300 text-slate-950" :
-              idx === 2 ? "bg-amber-700 text-white" :
-              "bg-slate-800 text-slate-300"
+              idx === 0 ? 'bg-amber-500 text-slate-950' :
+              idx === 1 ? 'bg-slate-300 text-slate-950' :
+              idx === 2 ? 'bg-amber-700 text-white' :
+              'bg-slate-800 text-slate-300'
             }">${idx + 1}</span>
           </td>
-          <td class="py-2.5 px-3">
-            <div class="flex items-center gap-1.5">
-              <span>${escapeHtml(p.name)}</span>
-              ${p.disqualified ? '<span class="text-[9px] px-1 rounded bg-rose-500/20 text-rose-400 font-bold">DISQUALIFIED</span>' : ""}
-              ${isCurrent ? '<span class="text-[9px] px-1 rounded bg-indigo-500 text-white font-bold">YOU</span>' : ""}
-            </div>
-          </td>
-          <td class="py-2.5 px-3 font-mono font-bold ${p.disqualified ? "text-rose-400" : "text-emerald-400"}">${escapeHtml(p.score)}/10</td>
-          <td class="py-2.5 px-3 font-mono text-slate-400">${Number(p.timeTaken || 0).toFixed(3)}s</td>
-          <td class="py-2.5 px-3 text-right font-bold ${isTop3 ? "text-amber-400" : "text-slate-500"}">
-            ${isTop3 ? PRIZE_TAGS[idx] : "-"}
-          </td>
+          <td class="py-2.5 px-3 font-bold">${escapeHtml(p.name)} ${p.disqualified ? '<span class="text-[9px] px-1 rounded bg-rose-500/20 text-rose-400">DISQUALIFIED</span>' : ''}</td>
+          <td class="py-2.5 px-3 font-mono font-bold ${p.disqualified ? 'text-rose-400' : 'text-emerald-400'}">${p.score}/10</td>
+          <td class="py-2.5 px-3 font-mono text-slate-400">${Number(p.timeTaken).toFixed(3)}s</td>
+          <td class="py-2.5 px-3 text-right font-bold ${isTop3 ? 'text-amber-400' : 'text-slate-500'}">${isTop3 ? PRIZE_TAGS[idx] : '-'}</td>
         `;
         tbody.appendChild(tr);
       });
     }
 
     // ====================================================
-    // ADMIN LIVE CLOUD DASHBOARD (ZERO-FLICKER KEYED DIFF)
+    // ADMIN DASHBOARD (CLOUD CONNECTED + ZERO FLICKER)
     // ====================================================
-    async function adminPollState(force = false) {
+    async function pollAdminState(force = false) {
       if (!adminToken) return;
       if (isPollingAdmin && !force) return;
       isPollingAdmin = true;
-      syncAdminButtonVisibility();
 
       try {
         const res = await callApi({ action: "adminState", adminToken });
-        if (!res.ok) {
-          const errMsg = String(res.error || "").toLowerCase();
-          if (errMsg.includes("pin") || errMsg.includes("auth") || errMsg.includes("token")) {
-            adminToken = "";
-            localStorage.removeItem("cbse_admin_token");
-            syncAdminButtonVisibility();
-            closeAdminDashboard();
-            openAdminPinModal();
-          }
-          return;
-        }
+        if (!res.ok) return;
 
         if (res.round && res.round.round) {
-          currentRoundNumber = Number(res.round.round);
-          document.getElementById("active-round-badge").textContent = `ROUND ${currentRoundNumber}`;
-          document.getElementById("admin-round-indicator").textContent = `ROUND ${currentRoundNumber}`;
+          currentRoundNum = Number(res.round.round);
+          document.getElementById("active-round-badge").textContent = `ROUND ${currentRoundNum}`;
+          document.getElementById("admin-round-indicator").textContent = `ROUND ${currentRoundNum}`;
         }
 
-        // 1. Pending UTR Approvals
+        // 1. Pending UTRs
         const utrBox = document.getElementById("pending-utrs-list");
         const utrBadge = document.getElementById("pending-utr-count-badge");
-        if (utrBox) {
-          const pending = res.pending || [];
-          if (utrBadge) utrBadge.textContent = pending.length;
-          const validIds = new Set(pending.map(p => p.id));
+        const pendingList = res.pending || [];
+        if (utrBadge) utrBadge.textContent = pendingList.length;
 
-          Array.from(utrBox.children).forEach(child => {
-            const id = child.getAttribute("data-id");
-            if (id && !validIds.has(id) && !lockedCardIds.has(id)) child.remove();
-          });
+        const validUtrIds = new Set(pendingList.map(p => p.id));
+        Array.from(utrBox.children).forEach(child => {
+          const id = child.getAttribute("data-id");
+          if (id && !validUtrIds.has(id) && !lockedCardIds.has(id)) child.remove();
+        });
 
-          if (pending.length === 0) {
-            if (utrBox.children.length === 0) {
-              utrBox.innerHTML = `<div class="placeholder-empty p-4 text-center text-xs text-slate-500 italic">No pending UTR verifications.</div>`;
+        if (pendingList.length === 0) {
+          if (utrBox.children.length === 0) utrBox.innerHTML = `<div class="placeholder-empty p-4 text-center text-xs text-slate-500 italic">No pending UTR verifications.</div>`;
+        } else {
+          const ph = utrBox.querySelector(".placeholder-empty");
+          if (ph) ph.remove();
+          pendingList.forEach(p => {
+            if (lockedCardIds.has(p.id)) return;
+            if (!utrBox.querySelector(`[data-id="${p.id}"]`)) {
+              const card = document.createElement("div");
+              card.setAttribute("data-id", p.id);
+              card.className = "bg-slate-950/90 border border-slate-800 p-3 rounded-xl transition-all duration-300 flex items-center justify-between gap-3";
+              card.innerHTML = `
+                <div class="space-y-0.5 text-xs">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-slate-200">${escapeHtml(p.name)}</span>
+                    <span class="font-mono text-slate-400 text-[11px]">+91 ${escapeHtml(p.phone)}</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-[11px]">
+                    <span class="text-slate-500">UTR:</span>
+                    <span class="font-mono font-bold text-amber-400 tracking-wider">${escapeHtml(p.utr)}</span>
+                    <button type="button" onclick="copyText('${escapeHtml(p.utr)}', 'UTR Copied!')" class="text-[10px] text-indigo-400 hover:underline">Copy</button>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 action-buttons">
+                  <button type="button" onclick="adminApproveUtr('${escapeHtml(p.id)}')" class="px-2.5 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">Approve ✅</button>
+                  <button type="button" onclick="adminRejectUtr('${escapeHtml(p.id)}')" class="px-2.5 py-1.5 bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 border border-rose-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">Reject ❌</button>
+                </div>
+              `;
+              utrBox.appendChild(card);
             }
-          } else {
-            const ph = utrBox.querySelector(".placeholder-empty");
-            if (ph) ph.remove();
-            pending.forEach(p => {
-              if (lockedCardIds.has(p.id)) return;
-              if (!utrBox.querySelector(`[data-id="${p.id}"]`)) {
-                const card = document.createElement("div");
-                card.setAttribute("data-id", p.id);
-                card.className = "bg-slate-950/90 border border-slate-800 p-3 rounded-xl transition-all duration-300 flex items-center justify-between gap-3";
-                card.innerHTML = `
-                  <div class="space-y-0.5 text-xs">
-                    <div class="flex items-center gap-2">
-                      <span class="font-bold text-slate-200">${escapeHtml(p.name)}</span>
-                      <span class="font-mono text-slate-400 text-[11px]">+91 ${escapeHtml(p.phone)}</span>
-                    </div>
-                    <div class="flex items-center gap-2 text-[11px]">
-                      <span class="text-slate-500">UTR:</span>
-                      <span class="font-mono font-bold text-amber-400 tracking-wider">${escapeHtml(p.utr)}</span>
-                      <button type="button" onclick="copyText('${escapeHtml(p.utr)}', 'UTR Copied!')" class="text-[10px] text-indigo-400 hover:underline">Copy</button>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-1.5 action-buttons">
-                    <button type="button" onclick="adminApproveUtr('${escapeHtml(p.id)}')" class="px-2.5 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">Approve ✅</button>
-                    <button type="button" onclick="adminRejectUtr('${escapeHtml(p.id)}')" class="px-2.5 py-1.5 bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 border border-rose-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">Reject ❌</button>
-                  </div>
-                `;
-                utrBox.appendChild(card);
-              }
-            });
-          }
+          });
         }
 
-        // 2. Top 3 Winners Payouts (Rank 1: ₹300, Rank 2: ₹200, Rank 3: ₹100)
+        // 2. Top 3 Winners Payouts (₹300 / ₹200 / ₹100)
         const winBox = document.getElementById("winners-payout-list");
-        if (winBox) {
-          const dueWinners = (res.winners || [])
-            .filter(w => w.status === "DUE" && Number(w.rank) <= 3)
-            .sort((a, b) => Number(a.rank) - Number(b.rank));
-          const validWinIds = new Set(dueWinners.map(w => w.id));
+        const dueWinners = (res.winners || []).filter(w => w.status === "DUE" && Number(w.rank) <= 3);
+        const validWinIds = new Set(dueWinners.map(w => w.id));
 
-          Array.from(winBox.children).forEach(child => {
-            const id = child.getAttribute("data-winner-id");
-            if (id && !validWinIds.has(id) && !lockedCardIds.has(`win_${id}`)) child.remove();
-          });
+        Array.from(winBox.children).forEach(child => {
+          const id = child.getAttribute("data-winner-id");
+          if (id && !validWinIds.has(id) && !lockedCardIds.has(`win_${id}`)) child.remove();
+        });
 
-          if (dueWinners.length === 0) {
-            if (winBox.children.length === 0) {
-              winBox.innerHTML = `<div class="placeholder-empty p-4 text-center text-xs text-slate-500 italic">No unpaid Top 3 winners currently pending.</div>`;
+        if (dueWinners.length === 0) {
+          if (winBox.children.length === 0) winBox.innerHTML = `<div class="placeholder-empty p-4 text-center text-xs text-slate-500 italic">No unpaid Top 3 winners currently pending.</div>`;
+        } else {
+          const ph = winBox.querySelector(".placeholder-empty");
+          if (ph) ph.remove();
+          dueWinners.forEach(w => {
+            if (lockedCardIds.has(`win_${w.id}`)) return;
+            const prizeAmt = TOP3_PRIZES[Number(w.rank)] || w.prize;
+            if (!winBox.querySelector(`[data-winner-id="${w.id}"]`)) {
+              const card = document.createElement("div");
+              card.setAttribute("data-winner-id", w.id);
+              card.className = "bg-slate-950/90 border border-amber-500/30 p-3 rounded-xl transition-all duration-300 flex items-center justify-between gap-3";
+              card.innerHTML = `
+                <div class="space-y-0.5 text-xs">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 font-mono">Rank ${escapeHtml(w.rank)}</span>
+                    <span class="font-bold text-slate-200">${escapeHtml(w.name)}</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-[11px]">
+                    <span class="font-mono text-slate-400">PhonePe: ${escapeHtml(w.phone)}</span>
+                    <button type="button" onclick="copyText('${escapeHtml(w.phone)}', 'PhonePe Copied!')" class="text-[10px] text-indigo-400 hover:underline">Copy</button>
+                  </div>
+                  <div class="text-[11px] font-bold text-amber-400">Cash Prize: ₹${escapeHtml(prizeAmt)}</div>
+                </div>
+                <div class="flex items-center gap-1.5 winner-actions">
+                  <button type="button" onclick="adminMarkWinnerPaid('${escapeHtml(w.id)}')" class="px-2.5 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">Paid ✅</button>
+                  <button type="button" onclick="adminRemoveWinner('${escapeHtml(w.id)}')" class="px-2.5 py-1.5 bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 border border-rose-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">Remove ❌</button>
+                </div>
+              `;
+              winBox.appendChild(card);
             }
-          } else {
-            const ph = winBox.querySelector(".placeholder-empty");
-            if (ph) ph.remove();
-            dueWinners.forEach(w => {
-              if (lockedCardIds.has(`win_${w.id}`)) return;
-              const prizeAmt = TOP3_PRIZES[Number(w.rank) - 1] || w.prize;
-              if (!winBox.querySelector(`[data-winner-id="${w.id}"]`)) {
-                const card = document.createElement("div");
-                card.setAttribute("data-winner-id", w.id);
-                card.className = "bg-slate-950/90 border border-amber-500/30 p-3 rounded-xl transition-all duration-300 flex items-center justify-between gap-3";
-                card.innerHTML = `
-                  <div class="space-y-0.5 text-xs">
-                    <div class="flex items-center gap-2">
-                      <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 font-mono">Rank ${escapeHtml(w.rank)}</span>
-                      <span class="font-bold text-slate-200">${escapeHtml(w.name)}</span>
-                    </div>
-                    <div class="flex items-center gap-2 text-[11px]">
-                      <span class="font-mono text-slate-400">PhonePe: ${escapeHtml(w.phone)}</span>
-                      <button type="button" onclick="copyText('${escapeHtml(w.phone)}', 'PhonePe Number Copied!')" class="text-[10px] text-indigo-400 hover:underline">Copy</button>
-                    </div>
-                    <div class="text-[11px] font-bold text-amber-400">Cash Prize: ₹${escapeHtml(prizeAmt)}</div>
-                  </div>
-                  <div class="flex items-center gap-1.5 winner-actions">
-                    <button type="button" onclick="adminMarkWinnerPaid('${escapeHtml(w.id)}')" class="px-2.5 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">Paid ✅</button>
-                    <button type="button" onclick="adminRemoveWinner('${escapeHtml(w.id)}')" class="px-2.5 py-1.5 bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 border border-rose-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">Remove ❌</button>
-                  </div>
-                `;
-                winBox.appendChild(card);
-              }
-            });
-          }
+          });
         }
 
-        // 3. Pending Refunds (Current Round Unpaid Only + Paid/Remove)
+        // 3. Pending Refunds (Current Round Unpaid Only)
         const refBox = document.getElementById("pending-refunds-list");
         const refBadge = document.getElementById("refunds-count-badge");
-        if (refBox) {
-          const activeRefunds = (res.refunds || []).filter(r => String(r.status || "").toUpperCase() === "PENDING");
-          if (refBadge) refBadge.textContent = activeRefunds.length;
-          const validRefIds = new Set(activeRefunds.map(r => safeDomId("ref", r.id || `${r.round}_${r.phone}`)));
+        const activeRefunds = (res.refunds || []).filter(r => r.status === "PENDING");
+        if (refBadge) refBadge.textContent = activeRefunds.length;
 
-          Array.from(refBox.children).forEach(child => {
-            if (child.id && !validRefIds.has(child.id) && !lockedCardIds.has(child.id)) child.remove();
-          });
+        const validRefIds = new Set(activeRefunds.map(r => r.id));
+        Array.from(refBox.children).forEach(child => {
+          const id = child.getAttribute("data-refund-id");
+          if (id && !validRefIds.has(id) && !lockedCardIds.has(`ref_${id}`)) child.remove();
+        });
 
-          if (activeRefunds.length === 0) {
-            if (refBox.children.length === 0) {
-              refBox.innerHTML = `<div class="placeholder-empty p-3 text-center text-xs text-slate-500 italic">No pending refunds in current round.</div>`;
+        if (activeRefunds.length === 0) {
+          if (refBox.children.length === 0) refBox.innerHTML = `<div class="placeholder-empty p-3 text-center text-xs text-slate-500 italic">No pending refunds in current round.</div>`;
+        } else {
+          const ph = refBox.querySelector(".placeholder-empty");
+          if (ph) ph.remove();
+          activeRefunds.forEach(ref => {
+            refundLookup.set(ref.id, ref);
+            if (lockedCardIds.has(`ref_${ref.id}`)) return;
+            if (!refBox.querySelector(`[data-refund-id="${ref.id}"]`)) {
+              const item = document.createElement("div");
+              item.setAttribute("data-refund-id", ref.id);
+              item.className = "p-2.5 bg-slate-950/90 border border-rose-900/50 rounded-xl flex items-center justify-between gap-2 text-xs transition-all duration-300";
+              item.innerHTML = `
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-slate-200">${escapeHtml(ref.name)}</span>
+                    <span class="font-mono font-bold text-amber-400">₹${escapeHtml(ref.amount)}</span>
+                  </div>
+                  <p class="text-[11px] font-mono text-emerald-400 mt-0.5">📱 ${escapeHtml(ref.phone)}</p>
+                  <p class="text-[10px] text-slate-500">${escapeHtml(ref.reason)}</p>
+                </div>
+                <div class="flex items-center gap-1.5 refund-actions">
+                  <button type="button" onclick="copyText('${escapeHtml(ref.phone)}', 'PhonePe Copied!')" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-indigo-300 rounded-lg text-[11px] font-bold border border-slate-700">Copy</button>
+                  <button type="button" onclick="adminMarkRefundPaid('${escapeHtml(ref.id)}')" class="px-2.5 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">Paid ✅</button>
+                  <button type="button" onclick="adminRemoveRefund('${escapeHtml(ref.id)}')" class="px-2.5 py-1.5 bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 border border-rose-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">Remove ❌</button>
+                </div>
+              `;
+              refBox.appendChild(item);
             }
-          } else {
-            const ph = refBox.querySelector(".placeholder-empty");
-            if (ph) ph.remove();
-            activeRefunds.forEach(ref => {
-              const domId = safeDomId("ref", ref.id || `${ref.round}_${ref.phone}`);
-              activeRefundLookup.set(domId, ref);
-              if (lockedCardIds.has(domId)) return;
-              if (!document.getElementById(domId)) {
-                const item = document.createElement("div");
-                item.id = domId;
-                item.className = "p-2.5 bg-slate-950/90 border border-rose-900/50 rounded-xl flex items-center justify-between gap-2 text-xs transition-all duration-300";
-                item.innerHTML = `
-                  <div>
-                    <div class="flex items-center gap-2">
-                      <span class="font-bold text-slate-200">${escapeHtml(ref.name)}</span>
-                      <span class="font-mono font-bold text-amber-400">₹${escapeHtml(ref.amount || 50)}</span>
-                      <span class="text-[10px] text-slate-500 font-mono">(R${escapeHtml(ref.round || currentRoundNumber)})</span>
-                    </div>
-                    <p class="text-[11px] font-mono text-emerald-400 mt-0.5">📱 ${escapeHtml(ref.phone)}</p>
-                    <p class="text-[10px] text-slate-500">${escapeHtml(ref.reason || "Round Cancelled")}</p>
-                  </div>
-                  <div class="flex items-center gap-1.5 refund-actions">
-                    <button type="button" onclick="copyText('${escapeHtml(ref.phone)}', 'PhonePe Number Copied!')" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-indigo-300 rounded-lg text-[11px] font-bold border border-slate-700">Copy</button>
-                    <button type="button" onclick="adminMarkRefundPaid('${domId}')" class="px-2.5 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">Paid ✅</button>
-                    <button type="button" onclick="adminRemoveRefund('${domId}')" class="px-2.5 py-1.5 bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 border border-rose-500/40 rounded-lg text-xs font-bold transition-all active:scale-95">Remove ❌</button>
-                  </div>
-                `;
-                refBox.appendChild(item);
-              }
-            });
-          }
+          });
         }
-      } catch (e) {
-        console.error("Admin poll error:", e);
-      } finally {
+      } catch (e) {} finally {
         isPollingAdmin = false;
       }
     }
 
-    function animateAdminCardAction(lockKey, cardEl, borderAddClass, borderRemoveClass, btnContainerSelector, statusHtml, apiCallFn, successMsg) {
+    function animateCard(lockKey, cardEl, borderClass, boxSelector, badgeHtml, apiCall) {
       if (lockedCardIds.has(lockKey)) return;
       lockedCardIds.add(lockKey);
       if (cardEl) {
-        if (borderRemoveClass) cardEl.classList.remove(borderRemoveClass);
-        cardEl.classList.add(...borderAddClass.split(" "));
-        const box = cardEl.querySelector(btnContainerSelector);
-        if (box) box.innerHTML = statusHtml;
+        cardEl.classList.add(borderClass);
+        const box = cardEl.querySelector(boxSelector);
+        if (box) box.innerHTML = badgeHtml;
       }
-      Promise.resolve()
-        .then(() => apiCallFn())
-        .then(() => { if (successMsg) showToast(successMsg, "success"); })
-        .catch(err => showToast("Action Error: " + err.message, "error"))
+      apiCall()
+        .catch(e => showToast("Error: " + e.message, "error"))
         .finally(() => {
           setTimeout(() => {
             if (cardEl) cardEl.classList.add("fade-out");
             setTimeout(() => {
               if (cardEl) cardEl.remove();
               lockedCardIds.delete(lockKey);
-              adminPollState(true);
+              pollAdminState(true);
             }, 350);
           }, 450);
         });
     }
 
-    function adminApproveUtr(studentId) {
-      const card = document.querySelector(`[data-id="${studentId}"]`);
-      animateAdminCardAction(
-        studentId,
-        card,
-        "border-emerald-500 bg-emerald-950/30",
-        "border-slate-800",
-        ".action-buttons",
-        `<span class="text-xs font-bold text-emerald-400">Approved! ✅</span>`,
-        () => callApi({ action: "approve", adminToken, participantId: studentId }),
-        "Student payment approved!"
-      );
+    function adminApproveUtr(id) {
+      const card = document.querySelector(`[data-id="${id}"]`);
+      animateCard(id, card, "border-emerald-500", ".action-buttons", `<span class="text-xs font-bold text-emerald-400">Approved! ✅</span>`,
+        () => callApi({ action: "approve", adminToken, participantId: id }));
     }
 
-    function adminRejectUtr(studentId) {
+    function adminRejectUtr(id) {
       if (!confirm("Reject this student's UTR?")) return;
-      const card = document.querySelector(`[data-id="${studentId}"]`);
-      animateAdminCardAction(
-        studentId,
-        card,
-        "border-rose-500 bg-rose-950/30",
-        "border-slate-800",
-        ".action-buttons",
-        `<span class="text-xs font-bold text-rose-400">Rejected ❌</span>`,
-        () => callApi({ action: "reject", adminToken, participantId: studentId }),
-        "UTR rejected & moved to refund queue."
-      );
+      const card = document.querySelector(`[data-id="${id}"]`);
+      animateCard(id, card, "border-rose-500", ".action-buttons", `<span class="text-xs font-bold text-rose-400">Rejected ❌</span>`,
+        () => callApi({ action: "reject", adminToken, participantId: id }));
     }
 
-    function adminMarkWinnerPaid(winnerId) {
-      if (!confirm("Confirm: Cash prize paid via PhonePe?")) return;
-      const card = document.querySelector(`[data-winner-id="${winnerId}"]`);
-      animateAdminCardAction(
-        `win_${winnerId}`,
-        card,
-        "border-emerald-500 bg-emerald-950/40",
-        "border-amber-500/30",
-        ".winner-actions",
-        `<span class="text-xs font-bold text-emerald-400">PAID! ✅</span>`,
-        () => callApi({ action: "markPaid", adminToken, winnerId }),
-        "Winner payout marked PAID!"
-      );
+    function adminMarkWinnerPaid(id) {
+      if (!confirm("Confirm prize money paid via PhonePe?")) return;
+      const card = document.querySelector(`[data-winner-id="${id}"]`);
+      animateCard(`win_${id}`, card, "border-emerald-500", ".winner-actions", `<span class="text-xs font-bold text-emerald-400">PAID! ✅</span>`,
+        () => callApi({ action: "markPaid", adminToken, winnerId: id }));
     }
 
-    function adminRemoveWinner(winnerId) {
+    function adminRemoveWinner(id) {
       if (!confirm("Disqualify and remove this winner?")) return;
-      const card = document.querySelector(`[data-winner-id="${winnerId}"]`);
-      animateAdminCardAction(
-        `win_${winnerId}`,
-        card,
-        "border-rose-500 bg-rose-950/40",
-        "border-amber-500/30",
-        ".winner-actions",
-        `<span class="text-xs font-bold text-rose-400">REMOVED ❌</span>`,
-        () => callApi({ action: "removeWinner", adminToken, winnerId }),
-        "Winner removed & Top 3 recalculated."
-      );
+      const card = document.querySelector(`[data-winner-id="${id}"]`);
+      animateCard(`win_${id}`, card, "border-rose-500", ".winner-actions", `<span class="text-xs font-bold text-rose-400">REMOVED ❌</span>`,
+        () => callApi({ action: "removeWinner", adminToken, winnerId: id }));
     }
 
-    function adminMarkRefundPaid(domId) {
-      const rec = activeRefundLookup.get(domId);
-      if (!rec) return;
-      if (!confirm(`Confirm: ₹${rec.amount || 50} refund paid to ${rec.name} (${rec.phone})?`)) return;
-      const card = document.getElementById(domId);
-      animateAdminCardAction(
-        domId,
-        card,
-        "border-emerald-500 bg-emerald-950/40",
-        "border-rose-900/50",
-        ".refund-actions",
-        `<span class="text-xs font-bold text-emerald-400">PAID! ✅</span>`,
-        () => callApi({
-          action: "markRefundPaid",
-          adminToken,
-          refundId: rec.id || "",
-          phone: rec.phone || "",
-          round: rec.round || currentRoundNumber
-        }),
-        `Refund ₹${rec.amount || 50} marked PAID!`
-      );
+    function adminMarkRefundPaid(id) {
+      const ref = refundLookup.get(id) || {};
+      if (!confirm(`Mark ₹50 refund PAID for ${ref.name || "student"}?`)) return;
+      const card = document.querySelector(`[data-refund-id="${id}"]`);
+      animateCard(`ref_${id}`, card, "border-emerald-500", ".refund-actions", `<span class="text-xs font-bold text-emerald-400">PAID! ✅</span>`,
+        () => callApi({ action: "markRefundPaid", adminToken, refundId: id, phone: ref.phone || "", round: ref.round || currentRoundNum }));
     }
 
-    function adminRemoveRefund(domId) {
-      const rec = activeRefundLookup.get(domId);
-      if (!rec) return;
-      if (!confirm(`Remove refund entry for ${rec.name}?`)) return;
-      const card = document.getElementById(domId);
-      animateAdminCardAction(
-        domId,
-        card,
-        "border-rose-500 bg-rose-950/40",
-        "border-rose-900/50",
-        ".refund-actions",
-        `<span class="text-xs font-bold text-rose-400">REMOVED ❌</span>`,
-        () => callApi({
-          action: "removeRefund",
-          adminToken,
-          refundId: rec.id || "",
-          phone: rec.phone || "",
-          round: rec.round || currentRoundNumber
-        }),
-        "Refund entry removed."
-      );
+    function adminRemoveRefund(id) {
+      const ref = refundLookup.get(id) || {};
+      if (!confirm(`Remove refund entry for ${ref.name || "student"}?`)) return;
+      const card = document.querySelector(`[data-refund-id="${id}"]`);
+      animateCard(`ref_${id}`, card, "border-rose-500", ".refund-actions", `<span class="text-xs font-bold text-rose-400">REMOVED ❌</span>`,
+        () => callApi({ action: "removeRefund", adminToken, refundId: id, phone: ref.phone || "", round: ref.round || currentRoundNum }));
     }
 
-    // --- ADMIN LIFECYCLE CONTROLS ---
-    async function runAdminLifecycle(btnId, actionFn, successMsg) {
+    // ADMIN LIFECYCLE BUTTONS
+    document.getElementById("btn-force-start").addEventListener("click", async () => {
+      if (!confirm("Force start the quiz now for all approved students?")) return;
+      const res = await callApi({ action: "forceStart", adminToken });
+      if (res.ok) showToast("Quiz Force Started!", "success");
+      else showToast(res.error || "Cannot force start", "error");
+      pollAdminState(true);
+      pollStudentState(true);
+    });
+
+    document.getElementById("btn-cancel-refund").addEventListener("click", async () => {
+      if (!confirm("Cancel this round, queue ₹50 refunds, and immediately reload this SAME round fresh?")) return;
+      const res = await callApi({ action: "cancelRound", adminToken });
+      if (res.ok) showToast("Round cancelled, refunds logged & same round reloaded fresh!", "warning");
+      lockedCardIds.clear();
+      pollAdminState(true);
+      pollStudentState(true);
+    });
+
+    document.getElementById("btn-restart-round").addEventListener("click", async () => {
+      if (!confirm("Archive current screen & old refunds, and restart this same round cleanly?")) return;
+      const res = await callApi({ action: "restartRound", adminToken });
+      if (res.ok) showToast("Round restarted cleanly!", "success");
+      lockedCardIds.clear();
+      pollAdminState(true);
+      pollStudentState(true);
+    });
+
+    document.getElementById("btn-next-round").addEventListener("click", async () => {
+      if (!confirm("Archive current round & old refunds, and advance to NEXT round?")) return;
+      const res = await callApi({ action: "nextRound", adminToken });
+      if (res.ok) showToast("Advanced to Next Round!", "success");
+      lockedCardIds.clear();
+      pollAdminState(true);
+      pollStudentState(true);
+    });
+
+    // REFRESH BUTTONS
+    function bindRefresh(btnId, fn) {
       const btn = document.getElementById(btnId);
-      if (btn) btn.disabled = true;
-      try {
-        const res = await actionFn();
-        if (res && !res.ok) {
-          showToast(res.error || "Action failed.", "error");
-        } else {
-          lockedCardIds.clear();
-          lastLeaderboardSig = "";
-          if (successMsg) showToast(successMsg, "success");
-          await adminPollState(true);
-          await pollBackendState(true);
-        }
-      } catch (e) {
-        showToast("Error: " + e.message, "error");
-      } finally {
-        if (btn) btn.disabled = false;
-      }
-    }
-
-    document.getElementById("btn-force-start").addEventListener("click", () => {
-      if (!confirm("Force start quiz now for all approved students?")) return;
-      runAdminLifecycle("btn-force-start", () => callApi({ action: "forceStart", adminToken }), "Quiz Force Started!");
-    });
-
-    document.getElementById("btn-cancel-refund").addEventListener("click", () => {
-      if (!confirm(`Cancel Round ${currentRoundNumber}, queue ₹50 refunds, and reload Round ${currentRoundNumber} fresh?`)) return;
-      runAdminLifecycle("btn-cancel-refund", () => callApi({ action: "cancelRound", adminToken }), `Round ${currentRoundNumber} cancelled & reloaded fresh!`);
-    });
-
-    document.getElementById("btn-restart-round").addEventListener("click", () => {
-      if (!confirm(`Archive current round & refunds, and restart Round ${currentRoundNumber} cleanly?`)) return;
-      runAdminLifecycle("btn-restart-round", () => callApi({ action: "restartRound", adminToken }), `Round ${currentRoundNumber} restarted cleanly!`);
-    });
-
-    document.getElementById("btn-next-round").addEventListener("click", () => {
-      if (!confirm("Archive current round & old refunds, and advance to Next Round?")) return;
-      runAdminLifecycle("btn-next-round", () => callApi({ action: "nextRound", adminToken }), "Advanced to Next Round cleanly!");
-    });
-
-    // --- REFRESH BUTTONS WITH VISUAL FEEDBACK ---
-    function attachRefreshHandler(buttonId, fn) {
-      const btn = document.getElementById(buttonId);
       if (!btn) return;
       btn.addEventListener("click", async () => {
         const orig = btn.innerHTML;
         btn.disabled = true;
-        btn.innerHTML = `<span class="text-emerald-400 font-bold">Updated! ✓</span>`;
         await fn(true);
-        setTimeout(() => {
-          btn.innerHTML = orig;
-          btn.disabled = false;
-        }, 1200);
+        btn.innerHTML = `<span class="text-emerald-400 font-bold">Updated! ✓</span>`;
+        setTimeout(() => { btn.innerHTML = orig; btn.disabled = false; }, 1200);
       });
     }
+    bindRefresh("btn-refresh-standings", pollStudentState);
+    bindRefresh("btn-refresh-utrs", pollAdminState);
+    bindRefresh("btn-refresh-winners", pollAdminState);
+    bindRefresh("btn-refresh-refunds", pollAdminState);
 
-    attachRefreshHandler("btn-refresh-standings", pollBackendState);
-    attachRefreshHandler("btn-refresh-utrs", adminPollState);
-    attachRefreshHandler("btn-refresh-winners", adminPollState);
-    attachRefreshHandler("btn-refresh-refunds", adminPollState);
-
-    // --- 5-CATEGORY AUDITED EXCEL (.CSV) EXPORT ---
+    // 5-CATEGORY CSV EXPORT
     document.getElementById("btn-export-csv").addEventListener("click", async () => {
-      const btn = document.getElementById("btn-export-csv");
-      const orig = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = `<span>Exporting... ⏳</span>`;
       try {
         const res = await callApi({ action: "exportData", adminToken });
-        if (!res.ok) {
-          showToast(res.error || "Export failed.", "error");
-          return;
-        }
-        const cell = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
-        const paidTop3 = (res.paidWinners || []).filter(w => !w.rank || Number(w.rank) <= 3);
-        const dueTop3 = (res.dueWinners || []).filter(w => Number(w.rank) <= 3);
-        const rank4Plus = (res.participation || []).filter(p => !p.rank || Number(p.rank) >= 4);
+        if (!res.ok) { showToast(res.error || "Export failed", "error"); return; }
 
-        let csv = `CBSE MEGA QUIZ ARENA - MASTER AUDITED REPORT (TOP 3 PRIZES: ₹300 / ₹200 / ₹100)\n`;
-        csv += `Exported At,${cell(new Date().toLocaleString())}\n\n`;
+        const cell = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+        let csv = `CBSE MEGA QUIZ ARENA - MASTER AUDITED REPORT (TOP 3: ₹300 / ₹200 / ₹100)\nExported,${cell(new Date().toLocaleString())}\n\n`;
 
-        csv += "SECTION 1: TOP 3 WINNERS - CASH TRANSFERRED (PAID)\n";
-        csv += "Round,Rank,Student Name,PhonePe Number,Prize (INR),Status\n";
-        if (!paidTop3.length) csv += "No records available.\n";
-        paidTop3.forEach(w => {
-          const p = TOP3_PRIZES[Number(w.rank) - 1] || w.prize;
-          csv += [cell(w.round), cell(w.rank || "-"), cell(w.name), cell(w.phone), cell(p), cell("PAID")].join(",") + "\n";
-        });
-        csv += "\n";
-
-        csv += "SECTION 2: TOP 3 WINNERS - UNPAID / DUE PAYOUTS\n";
-        csv += "Round,Rank,Student Name,PhonePe Number,Prize (INR),Status\n";
-        if (!dueTop3.length) csv += "No records available.\n";
-        dueTop3.forEach(w => {
-          const p = TOP3_PRIZES[Number(w.rank) - 1] || w.prize;
-          csv += [cell(w.round), cell(w.rank), cell(w.name), cell(w.phone), cell(p), cell("UNPAID / DUE")].join(",") + "\n";
-        });
-        csv += "\n";
-
-        csv += "SECTION 3: DISQUALIFIED / REMOVED WINNERS LIST\n";
-        csv += "Round,Student Name,PhonePe Number,Status\n";
-        if (!res.removed || !res.removed.length) csv += "No records available.\n";
-        else res.removed.forEach(w => {
-          csv += [cell(w.round), cell(w.name), cell(w.phone), cell("REMOVED")].join(",") + "\n";
-        });
-        csv += "\n";
-
-        csv += "SECTION 4: 100% REFUNDS LOG (CANCELLED ROUNDS & REJECTIONS)\n";
-        csv += "Round,Student Name,PhonePe Number,Amount (INR),Status,Reason\n";
-        if (!res.refunds || !res.refunds.length) csv += "No records available.\n";
-        else res.refunds.forEach(r => {
-          csv += [cell(r.round), cell(r.name), cell(r.phone), cell(r.amount || 50), cell(r.status), cell(r.reason || "")].join(",") + "\n";
-        });
-        csv += "\n";
-
-        csv += "SECTION 5: GENERAL PARTICIPATION LOG (RANKS 4+)\n";
-        csv += "Round,Rank,Student Name,PhonePe Number,Score (Out of 10),Time Taken (s),Status\n";
-        if (!rank4Plus.length) csv += "No records available.\n";
-        else rank4Plus.forEach(p => {
-          csv += [cell(p.round), cell(p.rank), cell(p.name), cell(p.phone), cell(p.score), cell(Number(p.timeTaken).toFixed(3)), cell(p.status)].join(",") + "\n";
-        });
+        csv += "SECTION 1: TOP 3 WINNERS - CASH TRANSFERRED (PAID)\nRound,Rank,Name,PhonePe,Prize (INR),Status\n";
+        (res.paidWinners || []).forEach(w => { csv += [cell(w.round), cell(w.rank), cell(w.name), cell(w.phone), cell(w.prize), cell("PAID")].join(",") + "\n"; });
+        csv += "\nSECTION 2: TOP 3 WINNERS - UNPAID / DUE PAYOUTS\nRound,Rank,Name,PhonePe,Prize (INR),Status\n";
+        (res.dueWinners || []).forEach(w => { csv += [cell(w.round), cell(w.rank), cell(w.name), cell(w.phone), cell(w.prize), cell("DUE")].join(",") + "\n"; });
+        csv += "\nSECTION 3: DISQUALIFIED / REMOVED WINNERS\nRound,Name,PhonePe,Status\n";
+        (res.removed || []).forEach(w => { csv += [cell(w.round), cell(w.name), cell(w.phone), cell("REMOVED")].join(",") + "\n"; });
+        csv += "\nSECTION 4: 100% REFUNDS LOG (CANCELLED ROUNDS & REJECTIONS)\nRound,Name,PhonePe,Amount,Status,Reason\n";
+        (res.refunds || []).forEach(r => { csv += [cell(r.round), cell(r.name), cell(r.phone), cell(r.amount), cell(r.status), cell(r.reason)].join(",") + "\n"; });
+        csv += "\nSECTION 5: GENERAL PARTICIPATION LOG (RANKS 4+)\nRound,Rank,Name,PhonePe,Score,Time Taken (s),Status\n";
+        (res.participation || []).forEach(p => { csv += [cell(p.round), cell(p.rank), cell(p.name), cell(p.phone), cell(p.score), cell(p.timeTaken), cell(p.status)].join(",") + "\n"; });
 
         const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
         const link = document.createElement("a");
         link.href = URL.createObjectURL(blob);
-        link.download = `CBSE_Mega_Quiz_Audited_Report_${Date.now()}.csv`;
+        link.download = `CBSE_Mega_Quiz_Audited_Report_${new Date().toISOString().slice(0, 10)}.csv`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        showToast("Master Audited CSV Report exported!", "success");
+        showToast("CSV Report Downloaded!", "success");
       } catch (e) {
-        showToast("Export error: " + e.message, "error");
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = orig;
+        showToast("Export Error: " + e.message, "error");
       }
     });
 
-    // --- SECRET ADMIN PIN GATEWAY (3 TAPS ON TROPHY) ---
+    // SECRET 3-TAP TROPHY GATEWAY
     document.getElementById("trophy-btn").addEventListener("click", () => {
       trophyTapCount++;
       clearTimeout(trophyTapTimer);
-      trophyTapTimer = setTimeout(() => { trophyTapCount = 0; }, 1800);
+      trophyTapTimer = setTimeout(() => { trophyTapCount = 0; }, 2000);
       if (trophyTapCount >= 3) {
         trophyTapCount = 0;
         if (adminToken) openAdminDashboard();
@@ -1736,28 +1405,24 @@
       e.preventDefault();
       const pin = document.getElementById("admin-pin-input").value.trim();
       const btn = document.getElementById("btn-unlock-admin");
-      if (!pin) return;
-
       btn.disabled = true;
-      btn.textContent = "Checking...";
       try {
         const res = await callApi({ action: "adminLogin", pin });
         if (res.ok && res.adminToken) {
           adminToken = res.adminToken;
           localStorage.setItem("cbse_admin_token", adminToken);
           closeAdminPinModal();
-          syncAdminButtonVisibility();
+          syncAdminButton();
           openAdminDashboard();
           showToast("Admin Gateway Unlocked!", "success");
         } else {
-          showToast(res.error || "Invalid Master PIN!", "error");
+          showToast("Invalid Admin PIN!", "error");
           document.getElementById("admin-pin-input").value = "";
         }
       } catch (err) {
         showToast("Login Error: " + err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Unlock";
       }
     });
 
@@ -1765,7 +1430,7 @@
 
     function openAdminDashboard() {
       document.getElementById("admin-modal").classList.remove("hidden");
-      adminPollState(true);
+      pollAdminState(true);
     }
 
     function closeAdminDashboard() {
@@ -1775,25 +1440,23 @@
     function adminLogout() {
       adminToken = "";
       localStorage.removeItem("cbse_admin_token");
-      syncAdminButtonVisibility();
+      syncAdminButton();
       closeAdminDashboard();
       showToast("Admin logged out.", "info");
     }
 
-    // --- INITIALIZE & START LIVE POLLING ---
-    window.addEventListener("DOMContentLoaded", () => {
-      if (currentSession.name) document.getElementById("reg-name").value = currentSession.name;
-      if (currentSession.phone) document.getElementById("reg-phone").value = currentSession.phone;
-      syncAdminButtonVisibility();
-      pollBackendState(true);
+    // INIT
+    if (currentSession.name) document.getElementById("reg-name").value = currentSession.name;
+    if (currentSession.phone) document.getElementById("reg-phone").value = currentSession.phone;
+    syncAdminButton();
 
-      setInterval(() => pollBackendState(false), 3000);
-      setInterval(() => {
-        if (adminToken && !document.getElementById("admin-modal").classList.contains("hidden")) {
-          adminPollState(false);
-        }
-      }, 3500);
-    });
+    pollStudentState(true);
+    setInterval(() => pollStudentState(false), 3500);
+    setInterval(() => {
+      if (adminToken && !document.getElementById("admin-modal").classList.contains("hidden")) {
+        pollAdminState(false);
+      }
+    }, 4000);
   </script>
 </body>
 </html>
