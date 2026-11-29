@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CBSE Mega Quiz Arena (Class 6-10)</title>
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #090d16; }
@@ -119,7 +119,7 @@
         <div class="text-center mb-5">
           <span class="px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30">Step 2: Pay ₹50 Entry Fee</span>
           <h2 class="text-xl sm:text-2xl font-bold mt-2">Scan &amp; Pay via UPI / PhonePe</h2>
-          <p class="text-xs text-slate-400 mt-1">Complete ₹50 payment first — UTR box unlocks automatically after payment</p>
+          <p class="text-xs text-slate-400 mt-1">Complete ₹50 payment first — UTR box opens automatically after payment</p>
         </div>
 
         <div id="utr-rejected-banner" class="hidden mb-4 p-3 rounded-xl bg-rose-950/70 border border-rose-500 text-rose-200 text-xs font-bold text-center">
@@ -131,7 +131,7 @@
         </a>
 
         <div class="flex flex-col items-center justify-center p-4 bg-white rounded-2xl shadow-inner max-w-[200px] mx-auto mb-5 border-4 border-indigo-600/40">
-          <img id="upi-qr-image" src="[https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=upi://pay?pa=7756804720@ybl%26pn=CBSE%20Quiz%20Master%26am=50%26cu=INR](https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=upi://pay?pa=7756804720@ybl%26pn=CBSE%20Quiz%20Master%26am=50%26cu=INR)" alt="UPI QR Code" class="w-40 h-40 object-contain rounded-lg">
+          <img id="upi-qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=upi://pay?pa=7756804720@ybl%26pn=CBSE%20Quiz%20Master%26am=50%26cu=INR" alt="UPI QR Code" class="w-40 h-40 object-contain rounded-lg">
           <span class="text-[10px] text-slate-800 font-bold mt-1">Scan with any UPI App</span>
         </div>
 
@@ -541,7 +541,7 @@
   </div>
 
   <script>
-    const API_URL = "[https://script.google.com/macros/s/AKfycbwsRm9B4rosLSGaeKeDYZdXndbJgs9Oa8xxTU1LPS3tIk39b55W-KpOINlKefxmNVFRug/exec](https://script.google.com/macros/s/AKfycbwsRm9B4rosLSGaeKeDYZdXndbJgs9Oa8xxTU1LPS3tIk39b55W-KpOINlKefxmNVFRug/exec)";
+    const API_URL = "https://script.google.com/macros/s/AKfycbwsRm9B4rosLSGaeKeDYZdXndbJgs9Oa8xxTU1LPS3tIk39b55W-KpOINlKefxmNVFRug/exec";
     const REQUIRED_QUORUM = 20;
     const TOP3_PRIZES = { 1: 300, 2: 200, 3: 100 };
 
@@ -754,7 +754,7 @@
 
           const upiUrl = `upi://pay?pa=7756804720@ybl&pn=CBSE%20Quiz%20Master&am=50&cu=INR`;
           document.getElementById("upi-intent-link").href = upiUrl;
-          document.getElementById("upi-qr-image").src = `[https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=$](https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=$){encodeURIComponent(upiUrl)}`;
+          document.getElementById("upi-qr-image").src = `https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=${encodeURIComponent(upiUrl)}`;
           document.getElementById("utr-rejected-banner").classList.add("hidden");
           document.getElementById("input-utr").value = "";
           resetUtrWindow();
@@ -851,8 +851,8 @@
 
         const shareBtn = document.getElementById("whatsapp-invite-btn");
         if (shareBtn) {
-          const msg = encodeURIComponent(`🔥 Join CBSE Mega Quiz Arena (Class 6-10)! Round ${currentRoundNum} (${approvedCount}/20 joined). Top 3 Win ₹300, ₹200 & ₹100 on PhonePe! Entry ₹50 (100% refund if <20 join): [https://lutere571.github.io/Quiz-arena-1/index.html](https://lutere571.github.io/Quiz-arena-1/index.html)`);
-          shareBtn.href = `[https://api.whatsapp.com/send?text=$](https://api.whatsapp.com/send?text=$){msg}`;
+          const msg = encodeURIComponent(`🔥 Join CBSE Mega Quiz Arena (Class 6-10)! Round ${currentRoundNum} (${approvedCount}/20 joined). Top 3 Win ₹300, ₹200 & ₹100 on PhonePe! Entry ₹50 (100% refund if <20 join): https://lutere571.github.io/Quiz-arena-1/index.html`);
+          shareBtn.href = `https://api.whatsapp.com/send?text=${msg}`;
         }
 
         if (studentToken && !part && round.status === "LOBBY") {
